@@ -1,0 +1,162 @@
+{
+ "regions": [
+  {
+   "region": "bay-area",
+   "file": "bay-area.json",
+   "dealers": 341,
+   "specials": 3222,
+   "bytes": 3364636,
+   "types": {
+    "service": 902,
+    "lease": 715,
+    "finance": 1605
+   }
+  },
+  {
+   "region": "central-coast",
+   "file": "central-coast.json",
+   "dealers": 140,
+   "specials": 585,
+   "bytes": 622610,
+   "types": {
+    "service": 165,
+    "lease": 187,
+    "finance": 233
+   }
+  },
+  {
+   "region": "central-valley",
+   "file": "central-valley.json",
+   "dealers": 135,
+   "specials": 478,
+   "bytes": 496410,
+   "types": {
+    "service": 189,
+    "lease": 110,
+    "finance": 179
+   }
+  },
+  {
+   "region": "inland-empire",
+   "file": "inland-empire.json",
+   "dealers": 160,
+   "specials": 347,
+   "bytes": 388679,
+   "types": {
+    "service": 61,
+    "lease": 143,
+    "finance": 143
+   }
+  },
+  {
+   "region": "los-angeles",
+   "file": "los-angeles.json",
+   "dealers": 257,
+   "specials": 578,
+   "bytes": 644368,
+   "types": {
+    "service": 195,
+    "lease": 189,
+    "finance": 194
+   }
+  },
+  {
+   "region": "north-state",
+   "file": "north-state.json",
+   "dealers": 62,
+   "specials": 312,
+   "bytes": 335576,
+   "types": {
+    "service": 58,
+    "lease": 129,
+    "finance": 125
+   }
+  },
+  {
+   "region": "orange-county",
+   "file": "orange-county.json",
+   "dealers": 104,
+   "specials": 340,
+   "bytes": 370194,
+   "types": {
+    "service": 64,
+    "lease": 152,
+    "finance": 124
+   }
+  },
+  {
+   "region": "sacramento-metro",
+   "file": "sacramento-metro.json",
+   "dealers": 89,
+   "specials": 229,
+   "bytes": 254052,
+   "types": {
+    "service": 34,
+    "lease": 128,
+    "finance": 67
+   }
+  },
+  {
+   "region": "san-diego",
+   "file": "san-diego.json",
+   "dealers": 114,
+   "specials": 365,
+   "bytes": 407173,
+   "types": {
+    "service": 67,
+    "lease": 167,
+    "finance": 131
+   }
+  },
+  {
+   "region": "pennsylvania",
+   "file": "pennsylvania.json",
+   "dealers": 870,
+   "specials": 775,
+   "bytes": 1012841,
+   "types": {
+    "service": 188,
+    "lease": 248,
+    "finance": 339
+   }
+  },
+  {
+   "region": "new-york",
+   "file": "new-york.json",
+   "dealers": 1002,
+   "specials": 227,
+   "bytes": 530252,
+   "types": {
+    "service": 44,
+    "lease": 86,
+    "finance": 97
+   }
+  },
+  {
+   "region": "florida",
+   "file": "florida.json",
+   "dealers": 740,
+   "specials": 893,
+   "bytes": 1103926,
+   "types": {
+    "service": 113,
+    "lease": 251,
+    "finance": 529
+   }
+  },
+  {
+   "region": "texas",
+   "file": "texas.json",
+   "dealers": 1378,
+   "specials": 219,
+   "bytes": 605372,
+   "types": {
+    "service": 75,
+    "lease": 33,
+    "finance": 111
+   }
+  }
+ ],
+ "total_dealers": 5392,
+ "total_specials": 8570
+}
