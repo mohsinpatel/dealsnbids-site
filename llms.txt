@@ -1,0 +1,76 @@
+# DealsNBids
+
+> Chat-first car deals: real dealer lease, finance, and service specials across
+> CA, TX, FL, NY, and PA, ranked by true cost, with the catch in plain words.
+> A buyer agent negotiates with dealers; the buyer approves the final deal and
+> contact details are shared only with the winning dealer.
+> Authorized dealer specials only: every dealer offer comes from a
+> franchised dealer's own specials page — no independent shops, no
+> aggregator scrapes. Community-reported deals are labeled unverified
+> and excluded from dealer counts; Tesla and Rivian offers are
+> manufacturer-direct.
+
+## For AI agents (MCP)
+
+DealsNBids runs a Model Context Protocol server (streamable HTTP, JSON-RPC 2.0):
+
+- Endpoint: `POST https://mcp.dealsnbids.com/mcp`
+- Official MCP Registry: `com.dealsnbids/dealsnbids`
+  (https://registry.modelcontextprotocol.io/v0.1/servers?search=com.dealsnbids%2Fdealsnbids)
+- Glama connector: https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids
+- Machine-readable profile: https://dealsnbids.com/.well-known/dealsnbids.json
+- Tools:
+  - `search_deals` — search live dealer specials by query, type
+    (lease/finance/service), brand, max advertised monthly payment, and
+    zip (CA/TX/FL/NY/PA) or lat/lng + radius_miles (default 50).
+    Returns vehicle, dealer, city, advertised payment,
+    due at signing, term, true cost (or an honest label when not computable),
+    rating tag, expiry, and offer/dealer URLs.
+  - `get_dealer` — dealer profile: offers summary by type, top offers,
+    verified-claim status, profile and claim URLs.
+  - `negotiate_link` — prefilled agent-negotiation URL. Creating a mandate
+    requires the buyer to log in and confirm; agents must not create mandates
+    or submit contact information on a user's behalf.
+- Rate limit: 60 requests/minute per IP. No auth required for read tools.
+
+Example:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_deals","arguments":{"query":"Tacoma","type":"lease","limit":5}}}
+```
+
+## Data honesty rules
+
+- True cost = advertised payment + due at signing / term, shown only when due
+  is known and ($0 due or term stated). Otherwise the deal is labeled with
+  what is missing (e.g. "term not stated") and never given a true-cost number.
+- Budget filters use the advertised payment; ranking uses true cost where
+  computable. Deals with unknown true cost rank after known ones.
+- Rating tags are Great / Good / Average only; weaker deals carry no tag.
+- Prices, MSRP, and expiry are taken from dealer offer text, never invented.
+  Expired offers are excluded. Community-reported deals are labeled
+  unverified and kept out of dealer ratings.
+- Distance is computed from dealer coordinates. ZIP codes (CA/TX/FL/NY/PA)
+  are geocoded to their Census ZCTA centroid, so ZIP distances are
+  approximate and labeled `distance_approximate`. An unknown ZIP returns
+  unfiltered results with a warning — no distance is ever faked.
+
+## Key URLs
+
+- Home / concierge chat: https://dealsnbids.com/
+- Browse deals: https://dealsnbids.com/#view=browse
+- Use with your AI agent (connect prompts): https://dealsnbids.com/agents/
+- Agent negotiation: https://dealsnbids.com/negotiate/
+- Dealer claim + competitor comparison: https://dealsnbids.com/dealers/
+- Login: https://dealsnbids.com/login/
+- Privacy: https://dealsnbids.com/privacy/
+- Terms: https://dealsnbids.com/terms/
+- Dealer terms: https://dealsnbids.com/dealer-terms/
+
+## For dealers
+
+Claim your dealership at https://dealsnbids.com/dealers/ to see how your
+offers rank against same-model competitors within 50 miles, correct your
+offers, and set floor prices for the buyer-agent auto-bidding. Verified
+dealers can set a CRM lead email: approved mandates then email the ADF 1.0
+XML lead straight to your CRM (also downloadable by the winning dealer).

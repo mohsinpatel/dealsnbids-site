@@ -1,0 +1,18 @@
+{
+  "name": "DealsNBids \u2014 Car Deals & Agent Negotiation",
+  "short_name": "DealsNBids",
+  "description": "Compare lease, finance, cash and service specials from new-car dealers, and let your agent negotiate for you.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#16324f",
+  "theme_color": "#16324f",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

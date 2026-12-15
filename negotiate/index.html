@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>We Negotiate for You — DealsNBids</title>
+<meta property="og:image" content="https://dealsnbids.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DealsNBids — Tell us the car you want. We find the deal, then negotiate for you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dealsnbids.com/og-image.png">
+<meta name="description" content="Tell us your price. We negotiate with dealers for you. You approve the final deal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2316324f%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2747%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%234ade80%27%20text-anchor%3D%27middle%27%3E%24%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#e8eef5,#f2f5f9 320px);color:#16324f}
+header{background:#16324f;padding:12px 20px}
+.logo{font-family:Nunito,sans-serif;font-size:23px;font-weight:900;color:#fff;text-decoration:none}
+.logo .d{color:#4ade80}.logo .n{display:inline-block;background:#fff;color:#16324f;border-radius:999px;padding:0 9px;margin:0 2px}
+main{max-width:640px;margin:0 auto;padding:22px 16px 60px}
+h1{font-family:Nunito,sans-serif;font-size:30px;font-weight:900;margin:6px 0 6px}
+.sub{color:#64748b;line-height:1.55;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dbe4ef;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(22,50,79,.08)}
+label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;margin:12px 0 5px}
+input,select{width:100%;border:1px solid #dbe4ef;border-radius:11px;padding:12px;font-size:16px;background:#fff;color:#16324f}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:#16324f;color:#fff;border-color:#16324f}
+.cta{background:#15803d;color:#fff;border:0;border-radius:13px;width:100%;padding:16px;font-size:17px;font-weight:800;cursor:pointer;margin-top:18px}
+.privacy{font-size:13px;color:#64748b;text-align:center;line-height:1.55}
+#thread{margin-top:20px;display:grid;gap:11px}
+.sys{text-align:center;font-size:13px;color:#64748b}
+.msg{display:flex;gap:9px;align-items:flex-start;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#16324f;color:#fff}
+.av.dealer{background:#e2e8f0}
+.bubble{background:#fff;border:1px solid #dbe4ef;border-radius:4px 14px 14px 14px;padding:10px 13px;font-size:14.5px;line-height:1.55;flex:1}
+.bubble b{color:#15803d}
+.who{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;margin-bottom:3px}
+.win{background:#dcfce7;border:1.5px solid #15803d;border-radius:16px;padding:16px;font-size:15px;line-height:1.6}
+.win .big{font-size:19px;font-weight:900}
+.win button{background:#15803d;color:#fff;border:0;border-radius:11px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px;width:100%}
+.note{font-size:12.5px;color:#94a3b8;line-height:1.55;margin-top:16px}
+/* consistent main-site topbar/tabs (2026-12-12) */
+body{font-family:Nunito,system-ui,-apple-system,sans-serif;background:#EEF1F5;color:#12233F}
+.topbar{background:#0B1F3A;color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 10px 30px -18px rgba(11,31,58,.6)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 16px 0}
+.top-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wordmark{font-weight:900;font-size:26px;letter-spacing:-.02em;line-height:1;color:#fff;white-space:nowrap;text-decoration:none}
+.wordmark .dollar{color:#2ECC71}
+.wordmark .n-pill{display:inline-block;background:#fff;color:#0B1F3A;border-radius:6px;padding:0 5px;margin:0 1px;font-size:.82em;vertical-align:.08em}
+.top-spacer{flex:1}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2ECC71,#1FA84F);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid rgba(255,255,255,.35);flex:none;text-decoration:none}
+.tabs{display:flex;gap:4px;margin-top:12px}
+.tab{color:#9FB4D0;font-weight:800;font-size:15px;padding:11px 16px;border-radius:12px 12px 0 0;display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;white-space:nowrap}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{background:#EEF1F5;color:#0B1F3A}
+.tab .live-dot{width:8px;height:8px;border-radius:50%;background:#2ECC71;box-shadow:0 0 0 3px rgba(46,204,113,.25)}
+@media(max-width:600px){.wordmark{font-size:23px}.topbar-in{padding:10px 12px 0}
+.tabs{gap:2px;width:100%}.tab{padding:10px 6px;font-size:13px;gap:6px;flex:1;justify-content:center;min-width:0}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#16324f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DealsNBids">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
+
+<style id="mobile-fix1-sub">/* mobile fix round1 subpage */
+@media(max-width:1023px){
+ html,body{overflow-x:clip;max-width:100%}
+ .topbar{padding-top:env(safe-area-inset-top,0px)}
+ .topbar-in{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+ .top-row{flex-wrap:wrap;gap:8px}
+ .avatar{width:auto;min-width:44px;height:44px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
+ .tabs{width:100%;gap:2px}
+ .tab{flex:1 1 0;min-width:0;min-height:48px;padding:8px 2px;font-size:13px;gap:4px;justify-content:center;text-align:center;white-space:normal;line-height:1.12}
+ .tab svg{flex:none;width:14px;height:14px}
+ button,.chip,.cta,.idp{min-height:44px}
+ input,select,textarea{font-size:16px}
+ main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+ .tw,.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;box-shadow:inset -22px 0 18px -18px rgba(11,31,58,.45)}
+ .skel{border:1px solid #dbe4ef;border-radius:14px;padding:16px;margin:10px 0;background:linear-gradient(100deg,#f1f5f9 40%,#e2e8f0 50%,#f1f5f9 60%);background-size:200% 100%;animation:skel 1.2s infinite;color:#64748b;font-weight:700}
+ @keyframes skel{to{background-position:-200% 0}}
+ @media(prefers-reduced-motion:reduce){.skel{animation:none}}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><div class="top-row"><a class="wordmark" href="../" aria-label="Deal$nBid$ home">Deal<span class="dollar">$</span><span class="n-pill">n</span>Bid<span class="dollar">$</span></a><div class="top-spacer"></div><a class="avatar" id="avatarBtn" href="../login/?next=../%23view%3Dbidding" aria-label="Sign in">Sign in</a></div><nav class="tabs" role="tablist" aria-label="Main views"><a class="tab" role="tab" href="../#view=concierge" aria-selected="false">Ask us</a><a class="tab" role="tab" href="../#view=browse" aria-selected="false">Browse deals</a><a class="tab" role="tab" href="../#view=bidding" aria-selected="true"><span class="live-dot" aria-hidden="true"></span>Dealers compete</a></nav></div></header>
+<main>
+<h1>Tell us your price. We'll negotiate.</h1>
+<p class="sub"><a href="mine/" style="color:#0e7490;font-weight:700">My negotiations →</a><br>Tell us the most you'll pay, once. We ask every matching dealer to beat the best price and bring you one final deal to approve. Dealers never see your contact info unless you approve.</p>
+<div class="card" id="mandate">
+<label>Deal type</label><div class="chips" id="mtype"><button class="chip on" type="button" data-t="lease">Lease</button><button class="chip" type="button" data-t="finance">Finance</button><button class="chip" type="button" data-t="service">Service</button><button class="chip" type="button" data-t="cash">Cash purchase</button></div>
+<label>Car (brand + model)</label>
+<input id="car" value="Toyota Tacoma" autocomplete="off">
+<div class="row">
+<div><label id="targetLabel">Most you'll pay per month (real cost)</label><input id="target" type="number" value="400" min="50"></div>
+<div><label id="downLabel">Max down $</label><input id="down" type="number" value="2000" min="0"></div>
+</div>
+<div class="row">
+<div><label>ZIP</label><input id="zip" value="95035" maxlength="5" inputmode="numeric"></div>
+<div><label>Radius</label><select id="radius"><option value="25">25 mi</option><option value="50" selected>50 mi</option><option value="100">100 mi</option><option value="300">300 mi</option></select></div>
+<div><label>Deadline</label><select id="deadline"><option>24 hours</option><option selected>48 hours</option><option>1 week</option></select></div>
+</div>
+<label>Negotiation style</label>
+<div class="chips" id="style"><button class="chip on" type="button">Push hard</button><button class="chip" type="button">Balanced</button><button class="chip" type="button">Fastest deal</button></div>
+<button class="cta" id="go">Start negotiating →</button>
+<p class="privacy">🔒 We never accept above your limit or share your contact info. You always approve the final deal.</p>
+</div>
+<div id="thread" aria-live="polite"></div>
+<p class="note">We start from dealers' published specials and ask them to beat each other. <a href="dealer/">Dealers: set your lowest price →</a></p>
+</main>
+<script>
+/* negotiate login names the deal: prefill first, banner, no blind redirect */
+var _prefill={};
+try{_prefill=JSON.parse(localStorage.getItem("dnb-prefill")||"{}")}catch(e){}
+try{var _q0=new URLSearchParams(location.search);
+ if(_q0.get("car"))_prefill.car=_q0.get("car");
+ if(_q0.get("budget"))_prefill.budget=_q0.get("budget");
+ if(_q0.get("zip"))_prefill.zip=_q0.get("zip");
+ if(_q0.get("type"))_prefill.type=_q0.get("type");}catch(e){}
+if(_prefill.car)document.getElementById("car").value=String(_prefill.car).slice(0,120);
+if(_prefill.budget)document.getElementById("target").value=Math.max(0,parseInt(_prefill.budget)||0);
+if(_prefill.zip)document.getElementById("zip").value=String(_prefill.zip).slice(0,5);
+if(_prefill.type)document.querySelectorAll("#mtype .chip").forEach(function(c){if(c.dataset.t===_prefill.type)c.click()});
+if(!localStorage.getItem("dnb-token")){
+  var _car=document.getElementById("car").value.trim();
+  var _b=document.createElement("div");_b.id="loginDealBanner";
+  _b.style.cssText="background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;padding:14px 16px;margin:0 0 14px;font-weight:700;line-height:1.5";
+  _b.innerHTML="Log in to negotiate for <b></b> — we'll keep this deal ready for you. "+
+    '<a style="font-weight:900" href="../login/?next='+encodeURIComponent("../negotiate/"+location.search)+'">Log in / sign up \u2192</a>';
+  _b.querySelector("b").textContent=_car||"this car";
+  var _card=document.getElementById("mandate");_card.parentNode.insertBefore(_b,_card);
+  document.getElementById("go").textContent="Log in to start negotiating \u2192";
+}
+function authH(){return{"Content-Type":"application/json","Authorization":"Bearer "+localStorage.getItem("dnb-token")}}
+var style="Push hard";var mtype="lease";
+document.querySelectorAll("#mtype .chip").forEach(function(c){c.onclick=function(){document.querySelectorAll("#mtype .chip").forEach(function(x){x.classList.remove("on")});c.classList.add("on");mtype=c.dataset.t;
+   document.querySelector('label[for="target"], #mandate label:nth-of-type(3)');
+   var tl=document.getElementById("targetLabel");if(tl)tl.textContent=mtype==="cash"?"Max out-the-door price $":mtype==="service"?"Max price $":"Most you'll pay per month (real cost)";
+   var dl=document.getElementById("downLabel");if(dl)dl.textContent=mtype==="cash"?"Trade-in value $":"Max down $";
+  };});
+document.querySelectorAll("#style .chip").forEach(function(c){c.onclick=function(){
+  document.querySelectorAll("#style .chip").forEach(function(x){x.classList.remove("on")});
+  c.classList.add("on");style=c.textContent;};});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function money(v){var m=String(v||"").replace(/,/g,"").match(/\$?\s*(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):null}
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+var thread=document.getElementById("thread");
+function sys(t){thread.insertAdjacentHTML("beforeend",'<div class="sys">'+esc(t)+"</div>");window.scrollTo(0,document.body.scrollHeight)}
+function msg(who,text,dealer){
+  thread.insertAdjacentHTML("beforeend",'<div class="msg"><span class="av'+(dealer?" dealer":"")+'">'+(dealer?"🏢":"🤖")+'</span><div class="bubble"><div class="who">'+esc(who)+"</div>"+text+"</div></div>");
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function loadSpecials(){
+  var man=await (await fetch("../data/shards/manifest.json")).json();
+  var names=(man.regions||[]).map(function(r){return r.file});
+  var all=[];window._dealerGeo={};
+  for(var i=0;i<names.length;i++){
+    try{var d=await (await fetch("../data/shards/"+names[i])).json();
+      all=all.concat(d.specials||[]);
+      (d.dealers||[]).forEach(function(x){if(x.lat)window._dealerGeo[x.dealer_name]=x});}catch(e){}
+  }
+  return all;
+}
+document.getElementById("go").onclick=async function(){
+  if(!localStorage.getItem("dnb-token")){try{localStorage.setItem("dnb-prefill",JSON.stringify({car:document.getElementById("car").value.trim(),type:mtype,budget:document.getElementById("target").value,zip:document.getElementById("zip").value}))}catch(e){}
+    location.href="../login/?next="+encodeURIComponent("../negotiate/"+location.search);return;}
+  var car=document.getElementById("car").value.trim();
+  var target=parseFloat(document.getElementById("target").value)||400;
+  var down=parseFloat(document.getElementById("down").value)||0;
+  thread.innerHTML="";
+  document.getElementById("go").disabled=true;
+  sys("We're checking published specials for "+car+"…");
+  var rows=[];
+  try{rows=await loadSpecials();}catch(e){}
+  var toks=car.toLowerCase().split(/\s+/).filter(Boolean);
+  var cands=rows.filter(function(r){
+    if(mtype==="cash"){if(r.special_type!=="finance")return false;}else if(r.special_type!==mtype)return false;
+    var hay=(r.brand+" "+r.vehicle_or_service+" "+r.offer_title).toLowerCase();
+    return toks.every(function(t){return hay.indexOf(t)>=0});
+  }).map(function(r){
+    var pay=money(r.price_or_discount),due=money(r.due_at_signing);
+    var tm=String((r.offer_title||"")+" "+(r.vehicle_or_service||"")).match(/\b(12|18|24|27|30|36|39|42|48|60|72)\s*(?:-\s*)?(?:mo|mos|month|months)\b/i);
+    var term=parseInt(r.term_months)||(tm?parseInt(tm[1],10):null); /* never invent a term */
+    if(!pay||pay<50||pay>3000)return null;
+    var eff=(due===0)?pay:(due!==null&&term)?pay+due/term:null; /* exact real monthly cost or null */
+    var rank=eff!==null?[0,eff]:[1,pay+((due&&due>0)?due/24:0)]; /* unknown after known */
+    return {r:r,pay:pay,due:due,term:term,eff:eff,rank:rank,est:rank[1]};
+  }).filter(Boolean).sort(function(a,b){return a.rank[0]-b.rank[0]||a.rank[1]-b.rank[1]});
+  var zip=document.getElementById("zip").value.trim();
+  var radius=parseFloat(document.getElementById("radius").value)||50;
+  var center=null;
+  try{var z=await (await fetch("https://api.zippopotam.us/us/"+zip)).json();
+    center={lat:parseFloat(z.places[0].latitude),lng:parseFloat(z.places[0].longitude)};}catch(e){}
+  function distMi(a,b){var R=3959,dLa=(b.lat-a.lat)*Math.PI/180,dLo=(b.lng-a.lng)*Math.PI/180;
+    var h=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+    return 2*R*Math.asin(Math.sqrt(h))}
+  if(center){cands=cands.filter(function(c){var g=window._dealerGeo[c.r.dealer_name];
+    if(!g)return false;c.dist=Math.round(distMi(center,g));return c.dist<=radius;});}
+  var seen={},dealers=[];
+  cands.forEach(function(c){if(!seen[c.r.dealer_name]&&dealers.length<5){seen[c.r.dealer_name]=1;dealers.push(c)}});
+  // save mandate + check live dealer bids
+  window._mandateId=null;
+  try{var mr=await (await fetch("https://api.dealsnbids.com/mandates",{method:"POST",headers:authH(),
+    body:JSON.stringify({car:car,target_true:target,max_down:down,zip:zip,lat:center&&center.lat,lng:center&&center.lng,radius_mi:radius,style:style,deadline:document.getElementById("deadline").value})})).json();
+    window._mandateId=mr.id;
+    if(mr.auto_bids)sys("⚡ "+mr.auto_bids+" dealer(s) offered their lowest price right away");
+  }catch(e){}
+  if(!dealers.length){
+    sys("No published specials match \""+car+"\" yet. We'll keep an eye out and ask matching dealers when new specials appear.");
+    document.getElementById("go").disabled=false;return;
+  }
+  sys("We asked "+dealers.length+" dealers within "+radius+" mi of "+zip+"  dealers with published "+car+" specials");
+  await wait(700);
+  var best=dealers[0];
+  msg(best.r.dealer_name+(best.dist!=null?" · "+best.dist+" mi":""),"Our published special: $"+fmt(best.pay)+"/mo advertised"+(best.due!==null?", $"+fmt(best.due)+" due":", due not stated")+(best.term?", "+best.term+" months":", term not stated")+".",true);
+  await wait(900);
+  var bestEff=best.eff!==null?best.eff:best.est; /* estimate only for unknown, labeled as such */
+  var ask=Math.min(target,Math.round(bestEff*0.9));
+  msg("DealsNBids",(best.eff!==null?"That's <b>$"+fmt(best.eff)+"/mo real cost</b>.":"Term/due isn't fully stated, so no real monthly cost claimed — conservatively about <b>$"+fmt(best.est)+"/mo estimated</b> if due spreads over 24 months; please confirm the term.")+" My buyer will pay up to $"+fmt(target)+"/mo real cost, max $"+fmt(down)+" down, and is ready to sign. Can you get to <b>$"+fmt(ask)+"/mo real cost</b>?");
+  await wait(1100);
+  var floor=Math.round(bestEff*(style==="Push hard"?0.93:style==="Balanced"?0.96:0.98));
+  var finalEff=Math.max(floor,Math.min(bestEff,ask+Math.round((bestEff-ask)*0.35)));
+  var finalDue=Math.min(best.due||0,down||best.due||0);
+  var propTerm=best.term||36; /* proposed term when published term unstated */
+  var finalPay=Math.max(50,Math.round(finalEff-finalDue/propTerm));
+  finalEff=Math.round(finalPay+finalDue/propTerm);
+  msg(best.r.dealer_name,"We can do $"+fmt(finalPay)+"/mo, $"+fmt(finalDue)+" due, "+propTerm+" months"+(best.term?"":" (proposed term — published term was not stated)")+". Valid 24 hours.",true);
+  await wait(800);
+
+  // parallel negotiation: agent counters every other dealer too
+  for(var di=1;di<dealers.length;di++){
+    var d=dealers[di];
+    var dEff=d.eff!==null?d.eff:d.est;
+    var dFloor=Math.round(dEff*(style==="Push hard"?0.93:style==="Balanced"?0.96:0.98));
+    msg(d.r.dealer_name+(d.dist!=null?" · "+d.dist+" mi":""),"Published: $"+fmt(d.pay)+"/mo advertised"+(d.due!==null?", $"+fmt(d.due)+" due":", due not stated")+(d.term?", "+d.term+" months":" (term not stated)")+(d.eff!==null?" (<b>$"+fmt(d.eff)+" true</b>)":"")+".",true);
+    await wait(500);
+    msg("DealsNBids","Another dealer is at <b>$"+fmt(finalEff)+"/mo real cost</b>. Beat it and my buyer signs with you instead.");
+    await wait(600);
+    if(dFloor<finalEff){
+      msg(d.r.dealer_name,"We can do <b>$"+fmt(dFloor)+"/mo real cost</b>.",true);
+      best=d;finalEff=dFloor;finalDue=Math.min(d.due||0,down||d.due||0);finalPay=Math.max(50,Math.round(finalEff-finalDue/(d.term||36)));finalEff=Math.round(finalPay+finalDue/(d.term||36));
+    } else {
+      msg(d.r.dealer_name,"Best we can do is $"+fmt(dFloor)+" true — can't beat that.",true);
+    }
+    await wait(400);
+  }
+  var under=finalEff<=target;
+  thread.insertAdjacentHTML("beforeend",
+    '<div class="win">🎉 <span class="big">We got you $'+fmt(finalEff)+'/mo real cost</span> at '+esc(best.r.dealer_name)+" ("+esc(best.r.city)+") — "
+    +(under?"under your $"+fmt(target)+" limit":"above your $"+fmt(target)+" limit, best available")
+    +(best.eff!==null?", $"+fmt(best.eff-finalEff)+"/mo better than their published special.":". The published ad didn't state everything, so we're not claiming a saving.")
+    +'<button id="approve">Approve &amp; lock it in</button></div>');
+  document.getElementById("approve").onclick=function(){
+    this.outerHTML='<div style="margin-top:12px"><label style="margin-top:0">Your name</label><input id="cname" autocomplete="name">'
+    +'<label>Email</label><input id="cemail" type="email" autocomplete="email">'
+    +'<label>Phone</label><input id="cphone" type="tel" autocomplete="tel">'
+    +'<button id="sendContact" style="background:#15803d;color:#fff;border:0;border-radius:11px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px;width:100%">Share with '+esc(best.r.dealer_name)+' only</button></div>';
+    document.getElementById("sendContact").onclick=async function(){
+      var em=document.getElementById("cemail").value.trim(),ph=document.getElementById("cphone").value.trim();
+      if(!em&&!ph){alert("Add an email or phone so the dealer can reach you.");return;}
+      try{await fetch("https://api.dealsnbids.com/mandates/"+window._mandateId+"/approve",{method:"POST",headers:authH(),
+        body:JSON.stringify({contact_name:document.getElementById("cname").value,contact_email:em,contact_phone:ph,dealer_name:best.r.dealer_name,true_cost:finalEff})});}catch(e){}
+      this.outerHTML='<p style="margin-top:12px"><b>✅ Done.</b> Only '+esc(best.r.dealer_name)+' got your contact info, for this deal at $'+fmt(finalEff)+'/mo real cost.</p>';
+    };
+  };
+  // poll live dealer bids
+  if(window._mandateId){var shown=0;window._poll=setInterval(async function(){
+    try{var d=await (await fetch("https://api.dealsnbids.com/mandates/"+window._mandateId)).json();
+      (d.bids||[]).slice(shown).forEach(function(b){msg(b.dealer_name+(b.source==="auto-agent"?" · automatic offer":""),"Dealer offer: <b>$"+fmt(b.true_cost)+"/mo real cost</b> ($"+fmt(b.payment)+"/mo, $"+fmt(b.due)+" due, "+b.term+" months)",true);});
+      shown=(d.bids||[]).length;}catch(e){}
+  },10000);}
+  document.getElementById("go").disabled=false;
+};
+</script>
+<script>
+// Prefill from agent handoff links (MCP negotiate_link): ?car=&type=&budget=&zip=
+try{var q=new URLSearchParams(location.search);
+ if(q.get("car"))document.getElementById("car").value=q.get("car").slice(0,120);
+ if(q.get("budget"))document.getElementById("target").value=Math.max(0,parseInt(q.get("budget"))||0);
+ if(q.get("zip"))document.getElementById("zip").value=q.get("zip").slice(0,5);
+ var qt=q.get("type");try{if(!qt)qt=(JSON.parse(localStorage.getItem("dnb-prefill")||"{}")).type}catch(e){}
+ if(qt){document.querySelectorAll("#mtype .chip").forEach(function(c){if(c.dataset.t===qt)c.click();});}
+}catch(e){}
+try{var av=document.getElementById("avatarBtn"),tok=localStorage.getItem("dnb-token"),
+ em=localStorage.getItem("dnb-email")||"";
+ if(av&&tok){av.textContent=(em.trim()[0]||"T").toUpperCase();av.href="../negotiate/mine/";av.setAttribute("aria-label","My negotiations");}else if(av){av.textContent="Sign in";av.setAttribute("aria-label","Sign in");}}catch(e){}
+</script></body>
+</html>

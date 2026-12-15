@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dealer bidding — DealsNBids</title>
+<meta property="og:image" content="https://dealsnbids.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DealsNBids — Tell us the car you want. We find the deal, then negotiate for you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dealsnbids.com/og-image.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f2f5f9;color:#16324f}
+header{background:#16324f;padding:12px 20px}.logo{font-family:Nunito,system-ui,sans-serif;font-size:23px;font-weight:900;color:#fff;text-decoration:none}.logo .d{color:#4ade80}.logo .n{display:inline-block;background:#fff;color:#16324f;border-radius:999px;padding:0 9px;margin:0 2px}
+main{max-width:640px;margin:0 auto;padding:22px 16px 60px}h1{font-size:28px;margin:6px 0}
+.sub{color:#64748b;line-height:1.55}.card{background:#fff;border:1px solid #dbe4ef;border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;color:#94a3b8;margin:12px 0 5px}
+input{width:100%;border:1px solid #dbe4ef;border-radius:11px;padding:12px;font-size:16px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button{background:#15803d;color:#fff;border:0;border-radius:12px;padding:14px 18px;font-weight:800;font-size:15px;cursor:pointer;width:100%;margin-top:16px}
+.lead{border:1px solid #dbe4ef;border-radius:12px;padding:13px;margin-bottom:10px;background:#fff}
+.lead b{font-size:16px}.meta{color:#64748b;font-size:13.5px;margin-top:3px;line-height:1.5}
+</style><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2316324f%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2747%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%234ade80%27%20text-anchor%3D%27middle%27%3E%24%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#16324f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DealsNBids">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
+
+<style id="mobile-fix1-sub">/* mobile fix round1 subpage */
+@media(max-width:1023px){
+ html,body{overflow-x:clip;max-width:100%}
+ .topbar{padding-top:env(safe-area-inset-top,0px)}
+ .topbar-in{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+ .top-row{flex-wrap:wrap;gap:8px}
+ .avatar{width:auto;min-width:44px;height:44px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
+ .tabs{width:100%;gap:2px}
+ .tab{flex:1 1 0;min-width:0;min-height:48px;padding:8px 2px;font-size:13px;gap:4px;justify-content:center;text-align:center;white-space:normal;line-height:1.12}
+ .tab svg{flex:none;width:14px;height:14px}
+ button,.chip,.cta,.idp{min-height:44px}
+ input,select,textarea{font-size:16px}
+ main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+ .tw,.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;box-shadow:inset -22px 0 18px -18px rgba(11,31,58,.45)}
+ .skel{border:1px solid #dbe4ef;border-radius:14px;padding:16px;margin:10px 0;background:linear-gradient(100deg,#f1f5f9 40%,#e2e8f0 50%,#f1f5f9 60%);background-size:200% 100%;animation:skel 1.2s infinite;color:#64748b;font-weight:700}
+ @keyframes skel{to{background-position:-200% 0}}
+ @media(prefers-reduced-motion:reduce){.skel{animation:none}}
+}
+</style>
+</head><body>
+<header><a class="logo" href="../../">Deal<span class="d">$</span><span class="n">n</span>Bid<span class="d">$</span></a></header><main>
+<h1>Dealer bidding 🏢</h1>
+<p class="sub">Set the lowest price you'll accept and we'll offer it automatically to matching buyers — or make offers yourself below. You only get a buyer's contact info when they approve your offer.</p>
+<div class="card"><h2 style="margin:0">Your lowest price (automatic offers)</h2>
+<label>Dealership name</label><input id="dname" placeholder="Envision Toyota of Milpitas">
+<div class="row"><div><label>City</label><input id="dcity" placeholder="Milpitas"></div>
+<div><label>Brand</label><input id="dbrand" placeholder="Toyota"></div></div>
+<label>Lowest real monthly cost you'll accept $/mo</label><input id="dfloor" type="number" placeholder="350">
+<button id="saveFloor">Turn on automatic offers</button><p id="floorMsg" class="meta"></p></div>
+<div class="card"><h2 style="margin:0">✅ Verify your dealership</h2>
+<p class="meta">Verified when your login email domain matches your dealer website domain.</p>
+<label>Dealer website</label><input id="dweb" placeholder="https://www.yourdealer.com">
+<p class="meta">See how your offers rank vs competitors: <a href="../../dealers/">claim &amp; comparison →</a></p><button id="claimBtn">Claim &amp; verify</button><p id="claimMsg" class="meta"></p></div>
+<div class="card"><h2 style="margin:0 0 12px">Buyers looking now</h2><div id="leads">Loading…</div></div>
+</main><script>
+if(!localStorage.getItem("dnb-token"))location.href="../../login/?next=../negotiate/dealer/";
+function authH(){return{"Content-Type":"application/json","Authorization":"Bearer "+localStorage.getItem("dnb-token")}}
+var API="https://api.dealsnbids.com";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+document.getElementById("saveFloor").onclick=async function(){
+ var b={dealer_name:document.getElementById("dname").value.trim(),city:document.getElementById("dcity").value.trim(),
+ brand:document.getElementById("dbrand").value.trim(),floor_true:parseFloat(document.getElementById("dfloor").value)};
+ if(!b.dealer_name||!b.floor_true){alert("Dealership name and lowest price required.");return;}
+ await fetch(API+"/floors",{method:"POST",headers:authH(),body:JSON.stringify(b)});
+ document.getElementById("floorMsg").textContent="✅ Automatic offers on: we'll offer $"+b.floor_true+"/mo real cost on matching mandates at or above your floor.";
+};
+async function load(){
+ var d=await (await fetch(API+"/mandates/open")).json();
+ var el=document.getElementById("leads");
+ if(!d.mandates.length){el.textContent="No buyers looking right now.";return;}
+ el.innerHTML=d.mandates.map(function(m,i){
+  return '<div class="lead"><b>'+esc(m.car)+'</b><div class="meta">Will pay up to $'+Math.round(m.target_true)+'/mo real cost · max down $'+Math.round(m.max_down)
+  +' · ZIP '+esc(m.zip||"")+' · '+Math.round(m.radius_mi)+' mi · '+esc(m.style||"")+' · '+esc(m.deadline||"")+'</div>'
+  +'<div class="row"><div><label>Payment $/mo</label><input id="pay'+i+'" type="number"></div>'
+  +'<div><label>Due $</label><input id="due'+i+'" type="number" value="0"></div>'
+  +'<div><label>Term</label><input id="term'+i+'" type="number" value="36"></div></div>'
+  +'<button onclick="bid(\''+m.id+'\','+i+')">Place bid</button><p class="meta" id="msg'+i+'"></p></div>';}).join("");
+}
+async function bid(mid,i){
+ var name=document.getElementById("dname").value.trim();
+ if(!name){alert("Enter your dealership name above first.");return;}
+ var r=await (await fetch(API+"/bids",{method:"POST",headers:authH(),body:JSON.stringify({
+  mandate_id:mid,dealer_name:name,city:document.getElementById("dcity").value.trim(),
+  payment:parseFloat(document.getElementById("pay"+i).value),due:parseFloat(document.getElementById("due"+i).value)||0,
+  term:parseInt(document.getElementById("term"+i).value)||36})})).json();
+ document.getElementById("msg"+i).textContent=r.ok?("✅ Offer sent: $"+r.true_cost+"/mo real cost shown to buyer."):"Bid failed — check payment.";
+}
+document.getElementById("claimBtn").onclick=async function(){
+ var name=document.getElementById("dname").value.trim(),web=document.getElementById("dweb").value.trim();
+ if(!name||!web){alert("Enter dealership name (above) and website.");return;}
+ var r=await (await fetch(API+"/dealers/claim",{method:"POST",headers:authH(),body:JSON.stringify({dealer_name:name,website:web})})).json();
+ document.getElementById("claimMsg").textContent=r.verified?"✅ Verified dealer — badge active on your bids.":"⚠️ "+(r.reason||"Not verified yet.");
+};
+load();setInterval(load,30000);
+</script></body></html>
