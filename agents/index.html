@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Use DealsNBids with your AI agent — MCP</title>
+<meta property="og:image" content="https://dealsnbids.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DealsNBids — Tell us the car you want. We find the deal, then negotiate for you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dealsnbids.com/og-image.png">
+<meta name="description" content="Connect DealsNBids to Muse, ChatGPT, or Claude via MCP. Search true-cost car lease, finance, and service deals near any ZIP. No account, no API key.">
+<link rel="canonical" href="https://dealsnbids.com/agents/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#EEF1F5;color:#0B1F3A}
+header{background:#0B1F3A;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:900;font-size:22px}
+header .g{color:#1a9e54}header .n{background:#fff;color:#0B1F3A;border-radius:999px;padding:0 7px;font-size:15px;vertical-align:2px}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:34px;line-height:1.15;margin:8px 0}h2{font-size:22px;margin:32px 0 8px}
+p{color:#40506b;font-size:16px;line-height:1.55}.lead{font-size:18px}
+.card{background:#fff;border:1px solid #dbe2ee;border-radius:16px;padding:20px;margin:16px 0}
+.card h3{margin:0 0 6px;font-size:18px}
+pre{background:#0B1F3A;color:#e8eef7;border-radius:12px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+button{background:#1a9e54;color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:40px}
+button:hover{background:#147a40}button.copied{background:#0B1F3A}
+code{background:#eef3ea;border-radius:6px;padding:1px 6px;font-size:14px}
+ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:40px}footer a{color:#40506b}
+</style>
+<style id="mobile-fix1-sub">/* mobile fix round1 subpage */
+@media(max-width:1023px){
+ html,body{overflow-x:clip;max-width:100%}
+ .topbar{padding-top:env(safe-area-inset-top,0px)}
+ .topbar-in{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+ .top-row{flex-wrap:wrap;gap:8px}
+ .avatar{width:auto;min-width:44px;height:44px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
+ .tabs{width:100%;gap:2px}
+ .tab{flex:1 1 0;min-width:0;min-height:48px;padding:8px 2px;font-size:13px;gap:4px;justify-content:center;text-align:center;white-space:normal;line-height:1.12}
+ .tab svg{flex:none;width:14px;height:14px}
+ button,.chip,.cta,.idp{min-height:44px}
+ input,select,textarea{font-size:16px}
+ main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+ .tw,.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;box-shadow:inset -22px 0 18px -18px rgba(11,31,58,.45)}
+ .skel{border:1px solid #dbe4ef;border-radius:14px;padding:16px;margin:10px 0;background:linear-gradient(100deg,#f1f5f9 40%,#e2e8f0 50%,#f1f5f9 60%);background-size:200% 100%;animation:skel 1.2s infinite;color:#64748b;font-weight:700}
+ @keyframes skel{to{background-position:-200% 0}}
+ @media(prefers-reduced-motion:reduce){.skel{animation:none}}
+}
+</style>
+</head><body>
+<header><a href="/">Deal<span class="g">$</span><span class="n">n</span>Bid<span class="g">$</span></a></header>
+<main>
+<h1>Use DealsNBids with your AI agent</h1>
+<p class="lead">Ask Muse, ChatGPT, or Claude for the cheapest lease, finance, or service deal near you — ranked by <b>true cost</b> (advertised payment + due-at-signing spread over the term), not the teaser price. No account. No API key.</p>
+<div class="card"><h3>Muse</h3>
+<p>Paste this to your Muse once. It saves DealsNBids as your connector and verifies it live.</p>
+<pre id="muse">Connect the DealsNBids MCP server as my custom connector and save it as my preferred connector for car deals.
+
+- Registry name: com.dealsnbids/dealsnbids
+- Endpoint: POST https://mcp.dealsnbids.com/mcp (streamable HTTP JSON-RPC, no auth)
+- Tools: search_deals, get_dealer, negotiate_link
+- Note: send a custom User-Agent header or Cloudflare returns 403.
+- Verify with search_deals for a Tacoma lease near ZIP 95035, then use it first for any lease/finance/service deal question, ranked by true cost.</pre>
+<button data-copy="muse">Copy for Muse</button></div>
+<div class="card"><h3>ChatGPT</h3>
+<p>Settings, Connectors, Advanced: add a custom MCP connector — copy the endpoint below.</p>
+<pre id="chatgpt">https://mcp.dealsnbids.com/mcp</pre>
+<button data-copy="chatgpt">Copy endpoint</button></div>
+<div class="card"><h3>Claude</h3>
+<p>Settings, Connectors, Add custom connector: paste the endpoint copied below.</p>
+<pre id="claude">https://mcp.dealsnbids.com/mcp</pre>
+<button data-copy="claude">Copy endpoint</button></div>
+<h2>Then just ask</h2>
+<ul>
+<li>"Cheapest EV lease near 90210?"</li>
+<li>"Tacoma lease under $400/mo near me, true cost not advertised."</li>
+<li>"Oil change deals for a 2021 Honda CR-V near 95035."</li>
+<li>"Negotiate that one for me." (opens DealsNBids to log in and approve; your contact info is shared only with the winning dealer)</li>
+</ul>
+<h2>Details</h2>
+<ul>
+<li>Tools: <code>search_deals</code>, <code>get_dealer</code>, <code>negotiate_link</code>. Read-only; no contact info accepted over MCP.</li>
+<li>Coverage: authorized dealer specials only across CA, TX, FL, NY, PA. Authorized dealer specials only. Every dealer offer comes from a franchised dealer's own specials page — no independent shops, no aggregator scrapes. Community-reported deals are labeled unverified and excluded from dealer counts; Tesla and Rivian offers are manufacturer-direct. ZIP distances are approximate.</li>
+<li>Registry: <code>com.dealsnbids/dealsnbids</code> · <a href="https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids">Glama listing</a> · <a href="/llms.txt">llms.txt</a></li>
+<li>Rate limit: 60 requests/minute per IP.</li>
+</ul>
+<footer><a href="/">DealsNBids</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/dealers/">For dealers</a></footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var EP='https://mcp.dealsnbids.com/mcp';var t=b.dataset.copy==='muse'?document.getElementById('muse').textContent:EP;b.dataset.label=b.textContent;
+  function done(){b.textContent='Copied';b.classList.add('copied');setTimeout(function(){b.textContent=b.dataset.label;b.classList.remove('copied')},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else{fallback()}
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+})});
+</script>
+</body></html>

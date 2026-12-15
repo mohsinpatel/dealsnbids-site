@@ -1,0 +1,1403 @@
+dealer_name,brand,city,county,address,latitude,longitude,geocode_status
+Albany Ford Subaru,Ford; Subaru,Albany,Alameda,"718 San Pablo Ave, Albany, CA 94706",37.893578166312,-122.300196677912,matched
+Berkeley Honda Autocenter,Honda,Berkeley,Alameda,"2777 Shattuck Ave, Berkeley, CA 94705",37.85962401987,-122.266949367996,matched
+Tesla Berkeley,Tesla (direct sales),Berkeley,Alameda,"1731 Fourth St, Berkeley, CA 94710",37.871355176348,-122.30103285974,matched
+Toyota of Berkeley,Toyota,Berkeley,Alameda,"2400 Shattuck Ave, Berkeley, CA 94704",37.865585746335,-122.267721879056,matched
+Weatherford BMW of Berkeley,BMW; MINI,Berkeley,Alameda,"735 Ashby Ave, Berkeley, CA 94710",37.84982428165,-122.294286734913,matched
+Dublin Buick GMC,Buick; GMC,Dublin,Alameda,"4400 John Monego Ct, Dublin, CA 94568",37.704506466552,-121.876599303722,matched
+Dublin Chevrolet,Chevrolet; Cadillac,Dublin,Alameda,"4200 John Monego Ct, Dublin, CA 94568",37.70236501655,-121.876457131657,matched
+Dublin Honda,Honda,Dublin,Alameda,"6300 Dublin Blvd, Dublin, CA 94568",37.705523735442,-121.907995287755,matched
+Dublin Hyundai,Hyundai; Genesis,Dublin,Alameda,"6015 Scarlett Ct, Dublin, CA 94568",37.702164074713,-121.900329961789,matched
+Dublin Kia,Kia,Dublin,Alameda,"4300 John Monego Ct, Dublin, CA 94568",37.703442053139,-121.876510374684,matched
+Dublin Mazda,Mazda,Dublin,Alameda,"6363 Scarlett Ct, Dublin, CA 94568",37.703503633244,-121.907467756319,matched
+Dublin Nissan INFINITI,Nissan; Infiniti,Dublin,Alameda,"3800 Kaiser Rd, Dublin, CA 94568",,,unmatched
+Dublin Toyota,Toyota,Dublin,Alameda,"4321 Toyota Dr, Dublin, CA 94568",37.7029066,-121.8804443,matched-nominatim
+Dublin Volkswagen,Volkswagen,Dublin,Alameda,"6085 Scarlett Ct, Dublin, CA 94568",37.702171486783,-121.903614385055,matched
+Tesla Dublin,Tesla (direct sales),Dublin,Alameda,"6701 Amador Plaza Rd, Dublin, CA 94568",37.703375040198,-121.926054589312,matched
+Volvo Cars Dublin,Volvo,Dublin,Alameda,"5510 Scarlett Dr, Dublin, CA 94568",37.702156869498,-121.904458679635,matched
+Acura of Fremont,Acura,Fremont,Alameda,"5700 Cushing Pkwy, Fremont, CA 94538",37.499438439051,-121.98232726664,matched
+Audi Fremont,Audi,Fremont,Alameda,"43191 Boscell Rd, Fremont, CA 94538",37.504302669783,-121.976639432177,matched
+AutoNation Honda Fremont,Honda,Fremont,Alameda,"5780 Cushing Pkwy, Fremont, CA 94538",37.498107370856,-121.980637900144,matched
+BMW of Fremont,BMW,Fremont,Alameda,"5720 Cushing Pkwy, Fremont, CA 94538",37.499092004431,-121.98194071247,matched
+Fremont Buick GMC,Buick; GMC; Cadillac,Fremont,Alameda,"5939 Auto Mall Pkwy, Fremont, CA 94538",37.502974054384,-121.978393535388,matched
+Fremont Chevrolet,Chevrolet,Fremont,Alameda,"5850 Cushing Pkwy, Fremont, CA 94538",37.49710576779,-121.978991626384,matched
+Fremont Hyundai,Hyundai,Fremont,Alameda,"43690 Auto Mall Circle, Fremont, CA 94538",37.4994013,-121.9774805,matched-nominatim
+Fremont Toyota,Toyota,Fremont,Alameda,"5851 Cushing Pkwy, Fremont, CA 94538",37.501744752779,-121.978289403639,matched
+Lexus of Fremont,Lexus,Fremont,Alameda,"5600 Cushing Pkwy, Fremont, CA 94538",37.4967258,-121.9737885,matched-nominatim-address
+Mercedes-Benz of Fremont,Mercedes-Benz,Fremont,Alameda,"5760 Cushing Pkwy, Fremont, CA 94538",37.498435592142,-121.981072159879,matched
+Porsche Fremont,Porsche,Fremont,Alameda,"5740 Cushing Parkway, Fremont, CA 94538",37.498763798286,-121.981506436174,matched
+Premier Nissan of Fremont,Nissan,Fremont,Alameda,"5701 Cushing Pkwy, Fremont, CA 94538",37.498107415718,-121.973286206523,matched
+Premier Subaru of Fremont,Subaru,Fremont,Alameda,"5601 Cushing Pkwy, Fremont, CA 94538",37.497264975396,-121.97245605734,matched
+AutoNation Toyota Hayward,Toyota,Hayward,Alameda,"24773 Mission Blvd, Hayward, CA 94544",37.6614090,-122.0746766,matched-nominatim-address
+Hayward Ford,Ford,Hayward,Alameda,"25501 Mission Blvd, Hayward, CA 94544",37.6555449,-122.0701183,matched-nominatim-address
+Hayward Honda,Honda,Hayward,Alameda,"25715 Mission Blvd, Hayward, CA 94544",37.6596954,-122.0741845,matched-nominatim
+Hayward Kia,Kia,Hayward,Alameda,"25601 Mission Blvd, Hayward, CA 94544",37.6541276,-122.0703090,matched-nominatim
+Hayward Mitsubishi,Mitsubishi,Hayward,Alameda,"25716 Mission Blvd, Hayward, CA 94544",37.654489458215,-122.069341952589,matched
+Hayward Nissan,Nissan,Hayward,Alameda,"24644 Mission Blvd, Hayward, CA 94544",37.662527345235,-122.075552692367,matched
+Subaru of Hayward,Subaru,Hayward,Alameda,"25000 Mission Blvd, Hayward, CA 94544",37.659511508528,-122.073259925751,matched
+Team Volkswagen of Hayward,Volkswagen,Hayward,Alameda,"25115 Mission Blvd, Hayward, CA 94544",37.6577001,-122.0729131,matched-nominatim
+Audi Livermore,Audi,Livermore,Alameda,"3400 Las Positas Rd, Livermore, CA 94551",37.700277480956,-121.760278063414,matched
+Land Rover Livermore,Land Rover; Jaguar,Livermore,Alameda,"3500 Las Positas Rd, Livermore, CA 94551",37.700780698433,-121.759229334275,matched
+Livermore Alfa Romeo,Alfa Romeo; Maserati,Livermore,Alameda,"2232 Kitty Hawk Rd, Livermore, CA 94551",37.700162526715,-121.80736316103,matched
+Livermore Ford,Ford; Lincoln,Livermore,Alameda,"2266 Kitty Hawk Rd, Livermore, CA 94551",37.700278990157,-121.808051429258,matched
+Livermore Honda,Honda,Livermore,Alameda,"3200 Las Positas Rd, Livermore, CA 94551",37.700277480956,-121.760278063414,matched
+Livermore Subaru,Subaru,Livermore,Alameda,"3600 Las Positas Rd, Livermore, CA 94551",37.701232571773,-121.758141667238,matched
+Livermore Toyota,Toyota,Livermore,Alameda,"6200 Northfront Rd, Livermore, CA 94551",37.711886913527,-121.722295411127,matched
+Porsche Livermore,Porsche,Livermore,Alameda,"3100 Las Positas Rd, Livermore, CA 94551",37.699557278777,-121.762762168637,matched
+Fremont Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Newark,Alameda,"39639 Balentine Dr, Newark, CA 94560",37.523436008121,-121.996604833173,matched
+Fremont Ford,Ford,Newark,Alameda,"39700 Balentine Dr, Newark, CA 94560",37.523199236861,-121.995686306453,matched
+Fremont Mazda,Mazda,Newark,Alameda,"39800 Balentine Dr, Newark, CA 94560",37.522457775589,-121.994299192889,matched
+Lucid Studio Newark,Lucid (direct sales studio),Newark,Alameda,"7373 Gateway Blvd, Newark, CA 94560",37.542329669026,-122.059897879862,matched
+Winn KIA of Fremont,Kia,Newark,Alameda,"5633 John Muir Dr, Newark, CA 94560",37.524068169967,-121.993884877291,matched
+Winn Volkswagen,Volkswagen,Newark,Alameda,"39695 Balentine Dr, Newark, CA 94560",37.523057225499,-121.995892201256,matched
+Audi Oakland,Audi,Oakland,Alameda,"7201 Oakport St, Oakland, CA 94621",37.749727863258,-122.205102408205,matched
+Coliseum Lexus of Oakland,Lexus,Oakland,Alameda,"7273 Oakport St, Oakland, CA 94621",37.748576263948,-122.204118093278,matched
+Downtown Toyota-Subaru of Oakland,Toyota; Subaru,Oakland,Alameda,"4145 Broadway, Oakland, CA 94611",37.829415639818,-122.255693103891,matched
+Ford of Oakland,Ford,Oakland,Alameda,"2560 Webster St, Oakland, CA 94612",37.814539456625,-122.264497523336,matched
+Honda of Oakland,Honda,Oakland,Alameda,"3330 Broadway, Oakland, CA 94611",37.820627837724,-122.26088827665,matched
+Mercedes-Benz of Oakland,Mercedes-Benz,Oakland,Alameda,"3093 Broadway, Oakland, CA 94611",37.819303126088,-122.262015703113,matched
+Oakland Acura,Acura,Oakland,Alameda,"6701 Oakport St, Oakland, CA 94621",37.752845994898,-122.207948853603,matched
+Oakland Chevrolet,Chevrolet; Nissan,Oakland,Alameda,"2735 Broadway, Oakland, CA 94612",37.815984337496,-122.264095242865,matched
+Oakland Hyundai,Hyundai,Oakland,Alameda,"7711 Oakport St, Oakland, CA 94621",37.74601997137,-122.201868992465,matched
+Oakland Kia,Kia; Mitsubishi,Oakland,Alameda,"2500 Webster St, Oakland, CA 94612",37.814284986417,-122.264578015264,matched
+One Toyota of Oakland,Toyota,Oakland,Alameda,"8181 Oakport St, Oakland, CA 94621",37.740469414648,-122.198767002936,matched
+Volkswagen of Oakland,Volkswagen,Oakland,Alameda,"2740 Broadway, Oakland, CA 94612",37.816119764244,-122.263705985237,matched
+East Bay BMW,BMW,Pleasanton,Alameda,"4350 Rosewood Dr, Pleasanton, CA 94588",37.696633618766,-121.885880473272,matched
+Lexus of Pleasanton,Lexus,Pleasanton,Alameda,"4345 Rosewood Dr, Pleasanton, CA 94588",37.700880799458,-121.87673647262,matched
+Mercedes-Benz of Pleasanton,Mercedes-Benz,Pleasanton,Alameda,"5885 Owens Dr, Pleasanton, CA 94588",37.7004735,-121.9020509,matched-nominatim
+Stoneridge Chrysler Jeep Dodge Ram,Chrysler; Dodge; Jeep; Ram,Pleasanton,Alameda,"2700 Stoneridge Dr, Pleasanton, CA 94588",37.697453324049,-121.84833713038,matched
+F.H. Dailey Chevrolet,Chevrolet,San Leandro,Alameda,"800 Davis St, San Leandro, CA 94577",37.723049565608,-122.163823745453,matched
+San Leandro Chrysler Dodge Jeep RAM,Chrysler; Dodge; Jeep; Ram,San Leandro,Alameda,"1444 Marina Blvd, San Leandro, CA 94577",37.711871825488,-122.163575535605,matched
+San Leandro Honda,Honda,San Leandro,Alameda,"1302 Marina Blvd, San Leandro, CA 94577",37.712243345839,-122.162695406808,matched
+San Leandro Hyundai Kia,Hyundai; Kia,San Leandro,Alameda,"1066 Marina Blvd, San Leandro, CA 94577",37.712865745377,-122.161244386289,matched
+San Leandro Nissan,Nissan,San Leandro,Alameda,"1152 Marina Blvd, San Leandro, CA 94577",37.712439607554,-122.16224084667,matched
+The Ford Store San Leandro,Ford,San Leandro,Alameda,"467 Marina Blvd, San Leandro, CA 94577",37.7116998,-122.1608244,matched-nominatim
+Victory Mazda San Leandro,Mazda,San Leandro,Alameda,"680 Marina Blvd, San Leandro, CA 94577",37.714804135489,-122.156594782245,matched
+Antioch Chrysler Jeep Dodge RAM,Chrysler; Dodge; Jeep; Ram,Antioch,Contra Costa,"1810 Auto Center Dr, Antioch, CA 94509",38.0155726,-121.8221407,matched-nominatim-address
+Antioch Nissan,Nissan,Antioch,Contra Costa,"1831 Auto Center Dr, Antioch, CA 94509",38.0155726,-121.8221407,matched-nominatim-address
+Antioch Toyota,Toyota,Antioch,Contra Costa,"1817 Auto Center Dr, Antioch, CA 94509",38.0155726,-121.8221407,matched-nominatim-address
+Bill Brandt Ford,Ford,Brentwood,Contra Costa,"8100 Brentwood Blvd, Brentwood, CA 94513",37.938383752386,-121.696151438699,matched
+Acura of Concord,Acura,Concord,Contra Costa,"1340 Concord Ave, Concord, CA 94520",37.979787781328,-122.047822441694,matched
+Audi Concord,Audi,Concord,Contra Costa,"1300 Concord Ave, Concord, CA 94520",37.980078856759,-122.049462339582,matched
+BMW Concord,BMW; MINI,Concord,Contra Costa,"1967 Market St, Concord, CA 94520",37.973709028861,-122.04460350775,matched
+Concord Chevrolet,Chevrolet,Concord,Contra Costa,"1330 Concord Ave, Concord, CA 94520",37.979848440681,-122.048138596169,matched
+Concord Honda,Honda,Concord,Contra Costa,"1461 Concord Ave, Concord, CA 94520",37.979441551446,-122.045449695087,matched
+Concord Kia,Kia,Concord,Contra Costa,"2199 Meridian Park Blvd, Concord, CA 94520",37.975910196765,-122.056366207572,matched
+Concord Mazda,Mazda,Concord,Contra Costa,"1001 Burnett Ave, Concord, CA 94520",37.975585252258,-122.062004565983,matched
+Concord Nissan,Nissan,Concord,Contra Costa,"1290 Concord Ave, Concord, CA 94520",37.980149713546,-122.049882550765,matched
+Concord Toyota,Toyota,Concord,Contra Costa,"1090 Concord Ave, Concord, CA 94520",37.978677619336,-122.059251772831,matched
+Future Chrysler Dodge Jeep Ram of Concord,Chrysler; Dodge; Jeep; Ram,Concord,Contra Costa,"2121 Diamond Blvd, Concord, CA 94520",37.975099488741,-122.058939336749,matched
+Future Ford of Concord,Ford; Lincoln,Concord,Contra Costa,"2285 Diamond Blvd, Concord, CA 94520",37.977620194626,-122.061056262263,matched
+Future Hyundai of Concord,Hyundai,Concord,Contra Costa,"4901 Marsh Drive, Concord, CA 94520",37.99901930623,-122.053019399784,matched
+Lehmer's Concord Buick GMC,Buick; GMC,Concord,Contra Costa,"1905 Market St, Concord, CA 94520",37.97128260706,-122.045944486995,matched
+Lexus of Concord,Lexus,Concord,Contra Costa,"2001 Market St, Concord, CA 94520",37.97507156763,-122.043866127496,matched
+El Cerrito Honda,Honda,El Cerrito,Contra Costa,"11755 San Pablo Ave, El Cerrito, CA 94530",37.927159007957,-122.319909932523,matched
+All Star Ford,Ford,Pittsburg,Contra Costa,"3800 Century Way, Pittsburg, CA 94565",38.008192635627,-121.848318013638,matched
+All Star Hyundai,Hyundai,Pittsburg,Contra Costa,"3950 Century Ct, Pittsburg, CA 94565",38.007573414065,-121.846366961827,matched
+Delta Chevrolet,Chevrolet,Pittsburg,Contra Costa,"3750 Century Court, Pittsburg, CA 94565",38.008399042815,-121.848968364242,matched
+Winter Honda,Honda,Pittsburg,Contra Costa,"3850 Century Ct, Pittsburg, CA 94565",38.00798622844,-121.847667663034,matched
+Hanlees Hilltop Hyundai,Hyundai; Genesis,Richmond,Contra Costa,"3285 Auto Plaza, Richmond, CA 94806",37.985481756205,-122.319848088194,matched
+Hanlees Hilltop Nissan,Nissan,Richmond,Contra Costa,"3277 Auto Plaza, Richmond, CA 94806",37.985338204478,-122.320451801406,matched
+Hanlees Hilltop Toyota,Toyota,Richmond,Contra Costa,"3233 Auto Plaza, Richmond, CA 94806",37.9845941,-122.3236352,matched-nominatim
+Hilltop Buick GMC,Buick; GMC,Richmond,Contra Costa,"3230 Auto Plaza, Richmond, CA 94806",37.983174326134,-122.323148118446,matched
+Hilltop Chrysler Jeep Dodge,Chrysler; Dodge; Jeep; Ram,Richmond,Contra Costa,"3291 Auto Plaza, Richmond, CA 94806",37.985236567268,-122.319484944226,matched
+Hilltop Ford / Hilltop Kia,Ford; Kia,Richmond,Contra Costa,"3280 Auto Plaza, Richmond, CA 94806",37.983638688547,-122.323995371606,matched
+Autocom Nissan of Walnut Creek,Nissan,Walnut Creek,Contra Costa,"1840 N Main St, Walnut Creek, CA 94596",37.904489858784,-122.063367866209,matched
+Cole European,Jaguar; Land Rover,Walnut Creek,Contra Costa,"2103 North Main Street, Walnut Creek, CA 94596",37.907712942388,-122.064894536144,matched
+Diablo Subaru of Walnut Creek,Subaru,Walnut Creek,Contra Costa,"2646 N Main St, Walnut Creek, CA 94597",37.920701355005,-122.064481072322,matched
+Dirito Brothers Walnut Creek Volkswagen,Volkswagen,Walnut Creek,Contra Costa,"2020 N Main St, Walnut Creek, CA 94596",37.907587649571,-122.06471888365,matched
+Mercedes-Benz of Walnut Creek,Mercedes-Benz,Walnut Creek,Contra Costa,"1301 Parkside Dr, Walnut Creek, CA 94596",37.91161035622,-122.062757131632,matched
+Porsche Walnut Creek,Porsche,Walnut Creek,Contra Costa,"2555 N Main St, Walnut Creek, CA 94597",37.918616167104,-122.065367431103,matched
+Rivian Walnut Creek,Rivian (direct sales showroom),Walnut Creek,Contra Costa,"1243 Broadway Plaza, Walnut Creek, CA 94596",37.896119703321,-122.058421764636,matched
+Tesla Walnut Creek,Tesla (direct sales),Walnut Creek,Contra Costa,"1246 Broadway Plaza, Walnut Creek, CA 94596",37.896587385368,-122.058480098193,matched
+The Luxury Collection Walnut Creek,Aston Martin; Bentley; Lamborghini; Maserati; McLaren,Walnut Creek,Contra Costa,"2330 North Main Street, Walnut Creek, CA 94596",37.911791354262,-122.065365158899,matched
+Toyota Walnut Creek,Toyota,Walnut Creek,Contra Costa,"2100 N Broadway, Walnut Creek, CA 94596",37.908693970824,-122.06184204921,matched
+Volvo Cars Walnut Creek,Volvo,Walnut Creek,Contra Costa,"2791 N Main St, Walnut Creek, CA 94597",37.924988661218,-122.063108568177,matched
+Walnut Creek Cadillac,Cadillac,Walnut Creek,Contra Costa,"2390 North Main St, Walnut Creek, CA 94596",37.912778045562,-122.065432868638,matched
+Walnut Creek Chrysler Jeep Dodge Ram,Chrysler; Dodge; Jeep; Ram,Walnut Creek,Contra Costa,"2404 N Main St, Walnut Creek, CA 94596",37.91307617373,-122.065452533259,matched
+Walnut Creek Ford,Ford,Walnut Creek,Contra Costa,"1800 N Main St, Walnut Creek, CA 94596",37.903565485087,-122.062863338623,matched
+Walnut Creek Honda,Honda,Walnut Creek,Contra Costa,"1707 N Main St, Walnut Creek, CA 94596",37.902163126342,-122.062231189234,matched
+Lucid Studio Corte Madera,Lucid (direct studio sales),Corte Madera,Marin,"1802 Redwood Hwy Suite B037, Corte Madera, CA 94925",37.932374564147,-122.515948910367,matched
+Marin Acura,Acura,Corte Madera,Marin,"5860 Paradise Dr, Corte Madera, CA",37.92609103308,-122.512922023512,matched
+Marin Luxury Cars,Jaguar; Land Rover; Lotus,Corte Madera,Marin,"195 Casa Buena Dr, Corte Madera, CA 94925",37.9242655,-122.5155493,matched-nominatim-address
+MINI of Marin,MINI,Corte Madera,Marin,"5880 Paradise Dr, Corte Madera, CA",37.926540971833,-122.512134757466,matched
+Tesla Corte Madera,Tesla (direct sales),Corte Madera,Marin,"201 Casa Buena Dr, Corte Madera, CA 94925",37.915137736181,-122.512237565527,matched
+Ferrari of San Francisco,Ferrari,Mill Valley,Marin,"595 Redwood Hwy Frontage Rd, Mill Valley, CA",37.890663834573,-122.517123256684,matched
+Porsche Marin,Porsche,Mill Valley,Marin,"900 Redwood Highway, Mill Valley, CA 94941",37.898860979367,-122.515596585451,matched
+Kia of Marin,Kia,Novato,Marin,"105 Vintage Way, Novato, CA 94945",38.093500314665,-122.555183753004,matched
+Marin County Ford,Ford,Novato,Marin,"6995 Redwood Blvd, Novato, CA 94945",38.096835293947,-122.564111773357,matched
+Novato Chevrolet,Chevrolet,Novato,Marin,"7123 Redwood Blvd, Novato, CA",38.10067090542,-122.568206002543,matched
+Novato Toyota,Toyota,Novato,Marin,"115 Vintage Way, Novato, CA 94945",38.093201988221,-122.55546133822,matched
+Alfa Romeo of Marin,Alfa Romeo,San Rafael,Marin,"620 Du Bois St, San Rafael, CA 94901",37.965997368932,-122.519797853313,matched
+Audi Marin,Audi,San Rafael,Marin,"700 Francisco Blvd W, San Rafael, CA 94901",37.963637293948,-122.512977239592,matched
+Bentley San Francisco,Bentley,San Rafael,Marin,"620 Du Bois St, San Rafael, CA 94901",37.965997368932,-122.519797853313,matched
+BMW of San Rafael,BMW,San Rafael,Marin,"1599 Francisco Blvd E, San Rafael, CA 94901",37.952441416453,-122.496896679549,matched
+Cadillac Marin,Cadillac,San Rafael,Marin,"475 Francisco Blvd E, San Rafael, CA 94901",37.967154801198,-122.517505367949,matched
+INFINITI of Marin,INFINITI,San Rafael,Marin,"475 Francisco Blvd E, San Rafael, CA 94901",37.967154801198,-122.517505367949,matched
+Lamborghini San Francisco,Lamborghini,San Rafael,Marin,"620 Du Bois St, San Rafael, CA 94901",37.965997368932,-122.519797853313,matched
+Lexus of Marin,Lexus,San Rafael,Marin,"513 Francisco Boulevard East, San Rafael, CA 94901",37.966450620968,-122.516281706253,matched
+Marin Honda,Honda,San Rafael,Marin,"2 Shoreline Parkway, San Rafael, CA 94901",37.950546128327,-122.494909700823,matched
+Marin Mazda,Mazda,San Rafael,Marin,"807 Francisco Boulevard East, San Rafael, CA 94901",37.96288725952,-122.509981503189,matched
+Marin Subaru,Subaru,San Rafael,Marin,"595 Francisco Blvd E, San Rafael, CA 94901",37.965180696444,-122.514048843569,matched
+Maserati of Marin,Maserati,San Rafael,Marin,"620 Du Bois St, San Rafael, CA 94901",37.965997368932,-122.519797853313,matched
+Mercedes-Benz of Marin,Mercedes-Benz,San Rafael,Marin,"540 Francisco Blvd W, San Rafael, CA 94901",37.965384749484,-122.515863178031,matched
+Nissan Marin,Nissan,San Rafael,Marin,"511 Francisco Blvd E, San Rafael, CA 94901",37.966528513215,-122.516413904824,matched
+Pagani of San Francisco,Pagani,San Rafael,Marin,"620 Du Bois St, San Rafael, CA 94901",37.965997368932,-122.519797853313,matched
+Price Family INEOS Grenadier,INEOS Grenadier,San Rafael,Marin,"511 Francisco Blvd E, San Rafael, CA 94901",37.966528513215,-122.516413904824,matched
+Toyota Marin,Toyota,San Rafael,Marin,"445 Francisco Blvd E, San Rafael, CA 94901",37.96741892583,-122.517983885718,matched
+Volkswagen Marin,Volkswagen,San Rafael,Marin,"720 Francisco Blvd W, San Rafael, CA 94901",37.963414304513,-122.51262045203,matched
+Volvo Cars Marin,Volvo,San Rafael,Marin,"619 Francisco Blvd E, San Rafael, CA 94901",37.964888831218,-122.513534040632,matched
+Hanlees Chrysler Dodge Jeep Ram of Napa,Chrysler; Dodge; Jeep; Ram,Napa,Napa,"473 Soscol Ave, Napa, CA 94559",38.291233375552,-122.277197747522,matched
+Hanlees Napa Subaru,Subaru,Napa,Napa,"495 Soscol Ave, Napa, CA 94559",38.292183187273,-122.277830292212,matched
+Hanlees Napa Volkswagen,Volkswagen,Napa,Napa,"495 Soscol Ave, Napa, CA 94559",38.292183187273,-122.277830292212,matched
+Hansel Ford of Napa,Ford; Lincoln,Napa,Napa,"570 Soscol Ave, Napa, CA 94559",38.294024170952,-122.278974776468,matched
+Jimmy Vasser Chevrolet,Chevrolet,Napa,Napa,"583 Soscol Ave, Napa, CA 94559",38.294316683328,-122.279345213933,matched
+Jimmy Vasser Toyota of Napa,Toyota,Napa,Napa,"466 Soscol Ave, Napa, CA",38.291017261638,-122.276880888342,matched
+Kastner Honda,Honda,Napa,Napa,"480 Soscol Avenue, Napa, CA 94559",38.291757334788,-122.277396082466,matched
+Napa Nissan,Nissan,Napa,Napa,"510 Soscol Ave, Napa, CA",38.29251353425,-122.277898839514,matched
+Sager Ford,Ford,St. Helena,Napa,"21 S Main St, Saint Helena, CA",38.493986763725,-122.456075112666,matched
+BMW & MINI of San Francisco,BMW; MINI,San Francisco,San Francisco,"1675 Howard St, San Francisco, CA 94103",37.770739003125,-122.417357199529,matched
+Jaguar Land Rover San Francisco,Jaguar; Land Rover,San Francisco,San Francisco,"901 Van Ness Avenue, San Francisco, CA 94109",37.783858882087,-122.421156009436,matched
+Mercedes-Benz of San Francisco,Mercedes-Benz,San Francisco,San Francisco,"500 8th St, San Francisco, CA 94103",37.771976987613,-122.406381434171,matched
+Porsche San Francisco,Porsche,San Francisco,San Francisco,"500 8th Street, San Francisco, CA 94103",37.771976987613,-122.406381434171,matched
+Rivian San Francisco,Rivian (direct/online sales; showroom),San Francisco,San Francisco,"340 Fell St, San Francisco, CA 94102",37.775931395434,-122.423387402821,matched
+Royal Auto Group,Audi; Volkswagen; Volvo; Mazda,San Francisco,San Francisco,"280 South Van Ness Ave, San Francisco, CA 94103",37.778106727297,-122.419688111466,matched
+San Francisco Acura,Acura,San Francisco,San Francisco,"1395 Van Ness Ave, San Francisco, CA 94109",37.78837505727,-122.422125501905,matched
+San Francisco Honda,Honda,San Francisco,San Francisco,"1395 Van Ness Ave, San Francisco, CA 94109",37.78837505727,-122.422125501905,matched
+San Francisco Toyota at Geary,Toyota,San Francisco,San Francisco,"3800 Geary Blvd, San Francisco, CA 94118",37.781334504527,-122.460081975866,matched
+San Francisco Toyota at Van Ness,Toyota,San Francisco,San Francisco,"1701 Van Ness Ave, San Francisco, CA 94109",37.791320959407,-122.422697106551,matched
+Tesla San Francisco - Stonestown,Tesla (direct sales),San Francisco,San Francisco,"3251 20th Ave, San Francisco, CA 94132",37.728101207221,-122.475666963551,matched
+Tesla San Francisco - Van Ness,Tesla (direct sales),San Francisco,San Francisco,"999 Van Ness Ave, San Francisco, CA 94109",37.784682615458,-122.421321477018,matched
+Autobahn Motors,Mercedes-Benz,Belmont,San Mateo,700 Island Pkwy,37.528369027579,-122.270028784295,matched
+Ocean Honda of Burlingame,Honda,Burlingame,San Mateo,200 California Dr,37.578869513683,-122.343499784371,matched
+Porsche Audi Burlingame,"Porsche, Audi",Burlingame,San Mateo,1010 Cadillac Way,37.588721401395,-122.361153736455,matched
+Putnam Chevrolet Cadillac,"Chevrolet, Cadillac, Buick",Burlingame,San Mateo,198 California Dr,37.578815413052,-122.343372114961,matched
+Putnam Chrysler Jeep Dodge Ram,"Chrysler, Dodge, Jeep, Ram",Burlingame,San Mateo,3 California Dr,37.577048080162,-122.339512327221,matched
+Putnam Ford Burlingame,Ford,Burlingame,San Mateo,101 California Dr,37.577905478806,-122.341534804204,matched
+Putnam GMC,GMC,Burlingame,San Mateo,100 California Dr,37.578006539281,-122.341466644272,matched
+Putnam Kia Burlingame,Kia,Burlingame,San Mateo,2 California Dr,37.577132527069,-122.339404825173,matched
+Putnam Mazda,Mazda,Burlingame,San Mateo,65 California Dr,37.577566885831,-122.340736285413,matched
+Putnam Subaru of Burlingame,Subaru,Burlingame,San Mateo,85 California Dr,37.577734337909,-122.341130941819,matched
+Putnam Toyota,Toyota,Burlingame,San Mateo,50 California Dr,37.577542276517,-122.34037202357,matched
+Tesla Burlingame,Tesla (direct sales),Burlingame,San Mateo,50 Edwards Ct,37.592443108835,-122.368228658974,matched
+Volvo Cars Burlingame,Volvo,Burlingame,San Mateo,900 Peninsula Ave,37.5781345,-122.3379761,matched-nominatim-address
+Cadillac of South San Francisco,Cadillac,Colma,San Mateo,775 Serramonte Blvd,37.675329430474,-122.460104316203,matched
+Golden State INFINITI,INFINITI,Colma,San Mateo,630 Serramonte Blvd,37.671062813036,-122.464207732379,matched
+Honda of Serramonte,Honda,Colma,San Mateo,485 Serramonte Blvd,37.6770314,-122.4566345,matched-nominatim
+Lexus of Serramonte,Lexus,Colma,San Mateo,700 Serramonte Blvd,37.671268326564,-122.464007226336,matched
+Nissan of Serramonte,Nissan,Colma,San Mateo,650 Serramonte Blvd,37.6754901,-122.4613133,matched-nominatim
+Serramonte Ford,Ford,Colma,San Mateo,999 Serramonte Blvd,37.676512997393,-122.458404828992,matched
+Serramonte Kia,Kia,Colma,San Mateo,600 Serramonte Blvd,37.670924950611,-122.464368192063,matched
+Serramonte Subaru,Subaru,Colma,San Mateo,707 Serramonte Blvd,37.671711561534,-122.463909674494,matched
+Serramonte Volkswagen,Volkswagen,Colma,San Mateo,711 Serramonte Blvd,37.672004480707,-122.463971016489,matched
+Stewart Chevrolet,Chevrolet,Colma,San Mateo,780 Serramonte Blvd,37.673096531645,-122.463574836521,matched
+Tesla Colma,Tesla (direct sales),Colma,San Mateo,1500 Collins Ave,37.673486822269,-122.460067780271,matched
+Daland Nissan,Nissan,Millbrae,San Mateo,460 El Camino Real,37.603513204392,-122.393188683843,matched
+Boardwalk Chevrolet,Chevrolet,Redwood City,San Mateo,535 E Bayshore Rd,37.496698548763,-122.231291631968,matched
+Boardwalk Chrysler Dodge Jeep Ram,"Chrysler, Dodge, Jeep, Ram",Redwood City,San Mateo,1B Bair Island Rd,37.495104195895,-122.227373874195,matched
+Boardwalk Lotus,Lotus,Redwood City,San Mateo,1 Bair Island Rd,37.495104195895,-122.227373874195,matched
+Boardwalk Volkswagen,Volkswagen,Redwood City,San Mateo,1 Bair Island Rd,37.495104195895,-122.227373874195,matched
+Ferrari Silicon Valley,Ferrari,Redwood City,San Mateo,2750 El Camino Real,37.470945157147,-122.214301028957,matched
+Honda Redwood City,Honda,Redwood City,San Mateo,601 El Camino Real,37.488925630021,-122.237830945863,matched
+Hopkins Acura,Acura,Redwood City,San Mateo,1D Bair Island Rd,37.495104195895,-122.227373874195,matched
+Land Rover Redwood City,Land Rover,Redwood City,San Mateo,440 Convention Way,37.494188919558,-122.232654011747,matched
+Porsche Redwood City,Porsche,Redwood City,San Mateo,3636 Haven Avenue,37.486082143598,-122.186189336302,matched
+Putnam Lexus,Lexus,Redwood City,San Mateo,390 Convention Way,37.494896841486,-122.231309961954,matched
+Redwood City Nissan INFINITI,"Nissan, INFINITI",Redwood City,San Mateo,543 El Camino Real,37.4901354,-122.2388931,matched-nominatim-address
+Swickard Toyota 101,Toyota,Redwood City,San Mateo,386 Convention Way,37.494873629009,-122.230893286198,matched
+Towne Ford,Ford,Redwood City,San Mateo,1 Bair Island Rd,37.495104195895,-122.227373874195,matched
+Hyundai Genesis of San Bruno,"Hyundai, Genesis",San Bruno,San Mateo,1178 El Camino Real,37.636439725202,-122.420923320233,matched
+Victory Honda of San Bruno,Honda,San Bruno,San Mateo,345 El Camino Real,37.6206604,-122.4108487,matched-nominatim-address
+Victory Toyota of San Bruno,Toyota,San Bruno,San Mateo,222 San Bruno Ave E,37.630785381655,-122.411096708987,matched
+Honda San Carlos,Honda,San Carlos,San Mateo,268 Industrial Rd,37.512799792263,-122.259142508396,matched
+Peter Pan BMW,BMW,San Mateo,San Mateo,2695 S El Camino Real,37.542615275748,-122.303510234434,matched
+Tesla San Mateo,Tesla (direct sales),San Mateo,San Mateo,60 31st Ave,37.6707596,-122.4628665,matched-nominatim
+Mercedes-Benz of San Francisco,Mercedes-Benz,South San Francisco,San Mateo,2233 Gellert Blvd,37.647069646756,-122.45329069522,matched
+Freeway Toyota of Gilroy,Toyota,Gilroy,Santa Clara,6800 Automall Parkway,36.9992539,-121.5594741,matched-nominatim
+Gilroy Chevrolet Cadillac,"Chevrolet, Cadillac",Gilroy,Santa Clara,6720 Automall Dr,36.9986405,-121.5571974,matched-nominatim
+Gilroy Chrysler Dodge Jeep Ram,"Chrysler, Dodge, Jeep, Ram",Gilroy,Santa Clara,455 Automall Dr,36.9987646,-121.5585373,matched-nominatim
+Hyundai of Gilroy,Hyundai,Gilroy,Santa Clara,6700 Automall Pkwy,36.9965134,-121.5600082,matched-nominatim-address
+Nissan of Gilroy,Nissan,Gilroy,Santa Clara,6807 Automall Pkwy,36.9965134,-121.5600082,matched-nominatim-address
+Tesla Gilroy,Tesla (direct sales),Gilroy,Santa Clara,500 Automall Dr,36.9966019,-121.5576575,matched-nominatim
+Tesla Los Gatos,Tesla (direct sales),Los Gatos,Santa Clara,15500 Los Gatos Blvd,37.2425986,-121.9589881,matched-nominatim
+The Luxury Collection Los Gatos,"Aston Martin, Bentley, Czinger, Lamborghini, Lotus, Pininfarina, Rolls-Royce",Los Gatos,Santa Clara,620 Blossom Hill Rd,37.2361749,-121.9286729,matched-nominatim-address
+Envision Honda of Milpitas,Honda,Milpitas,Santa Clara,920 Thompson St,37.419025469464,-121.911879333809,matched
+Envision Toyota of Milpitas,Toyota,Milpitas,Santa Clara,950 Thompson St,37.417798258484,-121.91149630823,matched
+Tesla Milpitas,Tesla (direct sales),Milpitas,Santa Clara,447 Great Mall Dr,37.416427852702,-121.894855067184,matched
+Morgan Hill Chrysler Dodge Jeep Ram,"Chrysler, Dodge, Jeep, Ram",Morgan Hill,Santa Clara,17085 Condit Rd,37.135466462585,-121.632055512866,matched
+The Ford Store Morgan Hill,Ford,Morgan Hill,Santa Clara,17045 Condit Rd,37.134609882711,-121.631534439497,matched
+Victory Honda of Morgan Hill,Honda,Morgan Hill,Santa Clara,17100 Laurel Rd,37.131281214425,-121.636667475173,matched
+BMW of Mountain View,BMW,Mountain View,Santa Clara,150 E El Camino Real,37.379945588461,-122.07163281016,matched
+Hyundai Genesis of Mountain View,"Hyundai, Genesis",Mountain View,Santa Clara,2575 California St,37.40526354172,-122.109572264565,matched
+Anderson Honda,Honda,Palo Alto,Santa Clara,1766 Embarcadero Road,37.450620460705,-122.117990627605,matched
+Audi Palo Alto,Audi,Palo Alto,Santa Clara,1730 Embarcadero Road,37.450129242285,-122.118768830461,matched
+Magnussen's Toyota of Palo Alto,Toyota,Palo Alto,Santa Clara,690 San Antonio Road,37.415196274495,-122.103619634505,matched
+McLaren San Francisco,McLaren,Palo Alto,Santa Clara,4192 El Camino Real,37.410736018825,-122.123767300572,matched
+Mercedes-Benz of Palo Alto,Mercedes-Benz,Palo Alto,Santa Clara,1700 Embarcadero Road,37.449651639895,-122.119590580289,matched
+Rivian Palo Alto,Rivian (direct sales),Palo Alto,Santa Clara,180 El Camino Real Ste 450B,37.443860310537,-122.168037755263,matched
+Tesla Palo Alto,Tesla (direct sales),Palo Alto,Santa Clara,4180 El Camino Real,37.411354841519,-122.124264799405,matched
+Tesla Stanford Shopping Center,Tesla (direct sales),Palo Alto,Santa Clara,660 Stanford Shopping Center Suite 359B,37.442536110214,-122.170449126456,matched
+Volvo Cars Palo Alto,Volvo,Palo Alto,Santa Clara,4190 El Camino Real,37.410839778577,-122.123849392235,matched
+Alfa Romeo of San Jose,Alfa Romeo,San Jose,Santa Clara,4942 Stevens Creek Blvd,37.322925135672,-121.989313649629,matched
+Audi San Jose,Audi,San Jose,Santa Clara,3350 Stevens Creek Blvd,37.323132710588,-121.957427988371,matched
+AutoNation Volvo Cars San Jose,Volvo,San Jose,Santa Clara,4600 Stevens Creek Blvd,37.322962685577,-121.98389201334,matched
+Capitol Acura,Acura,San Jose,Santa Clara,740 Capitol Expressway Auto Mall,37.274563570268,-121.864986285146,matched
+Capitol Buick GMC,"Buick, GMC",San Jose,Santa Clara,909 Capitol Expressway Auto Mall,37.352648626532,-121.828450657659,matched-retry
+Capitol Chevrolet,Chevrolet,San Jose,Santa Clara,905 Capitol Expressway Auto Mall,37.352676028589,-121.828469557272,matched-retry
+Capitol Ford,Ford,San Jose,Santa Clara,919 Capitol Expressway Auto Mall,37.352580121389,-121.828403408629,matched-retry
+Capitol Honda,Honda,San Jose,Santa Clara,745 Capitol Expressway Auto Mall,37.35450217969,-121.829873522767,matched-retry
+Capitol Hyundai Genesis,"Hyundai, Genesis",San Jose,Santa Clara,1050 Capitol Expressway Auto Mall,37.275526564844,-121.873620614386,matched
+Capitol Kia,Kia,San Jose,Santa Clara,755 Capitol Expressway Auto Mall,37.354419824135,-121.829765168415,matched-retry
+Capitol Mazda,Mazda,San Jose,Santa Clara,980 Capitol Expressway Auto Mall,37.275380495978,-121.872156690526,matched
+Capitol Nissan-INFINITI,"Nissan, INFINITI",San Jose,Santa Clara,1120 Capitol Expressway Auto Mall,37.27566351563,-121.875084563866,matched
+Capitol Subaru,Subaru,San Jose,Santa Clara,920 Capitol Expressway Auto Mall,37.27525804489,-121.870901030469,matched
+Capitol Toyota,Toyota,San Jose,Santa Clara,765 Capitol Expressway Auto Mall,37.354338611481,-121.829665231526,matched-retry
+Capitol Volkswagen,Volkswagen,San Jose,Santa Clara,911-A Capitol Expressway Auto Mall,37.352634925503,-121.828441207853,matched-retry
+Honda of Stevens Creek,Honda,San Jose,Santa Clara,4590 Stevens Creek Blvd,37.322966701262,-121.983530690546,matched
+Jaguar Land Rover San Jose,"Jaguar, Land Rover",San Jose,Santa Clara,4040 Stevens Creek Blvd,37.323025499423,-121.972437649836,matched
+Lexus Stevens Creek,Lexus,San Jose,Santa Clara,3333 Stevens Creek Blvd,37.323390510181,-121.957089208506,matched
+Lucid Studio San Jose,Lucid (direct sales),San Jose,Santa Clara,250 Stockton Ave,37.333092032426,-121.905061644153,matched
+Mercedes-Benz of San Jose,Mercedes-Benz,San Jose,Santa Clara,3000 E Capitol Expy,37.331325988969,-121.81272427181,matched
+Mercedes-Benz of Stevens Creek,Mercedes-Benz,San Jose,Santa Clara,4500 Stevens Creek Blvd Ste A,37.322992150799,-121.98113133289,matched
+Normandin Chrysler Dodge Jeep Ram FIAT,"Chrysler, Dodge, Jeep, Ram, FIAT",San Jose,Santa Clara,900 Capitol Expressway Auto Mall,37.275225396357,-121.870479534017,matched
+San Jose Mitsubishi,Mitsubishi,San Jose,Santa Clara,3396 Stevens Creek Blvd,37.323123284223,-121.958214665704,matched
+Stevens Creek Chevrolet,Chevrolet,San Jose,Santa Clara,3640 Stevens Creek Blvd,37.323082713073,-121.964929187767,matched
+Stevens Creek Chrysler Jeep Dodge Ram,"Chrysler, Dodge, Jeep, Ram",San Jose,Santa Clara,4100 Stevens Creek Blvd,37.323021840032,-121.973490987842,matched
+Stevens Creek Kia,Kia,San Jose,Santa Clara,3566 Stevens Creek Blvd,37.323104060463,-121.962151209055,matched
+Stevens Creek Mazda,Mazda,San Jose,Santa Clara,4250 Stevens Creek Blvd,37.323000410197,-121.976627025957,matched
+Stevens Creek Subaru,Subaru,San Jose,Santa Clara,3155 Stevens Creek Blvd,37.323410062071,-121.953042147285,matched
+Stevens Creek Toyota,Toyota,San Jose,Santa Clara,4202 Stevens Creek Blvd,37.323002708571,-121.975595050747,matched
+Stevens Creek Volkswagen,Volkswagen,San Jose,Santa Clara,4490 Stevens Creek Blvd,37.322990335017,-121.980871456681,matched
+AutoNation Acura Stevens Creek,Acura,Santa Clara,Santa Clara,4747 Stevens Creek Blvd,37.3232229562,-121.986379127668,matched
+Frontier Ford,Ford,Santa Clara,Santa Clara,3701 Stevens Creek Blvd,37.323338115817,-121.966469016845,matched
+MINI of Stevens Creek,MINI,Santa Clara,Santa Clara,4201 Stevens Creek Blvd,37.323267294166,-121.976482076927,matched
+Porsche Stevens Creek,Porsche,Santa Clara,Santa Clara,4155 Stevens Creek Blvd,37.323277310377,-121.974195381296,matched
+Stevens Creek BMW,BMW,Santa Clara,Santa Clara,4343 Stevens Creek Blvd,37.323257277947,-121.978656001048,matched
+Stevens Creek Cadillac,Cadillac,Santa Clara,Santa Clara,4355 Stevens Creek Blvd,37.323257277953,-121.978739986005,matched
+Stevens Creek Hyundai,Hyundai,Santa Clara,Santa Clara,4425 Stevens Creek Blvd,37.323247303576,-121.979955076679,matched
+Stevens Creek INFINITI,INFINITI,Santa Clara,Santa Clara,4795 Stevens Creek Blvd,37.323212254486,-121.987147624449,matched
+Stevens Creek Nissan,Nissan,Santa Clara,Santa Clara,4855 Stevens Creek Blvd,37.323197415042,-121.988120265759,matched
+Nissan Sunnyvale,Nissan,Sunnyvale,Santa Clara,680 E El Camino Real,37.369829213674,-122.040483379437,matched
+Sunnyvale Chrysler Dodge Jeep Ram,"Chrysler, Dodge, Jeep, Ram",Sunnyvale,Santa Clara,1176 W El Camino Real,37.373479466743,-122.055517943772,matched
+Sunnyvale Ford,Ford,Sunnyvale,Santa Clara,650 E El Camino Real,37.369699277971,-122.039997389077,matched
+Sunnyvale Honda,Honda,Sunnyvale,Santa Clara,1048 W El Camino Real,37.372168007451,-122.050678347932,matched
+Sunnyvale Volkswagen,Volkswagen,Sunnyvale,Santa Clara,1025 E El Camino Real,37.352326618469,-122.005012943706,matched
+Tesla Sunnyvale,Tesla (direct sales),Sunnyvale,Santa Clara,750 El Camino Real,37.356415134605,-122.018712236588,matched
+Toyota Sunnyvale,Toyota,Sunnyvale,Santa Clara,898 W El Camino Real,37.370876154061,-122.044637392621,matched
+DuPratt Ford Dixon,Ford,Dixon,Solano,"1320 N 1st St, Dixon, CA 95620",38.458361899701,-121.822312825047,matched
+BMW of Napa Valley,BMW,Fairfield,Solano,"2399 Auto Mall Pkwy, Fairfield, CA 94533",38.245912571692,-122.076926305174,matched
+Fairfield Chevrolet,Chevrolet,Fairfield,Solano,"2501 Martin Rd, Fairfield, CA 94534",38.275590720896,-122.048553878094,matched
+Fairfield Subaru,Subaru,Fairfield,Solano,"2525 Martin Rd, Fairfield, CA 94534",38.275931310096,-122.048257462952,matched
+Ford Fairfield,Ford; Lincoln,Fairfield,Solano,"3050 Auto Mall Ct, Fairfield, CA 94534",38.240766914814,-122.086046740881,matched
+Future Chrysler Dodge Jeep Ram of Fairfield,Chrysler; Dodge; Jeep; Ram,Fairfield,Solano,"2595 Auto Mall Pkwy, Fairfield, CA 94533",38.243066053779,-122.082107753109,matched
+Hanlees Fairfield Nissan,Nissan,Fairfield,Solano,"2545 Auto Mall Pkwy, Fairfield, CA 94533",38.244488756799,-122.080771335011,matched
+Hanlees Fairfield Toyota,Toyota,Fairfield,Solano,"2575 Auto Mall Pkwy, Fairfield, CA 94533",38.243761939257,-122.081805027251,matched
+Hopkins Acura of Fairfield,Acura,Fairfield,Solano,"2459 Auto Mall Pkwy, Fairfield, CA 94533",38.245614917798,-122.078059942075,matched
+Mercedes-Benz of Fairfield,Mercedes-Benz,Fairfield,Solano,"2950 Auto Mall Pkwy, Fairfield, CA 94533",38.241607395241,-122.084164374767,matched
+Steve Hopkins Honda,Honda,Fairfield,Solano,"2499 Auto Mall Pkwy, Fairfield, CA 94533",38.245336256899,-122.078773727745,matched
+Volkswagen of Fairfield / Audi Napa Valley,Volkswagen; Audi,Fairfield,Solano,"2855 Auto Mall Pkwy, Fairfield, CA 94533",38.244366166326,-122.081045430569,matched
+Rio Vista Ford,Ford,Rio Vista,Solano,"1010 Highway 12, Rio Vista, CA 94571",38.162634991595,-121.699285948246,matched
+Buick GMC of Vacaville,Buick; GMC,Vacaville,Solano,"350 Orange Drive, Vacaville, CA 95687",38.372080423369,-121.952828120245,matched
+Dodge Chrysler Jeep Ram of Vacaville / Vacaville Mitsubishi,Chrysler; Dodge; Jeep; Ram; Mitsubishi,Vacaville,Solano,"681 Orange Dr, Vacaville, CA 95687",38.381590394365,-121.940141489431,matched
+Hyundai of Vacaville,Hyundai,Vacaville,Solano,"641 Orange Dr, Vacaville, CA 95687",38.379506317993,-121.942838848093,matched
+Kia of Vacaville,Kia,Vacaville,Solano,"651 Orange Dr, Vacaville, CA 95687",38.37999159828,-121.942198968261,matched
+Mazda of Vacaville,Mazda,Vacaville,Solano,"580 Orange Dr, Vacaville, CA 95687",38.3773798,-121.9466774,matched-nominatim-address
+Mazzei Chevrolet,Chevrolet,Vacaville,Solano,"631 Orange Dr, Vacaville, CA 95687",38.379055055969,-121.943450027073,matched
+Nissan of Vacaville,Nissan,Vacaville,Solano,"671 Orange Dr, Vacaville, CA 95687",38.381055695871,-121.940825329024,matched
+Toyota Vacaville,Toyota,Vacaville,Solano,"500 Orange Dr, Vacaville, CA 95687",38.3731802,-121.9502327,matched-nominatim
+Vacaville Honda,Honda,Vacaville,Solano,"751 Orange Dr, Vacaville, CA 95687",38.384620065081,-121.935549548196,matched
+Vacaville Volkswagen,Volkswagen,Vacaville,Solano,"721 Orange Dr, Vacaville, CA 95687",38.384202863375,-121.937168642595,matched
+Honda of Vallejo,Honda,Vallejo,Solano,"800 Admiral Callaghan Ln, Vallejo, CA 94591",38.126455713899,-122.227625161142,matched
+Momentum Kia,Kia,Vallejo,Solano,"4325 Sonoma Blvd, Vallejo, CA 94589",38.132809419593,-122.256214592148,matched
+Team Chevrolet Cadillac Mazda,Chevrolet; Cadillac; Mazda,Vallejo,Solano,"301 Auto Mall Parkway, Vallejo, CA 94591",,,unmatched
+Tesla Vallejo,Tesla (direct sales),Vallejo,Solano,"1001 Admiral Callaghan Ln, Vallejo, CA 94591",38.134402883303,-122.222350782387,matched
+Toyota of Vallejo,Toyota,Vallejo,Solano,"201 Auto Mall Parkway, Vallejo, CA 94591",,,unmatched
+Vallejo Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Vallejo,Solano,"4325 Sonoma Blvd, Vallejo, CA 94589",38.132809419593,-122.256214592148,matched
+Vallejo Hyundai,Hyundai,Vallejo,Solano,"3266 Sonoma Blvd, Vallejo, CA 94590",38.118566576396,-122.254670365322,matched
+Vallejo Nissan,Nissan,Vallejo,Solano,"3287 Sonoma Blvd, Vallejo, CA 94590",38.115899460846,-122.254564028018,matched
+Healdsburg Chevrolet Chrysler Dodge Jeep Ram,Chevrolet; Chrysler; Dodge; Jeep; Ram,Healdsburg,Sonoma,"1395 Healdsburg Ave, Healdsburg, CA 95448",38.62783768884,-122.872700193583,matched
+Silveira Buick GMC,Buick; GMC,Healdsburg,Sonoma,"985 Healdsburg Ave, Healdsburg, CA 95448",38.622318625218,-122.872715897312,matched
+W.C. Sanderson Ford,Ford,Healdsburg,Sonoma,"453 Healdsburg Ave, Healdsburg, CA 95448",38.612550227163,-122.871316541077,matched
+Autoworld Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Petaluma,Sonoma,"1370 Auto Center Dr, Petaluma, CA 94952",38.268451304635,-122.667875042032,matched
+Hansel Ford of Petaluma,Ford,Petaluma,Sonoma,"1120 Auto Center Dr, Petaluma, CA 94952",38.264301381619,-122.66192269266,matched
+Hansel Honda,Honda,Petaluma,Sonoma,"1310 Auto Center Dr, Petaluma, CA 94952",38.267549656072,-122.666320941393,matched
+Hansel Toyota,Toyota,Petaluma,Sonoma,"1125 Auto Center Dr, Petaluma, CA 94952",38.264984633154,-122.66208527719,matched
+North Bay Hyundai,Hyundai,Petaluma,Sonoma,"1250 Auto Center Dr, Petaluma, CA 94952",38.26670290692,-122.664835782123,matched
+Victory Chevrolet Cadillac,Chevrolet; Cadillac,Petaluma,Sonoma,"1360 Auto Center Dr, Petaluma, CA 94952",38.26830186141,-122.667615529166,matched
+CardinaleWay Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Santa Rosa,Sonoma,"2727 Dowd Dr, Santa Rosa, CA 95407",38.412193666905,-122.719563180112,matched
+Freeman Lexus,Lexus,Santa Rosa,Sonoma,"2845 Corby Ave, Santa Rosa, CA 95407",38.408352809486,-122.716475219626,matched
+Freeman Toyota,Toyota,Santa Rosa,Sonoma,"2875 Corby Ave, Santa Rosa, CA 95407",38.407488712656,-122.716477403948,matched
+Hansel BMW of Santa Rosa,BMW,Santa Rosa,Sonoma,"2925 Corby Ave, Santa Rosa, CA 95407",38.405952570881,-122.716461319832,matched
+Hansel Ford Lincoln,Ford; Lincoln,Santa Rosa,Sonoma,"3075 Corby Ave, Santa Rosa, CA 95407",38.401945452201,-122.717527835714,matched
+Hansel Mazda,Mazda,Santa Rosa,Sonoma,"2979 Corby Ave, Santa Rosa, CA 95407",38.404304664278,-122.716470714564,matched
+Hansel Subaru,Subaru,Santa Rosa,Sonoma,"2987 Corby Ave, Santa Rosa, CA 95407",38.404060532058,-122.716471918277,matched
+Hansel Volkswagen of Santa Rosa,Volkswagen,Santa Rosa,Sonoma,"2951 Corby Ave, Santa Rosa, CA 95407",38.405159127044,-122.71646650157,matched
+Jim Bone Kia,Kia,Santa Rosa,Sonoma,"1255 Santa Rosa Ave, Santa Rosa, CA 95404",38.424985110587,-122.713564140644,matched
+Jim Bone Nissan,Nissan,Santa Rosa,Sonoma,"1275 Santa Rosa Ave, Santa Rosa, CA 95404",38.424880782039,-122.71356442478,matched
+Manly Honda,Honda,Santa Rosa,Sonoma,"2777 Corby Ave, Santa Rosa, CA 95407",38.410308084641,-122.716466978596,matched
+Manly Hyundai Genesis of Santa Rosa,Hyundai; Genesis,Santa Rosa,Sonoma,"2755 Corby Ave, Santa Rosa, CA 95407",38.4109409088,-122.716473515339,matched
+Platinum Chevrolet,Chevrolet,Santa Rosa,Sonoma,"3001 Corby Ave, Santa Rosa, CA 95407",38.403633300675,-122.716474024774,matched
+Smothers European Volvo Cars,Volvo; Mercedes-Benz,Santa Rosa,Sonoma,"2881 Corby Ave, Santa Rosa, CA 95407",38.407316137916,-122.716474108482,matched
+Tesla Santa Rosa,Tesla (direct sales),Santa Rosa,Sonoma,"3286 Airway Drive, Santa Rosa, CA 95403",38.474267721559,-122.73802578183,matched
+Sonoma Chevrolet,Chevrolet,Sonoma,Sonoma,"687 W Napa St, Sonoma, CA 95476",38.293205615132,-122.471567342596,matched
+Bravo Chrysler Dodge Jeep Ram of Alhambra,Chrysler; Dodge; Jeep; Ram,Alhambra,Los Angeles,"1100 W Main St #3327, Alhambra, CA 91801",34.091507421468,-118.134691812032,matched
+Goudy Honda,Honda,Alhambra,Los Angeles,"1400 W Main St, Alhambra, CA 91801",34.091489284382,-118.138370686824,matched
+New Century BMW,BMW,Alhambra,Los Angeles,"1139 W Main St, Alhambra, CA 91801",34.09162029434,-118.135117739033,matched
+New Century Mazda,Mazda,Alhambra,Los Angeles,"1325 W Main St, Alhambra, CA 91801",34.091609390275,-118.137430907578,matched
+Nissan of Alhambra,Nissan,Alhambra,Los Angeles,"1811 W Main St, Alhambra, CA 91801",34.091568284362,-118.143142351671,matched
+Tesla Alhambra,Tesla,Alhambra,Los Angeles,"1200 W Main St, Alhambra, CA 91801",34.091502380383,-118.135926819439,matched
+Volkswagen Alhambra,Volkswagen,Alhambra,Los Angeles,"1811 W Main St, Alhambra, CA 91801",34.091568284362,-118.143142351671,matched
+Mercedes-Benz of Arcadia,Mercedes-Benz,Arcadia,Los Angeles,"101 N Santa Anita Ave, Arcadia, CA 91006",34.141402011995,-118.03152169882,matched
+George Chevrolet,Chevrolet,Bellflower,Los Angeles,"17000 Lakewood Blvd, Bellflower, CA 90706-5523",33.880152217164,-118.142544412475,matched
+Audi Beverly Hills,Audi,Beverly Hills,Los Angeles,"8850 Wilshire Blvd Beverly Hills, CA 90211",34.066967355355,-118.384984625744,matched
+Cadillac of Beverly Hills,Cadillac,Beverly Hills,Los Angeles,"8767 Wilshire Blvd #101, Beverly Hills, CA 90211",34.066949533831,-118.383107080935,matched
+Jim Falk Lexus of Beverly Hills,Lexus,Beverly Hills,Los Angeles,"9230 Wilshire Blvd, Beverly Hills, CA 90212",34.066998311822,-118.393214581968,matched
+Lucid Studio Beverly Hills,Lucid,Beverly Hills,Los Angeles,"9022 Wilshire Blvd, Beverly Hills, CA 90211",34.066998640286,-118.388469772593,matched
+Mercedes-Benz of Beverly Hills,Mercedes-Benz,Beverly Hills,Los Angeles,"8825 Wilshire Blvd, Beverly Hills, CA 90211",34.067080772451,-118.384526355958,matched
+Community Chevrolet Company,Chevrolet,Burbank,Los Angeles,"200 W Olive Ave, Burbank, CA 91502",34.175466208951,-118.314331727408,matched
+Tesla Burbank,Tesla,Burbank,Los Angeles,"811 S San Fernando Blvd, Burbank, CA 91502",34.175680877425,-118.301723951118,matched
+Audi Calabasas,Audi,Calabasas,Los Angeles,"24650 Calabasas Rd. Calabasas, CA 91302",34.149308460497,-118.663544268557,matched
+Bob Smith BMW; Bob Smith MINI,BMW; MINI,Calabasas,Los Angeles,"24500 Calabasas Rd, Calabasas, CA 91302",34.150271201253,-118.660268376552,matched
+Cadillac of Calabasas,Cadillac,Calabasas,Los Angeles,"24400 Calabasas Rd, Calabasas, CA 91302",34.150565093871,-118.658568801553,matched
+Rivian Calabasas,Rivian,Calabasas,Los Angeles,"4776 Commons Way H, Calabasas, CA 91302",34.154738996788,-118.643451960446,matched
+Dependable Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Canoga Park,Los Angeles,"21415 Roscoe Blvd, Canoga Park, CA 91304-4143",34.219842539192,-118.597848304975,matched
+Carson Nissan,Nissan,Carson,Los Angeles,"1505 E 223rd St, Carson, CA 90745",33.824379442123,-118.245531863485,matched
+Chevrolet Of Carson,Chevrolet,Carson,Los Angeles,"2201 E 223rd St, Carson, CA 90810",33.824339038151,-118.237444925377,matched
+Fletcher Jones Toyota of Carson,Toyota,Carson,Los Angeles,"1333 E 223rd St, Carson, CA 90745",33.824377225117,-118.249741865432,matched
+AutoNation Toyota Cerritos,Toyota,Cerritos,Los Angeles,"18700 Studebaker Rd, Cerritos, CA 90703",33.862684571553,-118.099556941008,matched
+Browning Mazda,Mazda,Cerritos,Los Angeles,"18827 Studebaker Rd, Cerritos, CA 90703",33.86039885634,-118.099679845377,matched
+Cerritos Acura,Acura,Cerritos,Los Angeles,"18827 Studebaker Rd, Cerritos, CA 90703",33.86039885634,-118.099679845377,matched
+Cerritos Dodge Chrysler Jeep Ram,Chrysler; Dodge; Jeep; Ram,Cerritos,Los Angeles,"18803 Studebaker Rd, Cerritos, CA 90703",33.860678228174,-118.09968217169,matched
+Cerritos INFINITI,INFINITI,Cerritos,Los Angeles,"18707 Studebaker Rd, Cerritos, CA 90703",33.861794625619,-118.099689197924,matched
+Cerritos Mitsubishi,Mitsubishi,Cerritos,Los Angeles,"10944 South St, Cerritos, CA 90703",33.858273740104,-118.101175230689,matched
+Cerritos Nissan,Nissan,Cerritos,Los Angeles,"18707 Studebaker Rd, Cerritos, CA 90703",33.861794625619,-118.099689197924,matched
+Kia of Cerritos,Kia,Cerritos,Los Angeles,"18201 Studebaker Rd, Cerritos, CA 90703",33.866185821398,-118.099717941209,matched
+Lexus of Cerritos,Lexus,Cerritos,Los Angeles,"18800 Studebaker Rd, Cerritos, CA 90703",33.861864999323,-118.09955164068,matched
+McKenna Volkswagen Cerritos,Volkswagen,Cerritos,Los Angeles,"18303 Studebaker Rd, Cerritos, CA 90703",33.865543394991,-118.099713484295,matched
+Norm Reeves Ford Superstore Cerritos,Ford,Cerritos,Los Angeles,"18900 Studebaker Rd, Cerritos, CA 90703",33.860115045149,-118.099538409362,matched
+Norm Reeves Genesis,Genesis,Cerritos,Los Angeles,"11011 South St, Cerritos, CA 90703",33.858399924463,-118.099478986819,matched
+Norm Reeves Honda Superstore,Honda,Cerritos,Los Angeles,"18500 Studebaker Rd, Cerritos, CA 90703-5337",33.864123292798,-118.099566269894,matched
+Norm Reeves Hyundai Superstore,Hyundai,Cerritos,Los Angeles,"10901 183rd St, Cerritos, CA 90703",33.86566564061,-118.101903429893,matched
+Norm Reeves Lincoln,Lincoln,Cerritos,Los Angeles,"18818 Studebaker Road, Cerritos, CA 90703",33.861549955347,-118.099549657898,matched
+Penske Buick GMC of Cerritos,Buick; GMC,Cerritos,Los Angeles,"18400 Studebaker Rd, Cerritos, CA 90703",33.86484265342,-118.099570934337,matched
+Penske Chevrolet,Chevrolet,Cerritos,Los Angeles,"18605 Studebaker Rd, Cerritos, CA 90703",33.862825079409,-118.099695858326,matched
+Volvo Cars Cerritos,Volvo,Cerritos,Los Angeles,"18303 Studebaker Rd, Cerritos, CA 90703",33.865543394991,-118.099713484295,matched
+Chevrolet of Puente Hills,Chevrolet,City of Industry,Los Angeles,"17300 Gale Ave, City of Industry, CA 91748",33.998345503393,-117.927723205363,matched
+Diamond Honda,Honda,City of Industry,Los Angeles,"17525 Gale Ave, City of Industry, CA 91748",33.996554869346,-117.923870112013,matched
+Land Rover Puente Hills,Land Rover,City of Industry,Los Angeles,"17673 Gale Ave, City of Industry, CA 91748",33.995941605594,-117.92000285568,matched
+Puente Hills Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,City of Industry,Los Angeles,"17280 Gale Ave, City of Industry, CA 91748",33.998611999776,-117.92839806369,matched
+Puente Hills Hyundai,Hyundai,City of Industry,Los Angeles,"17621 Gale Ave, City of Industry, CA 91748",33.996121849868,-117.921384143728,matched
+Puente Hills Mazda,Mazda,City of Industry,Los Angeles,"17723 Gale Ave, City of Industry, CA 91748",33.995776754518,-117.91867231149,matched
+Puente Hills Mitsubishi,Mitsubishi,City of Industry,Los Angeles,"17665 Castleton St, City of Industry, CA 91748",33.993210839102,-117.918388514693,matched
+Puente Hills Nissan,Nissan,City of Industry,Los Angeles,"17320 Gale Ave, City of Industry, CA 91748",33.99807559129,-117.92705092988,matched
+Puente Hills Toyota,Toyota,City of Industry,Los Angeles,"17070 Gale Ave, City of Industry, CA 91745",34.000558137898,-117.934822186763,matched
+Puente Hills Volkswagen,Volkswagen,City of Industry,Los Angeles,"17110 Gale Ave, City of Industry, CA 91745",34.00041799848,-117.934071579712,matched
+Knight Claremont Dodge Jeep Ram,Dodge; Jeep; Ram,Claremont,Los Angeles,"620 Auto Center Dr, Claremont, CA 91711",34.080328114001,-117.726579631214,matched
+Covina Hills Chevrolet,Chevrolet,Covina,Los Angeles,"635 S Citrus Ave, Covina, CA 91723",34.077805839401,-117.890242650853,matched
+Covina Volkswagen,Volkswagen,Covina,Los Angeles,"528 S Citrus Ave, Covina, CA 91723",34.080888407653,-117.890048804244,matched
+Thomas Acura,Acura,Covina,Los Angeles,"580 S Citrus Ave, Covina, CA 91723",34.079556148005,-117.890048329539,matched
+Acura of Los Angeles Westside,Acura,Culver City,Los Angeles,"6250 W Slauson Ave, Culver City, CA 90230",33.988432387259,-118.39477172979,matched
+Chevrolet of Culver City,Chevrolet,Culver City,Los Angeles,"6101 W Slauson Ave, Culver City, CA 90230",33.988582418311,-118.392021498723,matched
+Culver City Honda,Honda,Culver City,Los Angeles,"9055 Washington Blvd, Culver City, CA 90232",34.025723575205,-118.39081964391,matched
+Culver City Toyota,Toyota,Culver City,Los Angeles,"9077 Washington Blvd, Culver City, CA 90232",34.025211531841,-118.391643171828,matched
+Champion Chrysler Jeep Dodge RAM FIAT,Chrysler; Dodge; Jeep; Ram; Fiat,Downey,Los Angeles,"9655 Firestone Blvd, Downey, CA 90241",33.929184076021,-118.111015079485,matched
+Downey Hyundai,Hyundai,Downey,Los Angeles,"7550 Firestone Blvd, Downey, CA 90241",33.946976817238,-118.145974857529,matched
+Downey Nissan,Nissan,Downey,Los Angeles,"7321 Firestone Blvd, Downey, CA 90241",33.947158033152,-118.151169894992,matched
+Penske Toyota of Downey,Toyota,Downey,Los Angeles,"9136 Firestone Blvd, Downey, CA 90241",33.934066240113,-118.12120333457,matched
+Precision Honda,Honda,Downey,Los Angeles,"11000 Florence Ave, Downey, CA 90241",33.936934241909,-118.096625987253,matched
+Envision Ford of Duarte,Ford,Duarte,Los Angeles,"1031 Central Ave, Duarte, CA 91010",34.13599889071,-117.981417181795,matched
+Car Pros Honda El Monte,Honda,El Monte,Los Angeles,"3464 Peck Rd, El Monte, CA 91731",34.070534470121,-118.026176469999,matched
+CardinaleWay Hyundai of El Monte,Hyundai,El Monte,Los Angeles,"3462 Peck Rd, El Monte, CA 91731",34.070447227452,-118.026266325897,matched
+El Monte Nissan,Nissan,El Monte,Los Angeles,"3428 Peck Rd, El Monte, CA 91731",34.06964090266,-118.027097599795,matched
+Longo Lexus,Lexus,El Monte,Los Angeles,"3530 Peck Rd, El Monte, CA 91731",34.072142074046,-118.024521943185,matched
+Longo Toyota,Toyota,El Monte,Los Angeles,"3534 Peck Rd, El Monte, CA 91731-3526",34.072275391238,-118.02438449321,matched
+Rivian El Segundo,Rivian,El Segundo,Los Angeles,"860 CA-1 #116, El Segundo, CA 90245",33.928456803866,-118.401988140028,matched
+Gardena Honda,Honda,Gardena,Los Angeles,"15541 S Western Ave, Gardena, CA 90249",33.889971334054,-118.309208851272,matched
+Gardena Nissan,Nissan,Gardena,Los Angeles,"1670 W Redondo Beach Blvd, Gardena, CA 90247",33.889285716412,-118.306581040832,matched
+South Bay Toyota,Toyota,Gardena,Los Angeles,"18416 S Western Ave, Gardena, CA 90248-3823",33.863620597881,-118.309079007194,matched
+Acura of Glendale,Acura,Glendale,Los Angeles,"505 S Brand Blvd, Glendale, CA 91204",34.140511712215,-118.255090633804,matched
+Car Pros Kia Glendale,Kia,Glendale,Los Angeles,"400 S Brand Blvd, Glendale, CA 91204",34.141517197613,-118.254839202302,matched
+Glendale Chevrolet,Chevrolet,Glendale,Los Angeles,"1400 S Brand Blvd, Glendale, CA 91204",34.128632979891,-118.254754232651,matched
+Glendale Dodge Chrysler Jeep Ram,Chrysler; Dodge; Jeep; Ram,Glendale,Los Angeles,"900 S Brand Blvd, Glendale, CA 91204",34.135795216337,-118.254807179003,matched
+Glendale INFINITI,INFINITI,Glendale,Los Angeles,"812 Brand Blvd, Glendale, CA 91204",34.13694637803,-118.254815364838,matched
+Glendale Nissan,Nissan,Glendale,Los Angeles,"727 S Brand Blvd, Glendale, CA 91204",34.13788871313,-118.255083179045,matched
+Honda of Glendale,Honda,Glendale,Los Angeles,"1331 E Colorado St, Glendale, CA 91205",34.142760698772,-118.2363463562,matched
+Hyundai of Glendale,Hyundai,Glendale,Los Angeles,"411 S Brand Blvd, Glendale, CA 91204",34.141427380071,-118.255100239878,matched
+Lexus of Glendale,Lexus,Glendale,Los Angeles,"1221 S Brand Blvd, Glendale, CA 91204",34.131421060796,-118.255043274015,matched
+New Century Honda,Honda,Glendale,Los Angeles,"1235 S Brand Blvd, Glendale, CA 91204",34.131006569691,-118.255039480993,matched
+New Century Volkswagen,Volkswagen,Glendale,Los Angeles,"1220 S Brand Blvd, Glendale, CA 91204",34.131534043568,-118.254782051883,matched
+Pacific BMW,BMW,Glendale,Los Angeles,"800 S Brand Blvd, Glendale, CA 91204",34.137091041731,-118.254816365927,matched
+CardinaleWay Hyundai of Glendora,Hyundai,Glendora,Los Angeles,"1253 S Lone Hill Ave, Glendora, CA 91740",34.116754870579,-117.829066977876,matched
+Colley Ford,Ford,Glendora,Los Angeles,"1945 Auto Centre Dr, Glendora, CA 91740",34.117660958907,-117.827525613813,matched
+Glendora Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Glendora,Los Angeles,"931 S Lone Hill Ave, Glendora, CA 91740",34.119519821008,-117.829065885659,matched
+Toyota of Glendora,Toyota,Glendora,Los Angeles,"1949 Auto Centre Dr, Glendora, CA 91740",34.117661333934,-117.827114177097,matched
+Pacific Volkswagen,Volkswagen,Hawthorne,Los Angeles,"14900 Hindry Ave, Hawthorne, CA 90250",33.899959038817,-118.372037547802,matched
+Porsche South Bay,Porsche,Hawthorne,Los Angeles,"14610 Hindry Ave, Hawthorne, CA 90250",33.899784200075,-118.37203630521,matched
+South Bay Ford,Ford,Hawthorne,Los Angeles,"5100 W Rosecrans Ave, Hawthorne, CA 90250-6620",33.901673776595,-118.367126306347,matched
+Ed Butts Ford,Ford,La Puente,Los Angeles,"1515 N Hacienda Blvd, La Puente, CA 91744",34.047265083775,-117.947612243775,matched
+Antelope Valley Chevrolet,Chevrolet,Lancaster,Los Angeles,"1160 Motor Ln, Lancaster, CA 93534",34.668988375884,-118.151657365495,matched
+Diamond Mazda,Mazda,Lancaster,Los Angeles,"1015 Auto Mall Dr, Lancaster, CA 93534",34.670083244349,-118.149600473879,matched
+Honda Lancaster,Honda,Lancaster,Los Angeles,"43244 Drivers Way, Lancaster, CA 93534",34.669216913633,-118.14946012768,matched
+Hunter Dodge Chrysler Jeep Ram,Chrysler; Dodge; Jeep; Ram,Lancaster,Los Angeles,"1130 Auto Mall Dr, Lancaster, CA 93534",34.66997079811,-118.150329287532,matched
+Toyota of Lancaster,Toyota,Lancaster,Los Angeles,"43301 12th St W, Lancaster, CA 93534",34.669953204694,-118.152123111413,matched
+Trust Antelope Valley Subaru,Subaru,Lancaster,Los Angeles,"43226 Drivers Way, Lancaster, CA 93534",34.668761524233,-118.149460539483,matched
+Cabe Toyota,Toyota,Long Beach,Los Angeles,"2849 Long Beach Blvd, Long Beach, CA 90806",33.808865369931,-118.189478605507,matched
+Harbor Chevrolet,Chevrolet,Long Beach,Los Angeles,"3770 Cherry Ave, Long Beach, CA 90807",33.826300893971,-118.167479082466,matched
+Harbor Hyundai,Hyundai,Long Beach,Los Angeles,"3720 Cherry Ave, Long Beach, CA 90807",33.825699017967,-118.167476061911,matched
+Hooman Toyota of Long Beach,Toyota,Long Beach,Los Angeles,"4401 E Pacific Coast Hwy, Long Beach, CA 90804",33.789224540049,-118.141423779816,matched
+Timmons Subaru,Subaru,Long Beach,Los Angeles,"3700 Cherry Ave, Long Beach, CA 90807",33.825458267566,-118.16747485369,matched
+Timmons Volkswagen,Volkswagen,Long Beach,Los Angeles,"3940 Cherry Ave, Long Beach, CA 90807",33.8299770668,-118.167549978266,matched
+Airport Marina Ford,Ford,Los Angeles,Los Angeles,"5880 W Centinela Ave, Los Angeles, CA 90045",33.976560919538,-118.384939115925,matched
+Airport Marina Honda,Honda,Los Angeles,Los Angeles,"5850 W Centinela Ave, Los Angeles, CA 90045",33.976507965471,-118.38404269914,matched
+Felix Chevrolet,Chevrolet,Los Angeles,Los Angeles,"3330 S Figueroa St, Los Angeles, CA 90007",34.022626622293,-118.279447146904,matched
+Ford of Downtown LA,Ford,Los Angeles,Los Angeles,"509 W Washington Blvd, Los Angeles, CA 90015",34.034194885464,-118.271481021686,matched
+Honda of Downtown Los Angeles,Honda,Los Angeles,Los Angeles,"780 W Martin Luther King Jr Blvd, Los Angeles, CA 90037",34.011031760678,-118.286891037206,matched
+Honda of Hollywood,Honda,Los Angeles,Los Angeles,"6511 Santa Monica Blvd, Los Angeles, CA 90038",34.090784962574,-118.331348201897,matched
+Honda of Van Nuys,Honda,Los Angeles,Los Angeles,"6001 Van Nuys Blvd, Los Angeles, CA 91401",34.179447294498,-118.448779257143,matched
+Hyundai of Downtown Los Angeles,Hyundai,Los Angeles,Los Angeles,"800 W Martin Luther King Jr Blvd, Los Angeles, CA 90037",34.011011277152,-118.287291691561,matched
+INFINITI of Downtown LA,INFINITI,Los Angeles,Los Angeles,"635 W Washington Blvd, Los Angeles, CA 90015",34.034657721273,-118.272509562877,matched
+KIA Downtown Los Angeles,Kia,Los Angeles,Los Angeles,"2100 S Figueroa St, Los Angeles, CA 90007",34.03217456385,-118.273361099871,matched
+Land Rover Beverly Hills,Land Rover,Los Angeles,Los Angeles,"400 S La Brea Ave, Los Angeles, CA 90036",34.066828804095,-118.343949686397,matched
+Land Rover Van Nuys,Land Rover,Los Angeles,Los Angeles,"15500 Roscoe Blvd, Los Angeles, CA 91406",34.221347322857,-118.46997782982,matched
+Los Angeles Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Los Angeles,Los Angeles,"2025 S Figueroa St, Los Angeles, CA 90007",34.03279359943,-118.273122503695,matched
+Mercedes-Benz of Los Angeles,Mercedes-Benz,Los Angeles,Los Angeles,"1801 S Figueroa St, Los Angeles, CA 90015",34.035399142161,-118.271460442144,matched
+Nissan Of Downtown La,Nissan,Los Angeles,Los Angeles,"635 W Washington Blvd, Los Angeles, CA 90015",34.034657721273,-118.272509562877,matched
+Polestar Los Angeles,Polestar,Los Angeles,Los Angeles,"8333 Sepulveda Blvd, Los Angeles, CA 91343",33.962234075827,-118.396248900188,matched
+Porsche Beverly Hills,Porsche,Los Angeles,Los Angeles,"11011 Santa Monica Blvd, Los Angeles, CA 90025",34.048410551107,-118.442285021341,matched
+Porsche Downtown LA,Porsche,Los Angeles,Los Angeles,"1929 S Figueroa St, Los Angeles, CA 90007",34.033979476183,-118.27236656085,matched
+Rivian Van Nuys,Rivian,Los Angeles,Los Angeles,"7701 Haskell Ave, Los Angeles, CA 91406",34.210272722708,-118.475004288788,matched
+Sherman Oaks Cadillac,Cadillac,Los Angeles,Los Angeles,"12833 Ventura Blvd, Los Angeles, CA 91604",34.144976419611,-118.412523292927,matched
+Van Nuys Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Los Angeles,Los Angeles,"6110-6114 Van Nuys Blvd, Los Angeles, CA 91401",34.18121581234,-118.448641746171,matched
+Volkswagen of Downtown LA,Volkswagen,Los Angeles,Los Angeles,"1900 S Figueroa St Ste 100, Los Angeles, CA 90007",34.034299581707,-118.272006180078,matched
+Nissan Of Mission Hills,Nissan,Mission Hills,Los Angeles,"11000 Sepulveda Blvd, Mission Hills, CA 91345-1414",34.269425529707,-118.467003025118,matched
+BMW of Monrovia,BMW,Monrovia,Los Angeles,"1425 Mountain Ave, Monrovia, CA 91016",34.137453309219,-117.986403182433,matched
+Monrovia Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Monrovia,Los Angeles,"1450 S Shamrock Ave, Monrovia, CA 91016",34.136759696273,-117.990708736686,matched
+Sierra Chevrolet,Chevrolet,Monrovia,Los Angeles,"1450 S Shamrock Ave, Monrovia, CA 91016",34.136759696273,-117.990708736686,matched
+Sierra Honda of Monrovia,Honda,Monrovia,Los Angeles,"821 E Central Ave, Monrovia, CA 91016",34.135973509223,-117.98832945589,matched
+Chevrolet of Montebello,Chevrolet,Montebello,Los Angeles,"310 W Whittier Blvd, Montebello, CA 90640",34.009026136035,-118.103029439514,matched
+Tesla Montebello,Tesla,Montebello,Los Angeles,"1345 N Montebello Blvd, Montebello, CA 90640",34.03233843941,-118.096135429287,matched
+Camino Real Chevrolet,Chevrolet,Monterey Park,Los Angeles,"2401 S Atlantic Blvd, Monterey Park, CA 91754",,,unmatched
+Galpin Ford,Ford,North Hills,Los Angeles,"15505 Roscoe Blvd, North Hills, CA 91343",34.221461453528,-118.470062235613,matched
+Galpin Lincoln,Lincoln,North Hills,Los Angeles,"8350 Langdon Ave, North Hills, CA 91343",34.222254869935,-118.469831607132,matched
+Galpin Mazda,Mazda,North Hills,Los Angeles,"8425 Sepulveda Blvd, North Hills, CA 91343",34.223425173761,-118.467776023061,matched
+Galpin Volkswagen,Volkswagen,North Hills,Los Angeles,"15421 Roscoe Blvd, North Hills, CA 91343",34.221472811626,-118.467973853521,matched
+Galpin Volvo,Volvo,North Hills,Los Angeles,"8333 Sepulveda Blvd, North Hills, CA 91343",34.221978072146,-118.467789921907,matched
+Century West BMW,BMW,North Hollywood,Los Angeles,"4245 Lankershim Blvd, North Hollywood, CA 91602",34.147018729564,-118.363895226344,matched
+Honda of North Hollywood,Honda,North Hollywood,Los Angeles,"5841 Lankershim Blvd, North Hollywood, CA 91601-1035",34.177042836034,-118.382046136375,matched
+Sunrise Ford,Ford,North Hollywood,Los Angeles,"5500 Lankershim Blvd, North Hollywood, CA 91601-2724",34.170066854668,-118.377682058072,matched
+Rydell Chevrolet,Chevrolet,Northridge,Los Angeles,"18600 Devonshire St, Northridge, CA 91324",34.257208202875,-118.538649828729,matched
+McKenna Audi Norwalk,Audi,Norwalk,Los Angeles,"10850 Firestone Blvd Norwalk, CA 90650",33.923536317811,-118.102156755305,matched
+McKenna BMW,BMW,Norwalk,Los Angeles,"10900 Firestone Blvd, Norwalk, CA 90650",33.923042313359,-118.101215831731,matched
+Norwalk Toyota,Toyota,Norwalk,Los Angeles,"11404 Imperial Hwy., Norwalk, CA 90650",33.9169954062,-118.09044498125,matched
+Porsche McKenna Norwalk,Porsche,Norwalk,Los Angeles,"10830 Firestone Blvd, Norwalk, CA 90650",33.923725504656,-118.102541129524,matched
+Antelope Valley Nissan,Nissan,Palmdale,Los Angeles,"451 Auto Center Dr, Palmdale, CA 93551",34.590931287004,-118.138807381914,matched
+Camacho Mitsubishi,Mitsubishi,Palmdale,Los Angeles,"412 Auto Vista Dr, Palmdale, CA 93551",34.593147331015,-118.136441508477,matched
+Diamond Buick GMC,Buick; GMC,Palmdale,Los Angeles,"39012 Carriage Way, Palmdale, CA 93551",34.591071070941,-118.135862634942,matched
+Rally Cadillac,Cadillac,Palmdale,Los Angeles,"39012 Carriage Way, Palmdale, CA 93551",34.591071070941,-118.135862634942,matched
+Trust Palmdale Honda,Honda,Palmdale,Los Angeles,"455 Auto Vista Dr, Palmdale, CA 93551",34.593265704764,-118.137632098363,matched
+Trust Palmdale Kia,Kia,Palmdale,Los Angeles,"438 Auto Vista Dr, Palmdale, CA 93551",34.593150404886,-118.137409299136,matched
+Audi Pasadena,Audi,Pasadena,Los Angeles,"2965 E Colorado Blvd, Pasadena, CA 91107",34.146250769563,-118.088666912384,matched
+Bentley Pasadena,Bentley,Pasadena,Los Angeles,"285 W Colorado Blvd, Pasadena, CA 91105",34.145805815951,-118.156670885493,matched
+Ferrari Pasadena,Ferrari,Pasadena,Los Angeles,"3570 E Foothill Blvd, Pasadena, CA 91107",34.150119673844,-118.075503832761,matched
+Honda of Pasadena,Honda,Pasadena,Los Angeles,"1965 E Foothill Blvd, Pasadena, CA 91107",34.149960713971,-118.109704192354,matched
+Land Rover Pasadena,Land Rover,Pasadena,Los Angeles,"3485 E Colorado Blvd, Pasadena, CA 91107",34.146313817821,-118.078293386278,matched
+Lucid Studio Pasadena,Lucid,Pasadena,Los Angeles,"30 W Colorado Blvd, Pasadena, CA 91105",34.145711397167,-118.150989970947,matched
+Rivian Pasadena,Rivian,Pasadena,Los Angeles,"169 W Colorado Blvd, Pasadena, CA 91105",34.145811488287,-118.153615171533,matched
+Rolls-Royce Motor Cars Pasadena,Rolls-Royce,Pasadena,Los Angeles,"297 W Colorado Blvd, Pasadena, CA 91105",34.145804979824,-118.156763591033,matched
+Rusnak INEOS Grenadier,Ineos,Pasadena,Los Angeles,"337 W Colorado Blvd, Pasadena, CA 91105",34.145802192734,-118.157072609499,matched
+Rusnak Maserati of Pasadena,Maserati,Pasadena,Los Angeles,"297 W Colorado Blvd, Pasadena, CA 91105",34.145804979824,-118.156763591033,matched
+Rusnak Volvo Cars Pasadena,Volvo,Pasadena,Los Angeles,"267 W Colorado Blvd, Pasadena, CA 91105",34.145807070142,-118.156531827184,matched
+Rusnak/Pasadena Porsche,Porsche,Pasadena,Los Angeles,"325 W Colorado Blvd, Pasadena, CA 91105",34.145803028861,-118.156979903959,matched
+Symes Cadillac,Cadillac,Pasadena,Los Angeles,"3475 E Colorado Blvd, Pasadena, CA 91107",34.146306755005,-118.079308355882,matched
+Tesla Pasadena,Tesla,Pasadena,Los Angeles,"117 W Colorado Blvd, Pasadena, CA 91105",34.145814816849,-118.152819686742,matched
+Toyota Pasadena,Toyota,Pasadena,Los Angeles,"3600 E Foothill Blvd, Pasadena, CA 91107",34.150132622941,-118.074676873653,matched
+Volkswagen Pasadena,Volkswagen,Pasadena,Los Angeles,"130 N Sierra Madre Blvd, Pasadena, CA 91107",34.148839108577,-118.100917257964,matched
+Pomona Kia,Kia,Pomona,Los Angeles,"8 Rio Rancho Rd, Pomona, CA 91766",34.033551448517,-117.754260943881,matched
+Redondo Mitsubishi,Mitsubishi,Redondo Beach,Los Angeles,"900 N Pacific Coast Hwy, Redondo Beach, CA 90277",33.827696855424,-118.385589713392,matched
+Honda of Reseda,Honda,Reseda,Los Angeles,"7514 Reseda Blvd, Reseda, CA 91335-2820",34.206871288309,-118.535987240699,matched
+Galpin Honda,Honda,San Fernando,Los Angeles,"11151 Laurel Canyon Blvd, San Fernando, CA 91340-4473",34.272906437671,-118.447221802558,matched
+Rydell Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,San Fernando,Los Angeles,"700 San Fernando Rd, San Fernando, CA 91340",34.280308057277,-118.448165801588,matched
+Magic Cadillac,Cadillac,Santa Clarita,Los Angeles,"24055 Creekside Rd Ste B, Santa Clarita, CA 91355",34.419766253754,-118.556508215931,matched
+Mercedes-Benz of Valencia,Mercedes-Benz,Santa Clarita,Los Angeles,"23355 Valencia Blvd, Santa Clarita, CA 91355",34.422579708611,-118.545642285638,matched
+Nissan of Valencia,Nissan,Santa Clarita,Los Angeles,"24055 Magic Mountain Pkwy, Santa Clarita, CA 91355",34.416010850379,-118.549697752872,matched
+Porsche Santa Clarita,Porsche,Santa Clarita,Los Angeles,"23645 Creekside Rd, Santa Clarita, CA 91355",,,unmatched
+Alfa Romeo Santa Monica,Alfa Romeo,Santa Monica,Los Angeles,"1820 Santa Monica Blvd, Santa Monica, CA 90404",34.027541108143,-118.481340221862,matched
+Audi Santa Monica,Audi,Santa Monica,Los Angeles,"1020 Santa Monica Blvd Santa Monica, CA 90401",34.021424873636,-118.488914287316,matched
+BMW of Santa Monica,BMW,Santa Monica,Los Angeles,"1127 Santa Monica Blvd, Santa Monica, CA 90401",,,unmatched
+FIAT of Santa Monica,Fiat,Santa Monica,Los Angeles,"1820 Santa Monica Blvd, Santa Monica, CA 90404",34.027541108143,-118.481340221862,matched
+Genesis Santa Monica,Genesis,Santa Monica,Los Angeles,"2450 Santa Monica Blvd, Santa Monica, CA 90404",34.032316708384,-118.47540063203,matched
+Honda Santa Monica,Honda,Santa Monica,Los Angeles,"1301 Santa Monica Blvd, Santa Monica, CA 90404",,,unmatched
+Hyundai Santa Monica,Hyundai,Santa Monica,Los Angeles,"1100 Santa Monica Blvd, Santa Monica, CA 90401-3002",34.021794003117,-118.488447266925,matched
+Kia Santa Monica,Kia,Santa Monica,Los Angeles,"2440 Santa Monica Blvd, Santa Monica, CA 90404",34.031985734535,-118.475823281106,matched
+Land Rover Santa Monica,Land Rover,Santa Monica,Los Angeles,"3020 Santa Monica Blvd, Santa Monica, CA 90404",34.036490222369,-118.470254105309,matched
+Lexus Santa Monica,Lexus,Santa Monica,Los Angeles,"1501 Santa Monica Blvd, Santa Monica, CA 90404",,,unmatched
+Maserati of Santa Monica,Maserati,Santa Monica,Los Angeles,"1820 Santa Monica Blvd, Santa Monica, CA 90404",34.027541108143,-118.481340221862,matched
+Santa Monica Chrysler Jeep Dodge Ram,Chrysler; Dodge; Jeep; Ram,Santa Monica,Los Angeles,"3219 Santa Monica Blvd, Santa Monica, CA 90404",,,unmatched
+Santa Monica Subaru,Subaru,Santa Monica,Los Angeles,"1229 Santa Monica Blvd, Santa Monica, CA 90404",,,unmatched
+Toyota Santa Monica,Toyota,Santa Monica,Los Angeles,"1230 Santa Monica Blvd, Santa Monica, CA 90404",34.022968226593,-118.486951842325,matched
+Volvo Cars Santa Monica,Volvo,Santa Monica,Los Angeles,"1631 Santa Monica Blvd, Santa Monica, CA 90404",,,unmatched
+W.I. Simonson Mercedes-Benz,Mercedes-Benz,Santa Monica,Los Angeles,"1330 Colorado Ave, Santa Monica, CA 90404",34.02072360351,-118.483315608592,matched
+Audi Van Nuys,Audi,Sherman Oaks,Los Angeles,"5239 Van Nuys Blvd, Sherman Oaks, CA 91401",34.165571592167,-118.448769436087,matched
+Boulevard Cadillac,Cadillac,Signal Hill,Los Angeles,"2850 Cherry Ave, Signal Hill, CA 90755",33.808946751258,-118.167526778497,matched
+Glenn E. Thomas Dodge Chrysler Jeep Ram,Chrysler; Dodge; Jeep; Ram,Signal Hill,Los Angeles,"2100 E Spring St, Signal Hill, CA 90755",33.811542066103,-118.166146558684,matched
+Hooman Nissan of Long Beach,Nissan,Signal Hill,Los Angeles,"1800 E Spring St, Signal Hill, CA 90755",33.811599443586,-118.17018830848,matched
+Long Beach BMW,BMW,Signal Hill,Los Angeles,"1660 E. Spring Street, Signal Hill, CA 90755",33.811600510821,-118.170590999595,matched
+Long Beach Honda,Honda,Signal Hill,Los Angeles,"1500 E Spring St, Signal Hill, CA 90755",33.811601704463,-118.174116018106,matched
+Central Ford,Ford,South Gate,Los Angeles,"5645 Firestone Blvd, South Gate, CA 90280",33.949417064394,-118.16690163916,matched
+Audi Pacific,Audi,Torrance,Los Angeles,"20460 Hawthorne Blvd Torrance, CA 90503",33.84570892347,-118.353544604111,matched
+AutoNation Acura South Bay,Acura,Torrance,Los Angeles,"25341 Crenshaw Blvd, Torrance, CA 90505-6120",33.793914326024,-118.330475068315,matched
+Honda of Torrance,Honda,Torrance,Los Angeles,"2280 Crenshaw Blvd, Torrance, CA 90501",33.824230927338,-118.328432651804,matched
+INFINITI of South Bay,INFINITI,Torrance,Los Angeles,"2900 Pacific Coast Hwy, Torrance, CA 90505",33.795434018664,-118.337780498938,matched
+Jaguar South Bay,Jaguar,Torrance,Los Angeles,"3233 Pacific Coast Hwy, Torrance, CA 90505-6613",33.798773336366,-118.341683158085,matched
+Land Rover South Bay,Land Rover,Torrance,Los Angeles,"3233 Pacific Coast Hwy, Torrance, CA 90505",33.798773336366,-118.341683158085,matched
+Lucid Studio Torrance,Lucid,Torrance,Los Angeles,"22715A Hawthorne Blvd, Torrance, CA 90505",33.82177740593,-118.351240837883,matched
+Martin Chevrolet,Chevrolet,Torrance,Los Angeles,"23505 Hawthorne Blvd, Torrance, CA 90505",33.813478794447,-118.351259609434,matched
+Mercedes-Benz of South Bay,Mercedes-Benz,Torrance,Los Angeles,"3311 Pacific Coast Hwy, Torrance, CA 90505-6601",33.799938374045,-118.343096490704,matched
+Nissan of Torrance,Nissan,Torrance,Los Angeles,"20550 Hawthorne Blvd, Torrance, CA 90503",33.844068614901,-118.353540955915,matched
+Penske Buick GMC of South Bay,Buick; GMC,Torrance,Los Angeles,"18600 Hawthorne Blvd, Torrance, CA 90504",33.861862701558,-118.352373962297,matched
+Penske Cadillac of South Bay,Cadillac,Torrance,Los Angeles,"18600 Hawthorne Blvd Ste 102, Torrance, CA 90504",33.861862701558,-118.352373962297,matched
+Scott Robinson Honda,Honda,Torrance,Los Angeles,"20340 Hawthorne Blvd, Torrance, CA 90503",33.847826744244,-118.353543423467,matched
+South Bay Hyundai,Hyundai,Torrance,Los Angeles,"20433 Hawthorne Blvd, Torrance, CA 90503",33.846204107582,-118.353915506957,matched
+South Bay Lexus,Lexus,Torrance,Los Angeles,"24777 Crenshaw Blvd, Torrance, CA 90505",33.799976823905,-118.328382225143,matched
+South Bay Mazda,Mazda,Torrance,Los Angeles,"20626 Hawthorne Blvd, Torrance, CA 90503",33.842908239314,-118.353537051635,matched
+South Bay MINI,MINI,Torrance,Los Angeles,"18800 Hawthorne Blvd, Torrance, CA 90504",33.859812548413,-118.352402735871,matched
+Southbay Chrysler Jeep Dodge Ram,Chrysler; Dodge; Jeep; Ram,Torrance,Los Angeles,"20900 Hawthorne Blvd, Torrance, CA 90503",33.840381901571,-118.353539515505,matched
+Tesla Torrance,Tesla,Torrance,Los Angeles,"3525 W Carson St, Torrance, CA 90503",33.83122935026,-118.345818139706,matched
+Volvo Cars South Bay,Volvo,Torrance,Los Angeles,"18900 Hawthorne Blvd, Torrance, CA 90504",33.859150303892,-118.35268756222,matched
+Audi Valencia,Audi,Valencia,Los Angeles,"23923 Creekside Rd, Valencia, CA 91355-1703",34.419027749634,-118.554184412815,matched
+AutoNation Chevrolet Valencia,Chevrolet,Valencia,Los Angeles,"23649 Valencia Blvd, Valencia, CA 91355-1705",34.418354713291,-118.548811670831,matched
+AutoNation Chrysler Dodge Jeep RAM Valencia,Chrysler; Dodge; Jeep; Ram,Valencia,Los Angeles,"23820 Creekside Rd, Valencia, CA 91355-1719",34.41814627929,-118.551561389843,matched
+AutoNation Honda Valencia,Honda,Valencia,Los Angeles,"23551 Magic Mountain Pkwy, Valencia, CA 91355-1361",34.415141973841,-118.546738684862,matched
+Frontier Toyota,Toyota,Valencia,Los Angeles,"23621 Creekside Rd, Valencia, CA 91355-1704",34.418720088866,-118.553095385828,matched
+Lexus of Valencia,Lexus,Valencia,Los Angeles,"24033 Creekside Rd, Valencia, CA 91355-1727",34.419619430308,-118.556133173756,matched
+Valencia Acura,Acura,Valencia,Los Angeles,"23955 Creekside Rd, Valencia, CA 91355-1703",34.419192321498,-118.554756698192,matched
+Valencia BMW,BMW,Valencia,Los Angeles,"23435 Valencia Blvd, Valencia, CA 91355-1702",34.422091544754,-118.546545842573,matched
+Acura of Sherman Oaks,Acura,Van Nuys,Los Angeles,"5230 Van Nuys Blvd, Van Nuys, CA 91401-5617",34.16543285459,-118.448630837352,matched
+BMW of Sherman Oaks,BMW,Van Nuys,Los Angeles,"5201 Van Nuys Blvd, Van Nuys, CA 91401-5618",34.164912279699,-118.448769271955,matched
+Chevrolet Van Nuys,Chevrolet,Van Nuys,Los Angeles,"5949 Van Nuys Blvd, Van Nuys, CA 91401-3624",34.17870031743,-118.448778505699,matched
+FIAT of Van Nuys,Fiat,Van Nuys,Los Angeles,"5715 Van Nuys Blvd, Van Nuys, CA 91401",34.17419672541,-118.448775375874,matched
+Galpin Jaguar,Jaguar,Van Nuys,Los Angeles,"15500 Roscoe Blvd, Van Nuys, CA 91406-1347",34.221347322857,-118.46997782982,matched
+Infiniti Of Van Nuys,INFINITI,Van Nuys,Los Angeles,"5455 Van Nuys Blvd, Van Nuys, CA 91401-5628",34.170033041315,-118.448772209345,matched
+Keyes Hyundai,Hyundai,Van Nuys,Los Angeles,"5700 Van Nuys Blvd, Van Nuys, CA 91401-4216",34.173948285373,-118.448636734715,matched
+Keyes Lexus,Lexus,Van Nuys,Los Angeles,"5905 Van Nuys Blvd, Van Nuys, CA 91401-3624",34.177715309058,-118.448777417481,matched
+Keyes Toyota,Toyota,Van Nuys,Los Angeles,"5855 Van Nuys Blvd, Van Nuys, CA 91401-4219",34.177145940644,-118.44877724343,matched
+Nissan Of Van Nuys,Nissan,Van Nuys,Los Angeles,"5425 Van Nuys Blvd, Van Nuys, CA 91401-5628",34.169369517286,-118.448771858783,matched
+Subaru Sherman Oaks,Subaru,Van Nuys,Los Angeles,"5747 Van Nuys Blvd, Van Nuys, CA 91401",34.17476470846,-118.448775690677,matched
+Van Nuys Kia,Kia,Van Nuys,Los Angeles,"6115 Van Nuys Blvd, Van Nuys, CA 91401-3306",34.181228286211,-118.448780264092,matched
+Rivian Venice,Rivian,Venice,Los Angeles,"660 Venice Blvd, Venice, CA 90291-4801",33.990071943735,-118.460153430146,matched
+Audi West Covina,Audi,West Covina,Los Angeles,"2016 E Garvey Ave S West Covina, CA 91791",34.071713702205,-117.902477334042,matched
+Crestview Cadillac,Cadillac,West Covina,Los Angeles,"2700 E Garvey Ave S, West Covina, CA 91791",34.071375280261,-117.888128541393,matched
+Mercedes-Benz of West Covina,Mercedes-Benz,West Covina,Los Angeles,"2010 E Garvey Ave S, West Covina, CA 91791",34.071714830729,-117.902605998371,matched
+Norm Reeves Honda West Covina,Honda,West Covina,Los Angeles,"1840 E Garvey Ave S, West Covina, CA 91791",34.070451819818,-117.906407549472,matched
+Performance Ford,Ford,West Covina,Los Angeles,"2000 E Garvey Ave S, West Covina, CA 91791",34.071716051639,-117.902819962132,matched
+Reynolds GMC,GMC,West Covina,Los Angeles,"345 N Citrus St, West Covina, CA 91791",34.0887928251,-117.890206141857,matched
+Ocean Honda Whittier,Honda,Whittier,Los Angeles,"13839 Whittier Blvd, Whittier, CA 90605",33.959671764965,-118.026492144138,matched
+Toyota of Whittier,Toyota,Whittier,Los Angeles,"14577 Whittier Blvd, Whittier, CA 90605",33.952622546872,-118.01379731572,matched
+Lexus of Woodland Hills,Lexus,Woodland Hills,Los Angeles,"21701 Ventura Blvd, Woodland Hills, CA 91364-1900",34.168345719582,-118.600617617939,matched
+Porsche Woodland Hills,Porsche,Woodland Hills,Los Angeles,"20539 Ventura Blvd, Woodland Hills, CA 91364-2313",34.167614920474,-118.581334003391,matched
+Winn Volkswagen Woodland Hills,Volkswagen,Woodland Hills,Los Angeles,"21141 Ventura Blvd, Woodland Hills, CA 91364-2104",34.167053974128,-118.593162396241,matched
+Woodland Hills Honda,Honda,Woodland Hills,Los Angeles,"6111 Topanga Canyon Blvd, Woodland Hills, CA 91367-3629",34.181310041261,-118.606029911861,matched
+Tuttle-Click Hyundai,Hyundai,Irvine,Orange,"38 Auto Center Drive, Irvine, CA 92618",33.634265152487,-117.724442741305,matched
+AutoNation Toyota Irvine,Toyota,Irvine,Orange,"9101 Research Dr, Irvine, CA 92618",33.642008138367,-117.737412222816,matched
+Irvine BMW,BMW,Irvine,Orange,"9881 Research Dr, Irvine, CA 92618",33.629735533696,-117.726730017077,matched
+Simpson Chevrolet of Irvine,Chevrolet,Irvine,Orange,"21 Auto Center Dr, Irvine, CA 92618",33.630912403681,-117.720512422302,matched
+Tuttle-Click Lincoln,Lincoln,Irvine,Orange,"43 Auto Center Dr, Irvine, CA 92618",33.634777584031,-117.722471573927,matched
+McLaren Newport Beach,McLaren,Irvine,Orange,"44 Auto Center Dr, Irvine, CA 92618",33.634513958516,-117.722052698374,matched
+Norm Reeves Genesis of Irvine,Genesis,Irvine,Orange,"14 Auto Center Dr, Irvine, CA 92618",33.63111767701,-117.72248851496,matched
+Norm Reeves Volkswagen Superstore,Volkswagen,Irvine,Orange,"20 Auto Center Dr Suite B, Irvine, CA 92618",33.631799406444,-117.723289224008,matched
+Tuttle-Click Mazda,Mazda,Irvine,Orange,"41 Auto Center Dr, Irvine, CA 92618",33.634773592617,-117.722794159225,matched
+Nissan of Irvine,Nissan,Irvine,Orange,"32 Auto Center Dr, Irvine, CA 92618",33.633311621832,-117.724440599509,matched
+Tesla Irvine,Tesla (direct sales),Irvine,Orange,"2801 Barranca Pkwy, Irvine, CA 92606",33.693997329231,-117.826386073315,matched
+Irvine Acura,Acura,Irvine,Orange,"11 Auto Center Dr, Irvine, CA 92618",,,unmatched
+Kia of Irvine,Kia,Irvine,Orange,"45 Oldfield, Irvine, CA 92618",33.635254429629,-117.72144950224,matched
+Lamborghini Newport Beach,Lamborghini,Irvine,Orange,"44 Auto Center Dr, Irvine, CA 92618",33.634513958516,-117.722052698374,matched
+Orange County INEOS Grenadier,INEOS,Irvine,Orange,"11 Auto Center Dr, Irvine, CA 92618",,,unmatched
+Rolls-Royce Motor Cars Orange County,Rolls-Royce,Irvine,Orange,"9853 Research Dr, Irvine, CA 92618",33.630672388927,-117.726841170593,matched
+DCH Tustin Acura,Acura,Tustin,Orange,"9 Auto Center Dr, Tustin, CA 92782",33.727378882131,-117.797363517407,matched
+Tustin Hyundai,Hyundai,Tustin,Orange,"16 Auto Center Drive, Tustin, CA 92782",33.727253594771,-117.797310943978,matched
+Tustin Lexus,Lexus,Tustin,Orange,"45 Auto Center Dr, Tustin, CA 92782",33.727087645678,-117.797662368724,matched
+Tustin Buick GMC,Buick; GMC,Tustin,Orange,"1 Auto Center Dr, Tustin, CA 92782",33.727443601343,-117.797297106003,matched
+AutoNation INFINITI Tustin,Infiniti,Tustin,Orange,"33 Auto Center Dr, Tustin, CA 92782",33.727184724496,-117.797562751618,matched
+Nissan of Tustin,Nissan,Tustin,Orange,"30 Auto Center Dr, Tustin, CA 92782",33.727137976596,-117.797429585184,matched
+Tustin Cadillac,Cadillac,Tustin,Orange,"50 Auto Center Dr, Tustin, CA 92782",33.726972807774,-117.79759907262,matched
+Tuttle-Click's Tustin Chrysler Jeep Dodge Ram,Chrysler; Dodge; Jeep; Ram,Tustin,Orange,"40 Auto Center Dr, Tustin, CA 92782",33.727055392185,-117.797514328902,matched
+Tustin Kia,Kia,Tustin,Orange,"28b Auto Drive, Tustin, CA 92782",33.727154493478,-117.79741263644,matched
+AutoNation Ford Tustin,Ford,Tustin,Orange,"2 Auto Center Dr, Tustin, CA 92782",33.727369212947,-117.797192302772,matched
+Tustin Toyota,Toyota,Tustin,Orange,"36 Auto Center Dr, Tustin, CA 92782",33.72708842595,-117.797480431415,matched
+Miller Toyota of Anaheim,Toyota,Anaheim,Orange,"1331 N Euclid St, Anaheim, CA 92801",33.852420842037,-117.941855405318,matched
+Hardin Buick GMC,Buick; GMC,Anaheim,Orange,"1321 S Auto Center Dr, Anaheim, CA 92806",33.81552954157,-117.874955201228,matched
+Hardin Honda,Honda,Anaheim,Orange,"1381 S Auto Center Dr, Anaheim, CA 92806",33.815617242515,-117.875951638223,matched
+McPeek's Chrysler Dodge Jeep Ram of Anaheim,Chrysler; Dodge; Jeep; Ram,Anaheim,Orange,"1221 S Auto Center Dr, Anaheim, CA 92806",33.815569747083,-117.87327604893,matched
+Weir Canyon Honda,Honda,Anaheim,Orange,"8323 E La Palma Ave, Anaheim, CA 92807",33.87608722971,-117.750205591467,matched
+J Star Chrysler Dodge Jeep Ram of Anaheim Hills,Chrysler; Dodge; Jeep; Ram,Anaheim,Orange,"8200 E Crystal Dr, Anaheim, CA 92807",33.873084208833,-117.74940636874,matched
+Mercedes-Benz of Anaheim,Mercedes-Benz,Anaheim,Orange,"5395 E La Palma Ave, Anaheim, CA 92807",33.859591670206,-117.79834873436,matched
+Tesla Anaheim,Tesla (direct sales),Anaheim,Orange,"5635 E La Palma Ave, Anaheim, CA 92807",33.859953720268,-117.792360202245,matched
+Jaguar Land Rover Anaheim Hills,Jaguar; Land Rover,Anaheim,Orange,"5401 E La Palma Ave, Anaheim, CA 92807",33.859604150926,-117.798217551794,matched
+Hyundai of Anaheim,Hyundai,Anaheim,Orange,"1271 S Auto Center Dr, Anaheim, CA 92806",33.815548870691,-117.874115807858,matched
+Huntington Beach Ford,Ford,Huntington Beach,Orange,"18255 Beach Blvd, Huntington Beach, CA 92648",33.697224945095,-117.989180054691,matched
+Norm Reeves Honda Superstore Huntington Beach,Honda,Huntington Beach,Orange,"19131 Beach Blvd, Huntington Beach, CA 92648",33.684768181905,-117.988918419815,matched
+Huntington Beach Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Huntington Beach,Orange,"16701 Beach Blvd, Huntington Beach, CA 92647",33.72114269655,-117.989358923588,matched
+Sutherlin Subaru Huntington Beach,Subaru,Huntington Beach,Orange,"18801 Beach Blvd, Huntington Beach, CA 92648",33.689669264251,-117.988971904929,matched
+Toyota of Huntington Beach,Toyota,Huntington Beach,Orange,"18881 Beach Blvd, Huntington Beach, CA 92648",33.688278050852,-117.988954426192,matched
+DeLillo Chevrolet,Chevrolet,Huntington Beach,Orange,"18211 Beach Blvd, Huntington Beach, CA 92648",33.697851248044,-117.989224958593,matched
+Surf City Nissan,Nissan,Huntington Beach,Orange,"17331 Beach Blvd, Huntington Beach, CA 92647",33.711113558898,-117.989249895485,matched
+Huntington Beach Mazda,Mazda,Huntington Beach,Orange,"16800 Beach Blvd, Huntington Beach, CA 92647",33.719272694141,-117.988981095939,matched
+Huntington Beach Hyundai,Hyundai,Huntington Beach,Orange,"16751 Beach Blvd, Huntington Beach, CA 92647",33.719376759816,-117.989339547332,matched
+Sutherlin Kia Huntington Beach,Kia,Huntington Beach,Orange,"18835 Beach Blvd, Huntington Beach, CA 92648",33.68886261944,-117.988962181543,matched
+Norm Reeves Honda Superstore Irvine,Honda,Irvine,Orange,"16 Auto Center Dr, Irvine, CA 92618",33.631344920155,-117.722755417976,matched
+Tuttle-Click Chrysler Jeep Dodge Ram Fiat,Chrysler; Dodge; Jeep; Ram; Fiat,Irvine,Orange,"40 Auto Center Dr, Irvine, CA 92618",33.634536285692,-117.724402157553,matched
+Tuttle-Click Ford,Ford,Irvine,Orange,"43 Auto Center Dr, Irvine, CA 92618",33.634777584031,-117.722471573927,matched
+Porsche Irvine,Porsche,Irvine,Orange,"14500 Scientific Way, Irvine, CA 92618",33.63517674323,-117.730016465452,matched
+Audi South Coast,Audi,Santa Ana,Orange,"1425 Auto Mall Dr, Santa Ana, CA 92705",33.729059589208,-117.837698812861,matched
+Crevier BMW,BMW,Santa Ana,Orange,"1500 Auto Mall Dr, Santa Ana, CA 92705",33.729081031767,-117.838139872338,matched
+Crevier MINI,MINI,Santa Ana,Orange,"1455 Auto Mall Dr, Santa Ana, CA 92705",33.728524630382,-117.836831762811,matched
+Freeway Honda,Honda,Santa Ana,Orange,"1505 Auto Mall Dr, Santa Ana, CA 92705",33.728140803809,-117.83677452126,matched
+Guaranty Chevrolet,Chevrolet,Santa Ana,Orange,"711 E 17th St, Santa Ana, CA 92701",33.760109892493,-117.860023692062,matched
+Lincoln South Coast,Lincoln,Santa Ana,Orange,"1405 Auto Mall Dr, Santa Ana, CA 92705",33.729202469377,-117.839175144707,matched
+Subaru Orange Coast,Subaru,Santa Ana,Orange,"1350 Auto Mall Dr, Santa Ana, CA 92705",33.729549753042,-117.839583033544,matched
+Volkswagen South Coast,Volkswagen,Santa Ana,Orange,"1450 Auto Mall Dr, Santa Ana, CA 92705",33.72913916617,-117.838793722544,matched
+Volvo Cars Orange County,Volvo,Santa Ana,Orange,"1400 S Dan Gurney Dr, Santa Ana, CA 92705",33.729011788421,-117.8395769633,matched
+BMW of Buena Park,BMW,Buena Park,Orange,"6750 Auto Center Dr, Buena Park, CA 90621",33.862221604076,-117.989728792577,matched
+Nissan of Buena Park,Nissan,Buena Park,Orange,"6501 Auto Center Dr, Buena Park, CA 90621",33.866083617899,-117.995716274707,matched
+AutoNation Toyota Buena Park,Toyota,Buena Park,Orange,"6400 Beach Blvd, Buena Park, CA 90621",33.867346381305,-117.997996800209,matched
+House of Imports,Mercedes-Benz,Buena Park,Orange,"6862 Auto Center Dr, Buena Park, CA 90621",33.860202423718,-117.98628400412,matched
+Buena Park Honda,Honda,Buena Park,Orange,"6411 Beach Blvd, Buena Park, CA 90621",33.867363897029,-117.998330612928,matched
+Costa Mesa Buick GMC Cadillac,Buick; GMC; Cadillac,Costa Mesa,Orange,"2600 Harbor Blvd, Costa Mesa, CA 92626",33.66849751445,-117.919051473452,matched
+South Coast Toyota,Toyota,Costa Mesa,Orange,"1966 Harbor Blvd, Costa Mesa, CA 92627",33.645588587983,-117.918932741314,matched
+Theodore Robins Ford,Ford,Costa Mesa,Orange,"2060 Harbor Blvd, Costa Mesa, CA 92627",33.648997282121,-117.918971155772,matched
+Nissan of Costa Mesa,Nissan,Costa Mesa,Orange,"1425 Baker St, Costa Mesa, CA 92626",33.680022714707,-117.917259277898,matched
+South Coast Mitsubishi,Mitsubishi,Costa Mesa,Orange,"2480 Harbor Blvd, Costa Mesa, CA 92626",33.662579692457,-117.919017338573,matched
+Orange Coast Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Costa Mesa,Orange,"2925 Harbor Blvd, Costa Mesa, CA 92626",33.677511998001,-117.919448016506,matched
+Fletcher Jones Motorcars,Mercedes-Benz,Newport Beach,Orange,"3300 Jamboree Rd, Newport Beach, CA 92660",,,unmatched
+Porsche Newport Beach,Porsche,Newport Beach,Orange,"445 East Coast Hwy Ste A, Newport Beach, CA 92660",,,unmatched
+Land Rover Newport Beach,Jaguar; Land Rover,Newport Beach,Orange,"1540 Jamboree Rd, Newport Beach, CA 92660",33.624031700386,-117.880388227803,matched
+Audi Mission Viejo,Audi,Mission Viejo,Orange,"28451 Marguerite Pkwy, Mission Viejo, CA 92692",33.549855951766,-117.670743467855,matched
+Volvo Cars Mission Viejo,Volvo,Mission Viejo,Orange,"28730 Marguerite Pkwy, Mission Viejo, CA 92692",33.546062951746,-117.671322655186,matched
+Honda World Westminster,Honda,Westminster,Orange,"13600 Beach Blvd, Westminster, CA 92683",33.765135990313,-117.989553314291,matched
+Lexus of Westminster,Lexus,Westminster,Orange,"13590 Beach Blvd, Westminster, CA 92683",33.765227523231,-117.989562901632,matched
+Beach Cities Toyota Westminster,Toyota,Westminster,Orange,"15300 Beach Blvd, Westminster, CA 92683",33.741033395859,-117.989280237167,matched
+Orange Coast INFINITI,Infiniti,Westminster,Orange,"15550 Beach Blvd, Westminster, CA 92683",33.736584473635,-117.989215583653,matched
+Garden Grove Hyundai,Hyundai,Garden Grove,Orange,"9898 Trask Ave, Garden Grove, CA 92844",33.766716374435,-117.956667156186,matched
+Imperio Nissan of Garden Grove,Nissan,Garden Grove,Orange,"9222 Trask Ave, Garden Grove, CA 92844",33.766650107538,-117.96724507884,matched
+Toyota Place,Toyota,Garden Grove,Orange,"9670 Trask Ave, Garden Grove, CA 92844",33.766693827779,-117.960295526282,matched
+Mazda of Orange,Mazda,Orange,Orange,"1360 W Katella Ave, Orange, CA 92867",33.808952046567,-117.86653286869,matched
+Selman Chevrolet,Chevrolet,Orange,Orange,"1800 E Chapman Ave, Orange, CA 92867",33.78776919078,-117.834536429471,matched
+Stadium Nissan,Nissan,Orange,Orange,"1140 W Katella Ave, Orange, CA 92867",33.80895916509,-117.863900221773,matched
+Toyota of Orange,Toyota,Orange,Orange,"1400 N Tustin St, Orange, CA 92867",33.810362246472,-117.835824175348,matched
+Villa Ford of Orange,Ford,Orange,Orange,"2550 N Tustin St, Orange, CA 92865",33.831574326986,-117.836250544509,matched
+Mercedes-Benz of Laguna Niguel,Mercedes-Benz,Laguna Niguel,Orange,"1 Star Drive, Laguna Niguel, CA 92677",33.547717303162,-117.675650969915,matched
+Laguna Niguel Cadillac GMC,Cadillac; GMC,Laguna Niguel,Orange,"28332 Camino Capistrano, Laguna Niguel, CA 92677",33.550208097981,-117.674015281221,matched
+Tuttle-Click's Capistrano Ford,Ford,San Juan Capistrano,Orange,"33301 Camino Capistrano, San Juan Capistrano, CA 92675",33.481186968061,-117.670935866352,matched
+Capistrano Mazda,Mazda,San Juan Capistrano,Orange,"32852 Valle Rd, San Juan Capistrano, CA 92675",33.490106854403,-117.662374378872,matched
+Fullerton Ford,Ford,Fullerton,Orange,"700 W Commonwealth Ave, Fullerton, CA 92832",33.870192345477,-117.937638584292,matched
+Newport Lexus,Lexus,Newport Beach,Orange,"3901 MacArthur Blvd, Newport Beach, CA 92660",33.657617454875,-117.862880169256,matched
+Sterling BMW,BMW,Newport Beach,Orange,"3000 W Coast Hwy, Newport Beach, CA 92663",33.620988377087,-117.925597695817,matched
+Ken Grody Ford Buena Park,Ford,Buena Park,Orange,"6211 Beach Blvd, Buena Park, CA 90621",33.869927058447,-117.998379335115,matched
+Premier Chrysler Dodge Jeep Ram of Buena Park,Chrysler; Dodge; Jeep; Ram,Buena Park,Orange,"7301 Artesia Blvd, Buena Park, CA 90621",,,unmatched
+Premier Chevrolet of Buena Park,Chevrolet,Buena Park,Orange,"6195 Auto Center Dr, Buena Park, CA 90621",33.869950716243,-118.002745166852,matched
+AutoNation Honda Costa Mesa,Honda,Costa Mesa,Orange,"2888 Harbor Blvd, Costa Mesa, CA 92626",33.676986236424,-117.919129024717,matched
+Connell Chevrolet,Chevrolet,Costa Mesa,Orange,"2828 Harbor Blvd, Costa Mesa, CA 92626",33.674031257838,-117.919121169565,matched
+Tustin Mazda,Mazda,Tustin,Orange,"28 Auto Center Drive, Tustin, CA 92782",33.727154493478,-117.79741263644,matched
+Mercedes-Benz of Foothill Ranch,Mercedes-Benz,Foothill Ranch,Orange,"81 Auto Center Dr, Foothill Ranch, CA 92610",33.674541596754,-117.660314338539,matched
+Simpson Chevrolet of Garden Grove,Chevrolet,Garden Grove,Orange,"10150 Trask Ave, Garden Grove, CA 92843",33.766743039264,-117.952634873671,matched
+Garden Grove Kia,Kia,Garden Grove,Orange,"13731 Harbor Blvd, Garden Grove, CA 92843",33.763698267651,-117.920362342558,matched
+Aaron Ford of Escondido,Ford,Escondido,San Diego,"1717 S. Auto Parkway, Escondido, CA 92029",33.115298919604,-117.109178189631,matched
+Aaron Ford of Poway,Ford,Poway,San Diego,"12740 Poway Road, Poway, CA 92064",32.955626312634,-117.055239512474,matched
+AutoNation Chrysler Dodge Jeep Ram & Fiat Carlsbad,Chrysler; Dodge; Fiat; Jeep; Ram,Carlsbad,San Diego,"5555 Car Country Dr., Carlsbad, CA 92008",33.128058108886,-117.322643256043,matched
+Ball Acura,Acura,National City,San Diego,"2001 National City Blvd., National City, CA 91950",32.665420127126,-117.102779870715,matched
+Ball Honda,Honda,National City,San Diego,"2135 National City Blvd, National City, CA 91950",32.664317697833,-117.102358873513,matched
+Ball Kia,Kia,National City,San Diego,"1940 National City Blvd., National City, CA 91950",32.665970077263,-117.103146509231,matched
+Bob Stall Chevrolet,Chevrolet,La Mesa,San Diego,"7601 Alvarado Road, La Mesa, CA 91942",32.773075349706,-117.035486835839,matched
+Carl Burger Dodge Chrysler Jeep Ram World,Chrysler; Dodge; Jeep; Ram,La Mesa,San Diego,"8355 Hercules Street, La Mesa, CA 91942",32.77420438687,-117.016241868454,matched
+Chula Vista Ford,Ford,Chula Vista,San Diego,"580 Auto Park Drive, Chula Vista, CA 91911",32.594220963621,-117.028803875821,matched
+Chula Vista Honda,Honda,Chula Vista,San Diego,"580 Auto Park Dr., Chula Vista, CA 91911",32.594220963621,-117.028803875821,matched
+Chula Vista Kia,Kia,Chula Vista,San Diego,"540 Auto Park Drive, Chula Vista, CA 91911",32.594528369288,-117.030485092023,matched
+Courtesy Chevrolet San Diego,Chevrolet,San Diego,San Diego,"750 Camino Del Rio N., San Diego, CA 92108",32.765047983004,-117.157581549856,matched
+Cumming Chevrolet,Chevrolet,National City,San Diego,"2301 National City Blvd., National City, CA 91950",32.662901176051,-117.101808315108,matched
+Dalton Toyota National City,Toyota,National City,San Diego,"2400 National City Blvd., National City, CA 91950",32.661952734999,-117.101583602824,matched
+DCH Honda of Mission Valley,Honda,San Diego,San Diego,"5812 Mission Gorge Road, San Diego, CA 92120",32.781402078188,-117.101251301323,matched
+El Cajon Ford,Ford,El Cajon,San Diego,"1595 East Main Street, El Cajon, CA 92021",32.807540969787,-116.922154714156,matched
+Encinitas Ford,Ford,Encinitas,San Diego,"1424 Encinitas Blvd, Encinitas, CA 92024",33.045943908214,-117.25882212924,matched
+Genesis of San Diego,Genesis,San Diego,San Diego,"5202 Kearny Mesa Road, San Diego, CA 92111",32.830102193022,-117.142780118509,matched
+Hoehn Audi Carlsbad,Audi,Carlsbad,San Diego,"5425 Paseo Del Norte, Carlsbad, CA 92008",33.130016751128,-117.325801610985,matched
+Hoehn Honda,Honda,Carlsbad,San Diego,"5454 Paseo Del Norte, Carlsbad, CA 92008",33.129719200849,-117.325280185385,matched
+Hoehn Land Rover Carlsbad,Jaguar; Land Rover,Carlsbad,San Diego,"5334 Paseo Del Norte, Carlsbad, CA 92008",33.131441528451,-117.326453175646,matched
+Hoehn Mercedes-Benz Carlsbad,Mercedes-Benz,Carlsbad,San Diego,"5475 Car Country Dr., Carlsbad, CA 92008",33.129038310871,-117.321620115865,matched
+Honda of El Cajon Superstore,Honda,El Cajon,San Diego,"889 Arnele Ave., El Cajon, CA 92020",32.803877477597,-116.973154842263,matched
+Honda of Escondido,Honda,Escondido,San Diego,"1700 Auto Park Way, Escondido, CA 92029",,,unmatched
+Infiniti of Escondido,Infiniti,Escondido,San Diego,"1546 Auto Park Way, Escondido, CA 92029",33.114160321578,-117.105543291896,matched
+Infiniti of Kearny Mesa,Infiniti,San Diego,San Diego,"8118 Clairemont Mesa Blvd., San Diego, CA 92111",32.832827570261,-117.148541059577,matched
+Infiniti of Oceanside,Infiniti,Oceanside,San Diego,"3535 College Blvd, Oceanside, CA 92056",33.181416056236,-117.29637569348,matched
+Jack Powell Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Escondido,San Diego,"1625 Auto Park Way, Escondido, CA 92029",,,unmatched
+K&S Alfa Romeo of San Diego,Alfa Romeo,San Diego,San Diego,"4525 Convoy St, San Diego, CA 92111",32.822237898529,-117.1550376931,matched
+Kearny Mesa Chevrolet,Chevrolet,San Diego,San Diego,"7978 Balboa Ave, San Diego, CA 92111",32.821838751937,-117.151414000504,matched
+Kearny Mesa Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,San Diego,San Diego,"8010 Balboa Avenue, San Diego, CA 92111",32.821843122581,-117.150766744206,matched
+Kearny Mesa Ford Kia,Ford; Kia,San Diego,San Diego,"7303 Clairemont Mesa Blvd., San Diego, CA 92111",32.832609395071,-117.160718250089,matched
+Kearny Mesa Toyota,Toyota,San Diego,San Diego,"4910 Kearny Mesa Rd, San Diego, CA 92111",32.825717895052,-117.145077278987,matched
+Ken Grody Ford,Ford,Carlsbad,San Diego,"5555 Paseo Del Norte, Carlsbad, CA 92008",33.128381158113,-117.324030466948,matched
+Maverick Toyota,Toyota,Lemon Grove,San Diego,"6800 Federal Blvd, Lemon Grove, CA 91945",32.739050839359,-117.05224023309,matched
+Mossy Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Chula Vista,San Diego,"1875 Auto Park Ave., Chula Vista, CA 91911",,,unmatched
+Mossy Ford,Ford,San Diego,San Diego,"4570 Mission Bay Drive, San Diego, CA 92109",32.804186586028,-117.21788049576,matched
+Mossy Honda of Lemon Grove,Honda,Lemon Grove,San Diego,"3615 Lemon Grove Ave, Lemon Grove, CA 91945",32.74499560532,-117.030537738825,matched
+Mossy Ineos Grenadier,Ineos Grenadier,National City,San Diego,"2727 National City Blvd., National City, CA 91950",32.659200975179,-117.10036949087,matched
+Mossy Nissan Chula Vista,Nissan,Chula Vista,San Diego,"1885 Auto Park Place, Chula Vista, CA 91911",,,unmatched
+Mossy Nissan El Cajon,Nissan,El Cajon,San Diego,"1170 West Main Street, El Cajon, CA 92020",32.79501098662,-116.976237991527,matched
+Mossy Nissan Escondido,Nissan,Escondido,San Diego,"1546 Auto Park Way, Escondido, CA 92029",33.114160321578,-117.105543291896,matched
+Mossy Nissan Kearny Mesa,Nissan,San Diego,San Diego,"8118 Clairemont Mesa Blvd., San Diego, CA 92111",32.832827570261,-117.148541059577,matched
+Mossy Nissan National City,Nissan,National City,San Diego,"2700 National City Blvd., National City, CA 91950",32.65936814927,-117.100574489705,matched
+Mossy Nissan Oceanside,Nissan,Oceanside,San Diego,"3535 College Blvd., Oceanside, CA 92056",33.181416056236,-117.29637569348,matched
+Mossy Nissan Poway,Nissan,Poway,San Diego,"14100 Poway Rd., Poway, CA 92064",32.956319757294,-117.026165938821,matched
+Mossy Toyota,Toyota,San Diego,San Diego,"4555 Mission Bay Drive, San Diego, CA 92109",32.80386435115,-117.2174381492,matched
+Norm Reeves Honda Superstore Vista,Honda,Vista,San Diego,"401 West Vista Way, Vista, CA 92083",33.197244315137,-117.25018186111,matched
+Norm Reeves Toyota San Diego,Toyota,San Diego,San Diego,"5910 Mission Gorge Rd., San Diego, CA 92120",32.782274068538,-117.100083217329,matched
+North County Ford,Ford,Vista,San Diego,"450 West Vista Way, Vista, CA 92083",33.197173585592,-117.250040412777,matched
+North County Kia,Kia,Escondido,San Diego,"1501 Auto Park Way South, Escondido, CA 92029",33.113958762133,-117.104976173661,matched
+Pacific Honda,Honda,San Diego,San Diego,"4761 Convoy Street, San Diego, CA 92111",32.827962346057,-117.153582436954,matched
+Pedder Chrysler Jeep Dodge Ram,Chrysler; Dodge; Jeep; Ram,Poway,San Diego,"13811 Poway Road, Poway, CA 92064",32.956273483182,-117.032373227451,matched
+Perry Chrysler Dodge Jeep Ram of National City,Chrysler; Dodge; Jeep; Ram,National City,San Diego,"2340 National City Blvd, National City, CA 91950",32.662537470769,-117.101810241861,matched
+Perry Ford of National City,Ford,National City,San Diego,"2050 National City Blvd, National City, CA 91950",32.665010349139,-117.102766886225,matched
+Poway Honda,Honda,Poway,San Diego,"13747 Poway Road, Poway, CA 92064",32.95628557169,-117.033384169288,matched
+Premier Chevrolet Carlsbad,Chevrolet,Carlsbad,San Diego,"5335 Paseo Del Norte, Carlsbad, CA 92008",33.131425057852,-117.326588593773,matched
+Premier Kia Carlsbad,Kia,Carlsbad,San Diego,"5331 Paseo Del Norte, Carlsbad, CA 92008",33.131492949143,-117.326600368817,matched
+Quality Chevrolet,Chevrolet,Escondido,San Diego,"1550 Auto Park Way, Escondido, CA 92029",,,unmatched
+Sedano Chevrolet,Chevrolet,Santee,San Diego,"10335 Mission Gorge Rd, Santee, CA 92071",32.838385358892,-116.972432462991,matched
+Sedano Ford,Ford,La Mesa,San Diego,"8970 La Mesa Boulevard, La Mesa, CA 91942",32.774633320952,-117.004680454315,matched
+Sedano Lincoln,Lincoln,La Mesa,San Diego,"8850 Grossmont Blvd., La Mesa, CA 91942",32.774089923898,-117.007010232815,matched
+Team Kia of El Cajon,Kia,El Cajon,San Diego,"541 North Johnson Ave, El Cajon, CA 92020",32.80224330887,-116.970963355827,matched
+Toyota Carlsbad,Toyota,Carlsbad,San Diego,"5424 Paseo Del Norte, Carlsbad, CA 92008",33.130092973789,-117.325699436069,matched
+Toyota Chula Vista,Toyota,Chula Vista,San Diego,"650 Main Street, Chula Vista, CA 91911",,,unmatched
+Toyota of El Cajon,Toyota,El Cajon,San Diego,"965 Arnele Ave., El Cajon, CA 92020",32.803864573407,-116.974769091672,matched
+Toyota of Escondido,Toyota,Escondido,San Diego,"231 East Lincoln Parkway, Escondido, CA 92026",33.134201892994,-117.085247260005,matched
+Toyota of Poway,Toyota,Poway,San Diego,"13631 Poway Road, Poway, CA 92064",32.956315824074,-117.035915325567,matched
+BMW of San Diego,BMW,San Diego,San Diego,"5090 Kearny Mesa Rd, San Diego, CA 92111",32.828455051293,-117.143590304335,matched
+BMW of Chula Vista,BMW,Chula Vista,San Diego,"670 Main St, Chula Vista, CA 91911",,,unmatched
+BMW of El Cajon,BMW,El Cajon,San Diego,"720 El Cajon Blvd, El Cajon, CA 92020",32.78735821394,-116.975266252101,matched
+BMW of Carlsbad,BMW,Carlsbad,San Diego,"1060 Auto Center Ct, Carlsbad, CA 92008",33.134005543747,-117.324238542407,matched
+BMW MINI of Escondido,BMW; MINI,Escondido,San Diego,"1557 Auto Park Way, Escondido, CA 92029",33.11380889762,-117.104809233524,matched
+MINI of San Diego,MINI,San Diego,San Diego,"4812 Kearny Mesa Road, San Diego, CA 92111",32.824928173427,-117.145575385775,matched
+Mercedes-Benz of San Diego,Mercedes-Benz,San Diego,San Diego,"4750 Kearny Mesa Rd, San Diego, CA 92111",,,unmatched
+Mercedes-Benz of El Cajon,Mercedes-Benz,El Cajon,San Diego,"1111 Wagner Dr, El Cajon, CA 92020",32.802270254587,-116.975805480671,matched
+Mercedes-Benz of Escondido,Mercedes-Benz,Escondido,San Diego,"1101 W 9th Ave, Escondido, CA 92025",33.108499980486,-117.092755818885,matched
+Lexus San Diego,Lexus,San Diego,San Diego,"4970 Kearny Mesa Rd, San Diego, CA 92111",32.82663436697,-117.144566344599,matched
+Lexus Escondido,Lexus,Escondido,San Diego,"1205 Auto Park Way, Escondido, CA 92029",33.108853958358,-117.098136032091,matched
+Lexus Carlsbad,Lexus,Carlsbad,San Diego,"5444 Paseo del Norte, Carlsbad, CA 92008",33.129843834186,-117.325420878346,matched
+Lexus El Cajon,Lexus,El Cajon,San Diego,"1000 Arnele Avenue, El Cajon, CA 92020",,,unmatched
+Kearny Mesa Hyundai,Hyundai,San Diego,San Diego,"4670 Convoy St, San Diego, CA 92111",32.825484823684,-117.155055997233,matched
+Hyundai of Escondido,Hyundai,Escondido,San Diego,"233 Lincoln Pkwy, Escondido, CA 92026",,,unmatched
+Pedder Hyundai of Poway,Hyundai,Poway,San Diego,"13910 Poway Rd, Poway, CA 92064",32.95635716229,-117.029783963208,matched
+Dalton Hyundai National City,Hyundai,National City,San Diego,"3150 National City Blvd, National City, CA 91950",32.655567727125,-117.099102070506,matched
+AutoNation Hyundai of Carlsbad,Hyundai,Carlsbad,San Diego,"5285 Car Country Drive, Carlsbad, CA 92008",33.132330179367,-117.323249413116,matched
+Kearny Mesa Subaru,Subaru,San Diego,San Diego,"4797 Convoy St, San Diego, CA 92111",32.828922874681,-117.153219528036,matched
+Summit Subaru El Cajon,Subaru,El Cajon,San Diego,"900 Arnele Avenue, El Cajon, CA 92020",,,unmatched
+Dalton Subaru National City,Subaru,National City,San Diego,"2829 National City Blvd, National City, CA 91950",32.65833910975,-117.100039898339,matched
+AutoNation Subaru Carlsbad,Subaru,Carlsbad,San Diego,"5500 Paseo Del Norte, Carlsbad, CA 92008",33.129145887497,-117.324632997762,matched
+Hello Mazda of San Diego,Mazda,San Diego,San Diego,"6999 Clairemont Mesa Blvd, San Diego, CA 92111",32.832630962833,-117.165354636483,matched
+Team Mazda El Cajon,Mazda,El Cajon,San Diego,"572 N Johnson Ave, El Cajon, CA 92020",32.801764069545,-116.971101421497,matched
+Mazda of Escondido,Mazda,Escondido,San Diego,"1560 Auto Park Way, Escondido, CA 92029",,,unmatched
+AutoNation Mazda Carlsbad,Mazda,Carlsbad,San Diego,"5365 Car Country Dr, Carlsbad, CA 92008",33.130941572572,-117.322547318297,matched
+Kearny Mesa Volkswagen,Volkswagen,San Diego,San Diego,"8040 Balboa Ave, San Diego, CA 92111",32.821847220061,-117.150159941426,matched
+Mossy Volkswagen,Volkswagen,Escondido,San Diego,"1695 Auto Park Way S, Escondido, CA 92029",33.11665439077,-117.108904544722,matched
+National City Volkswagen,Volkswagen,National City,San Diego,"3131 National City Blvd, National City, CA 91950",32.655793934701,-117.099046986515,matched
+AutoNation Volkswagen Carlsbad,Volkswagen,Carlsbad,San Diego,"5515 Car Country Dr, Carlsbad, CA 92008",33.128397732433,-117.321873721938,matched
+Audi San Diego,Audi,San Diego,San Diego,"9010 Miramar Rd, San Diego, CA 92126",32.893768548091,-117.130797836431,matched
+Audi Escondido,Audi,Escondido,San Diego,"1556 Auto Park Way, Escondido, CA 92029",,,unmatched
+Porsche Carlsbad,Porsche,Carlsbad,San Diego,"6800 Avenida Encinas, Carlsbad, CA 92011",33.110492298935,-117.319018691716,matched
+Porsche San Diego,Porsche,San Diego,San Diego,"9020 Miramar Rd, San Diego, CA 92126",32.893769356043,-117.130668386395,matched
+Marvin K. Brown Cadillac Buick GMC,Buick; Cadillac; GMC,San Diego,San Diego,"1441 Camino del Rio S, San Diego, CA 92108",32.766094371874,-117.14954202734,matched
+North County Cadillac GMC,Cadillac; GMC,Escondido,San Diego,"1515 Auto Park Way, Escondido, CA 92029",33.113717625459,-117.104574311767,matched
+Premier Buick Cadillac GMC of Carlsbad,Buick; Cadillac; GMC,Carlsbad,San Diego,"5556 Paseo del Norte, Carlsbad, CA 92008",33.128396814158,-117.323888862649,matched
+Volvo Cars San Diego,Volvo,San Diego,San Diego,"5350 Kearny Mesa Rd, San Diego, CA 92111",32.832062937669,-117.143320034309,matched
+Volvo Escondido,Volvo,Escondido,San Diego,"1938 Auto Park Way, Escondido, CA 92029",,,unmatched
+Volvo Cars Carlsbad,Volvo,Carlsbad,San Diego,"6830 Avenida Encinas, Carlsbad, CA 92011",33.109639653689,-117.31584110964,matched
+K&S Acura of Kearny Mesa,Acura,San Diego,San Diego,"4525 Convoy St, San Diego, CA 92111",32.822237898529,-117.1550376931,matched
+Acura of Escondido,Acura,Escondido,San Diego,"1700 Auto Park Way N, Escondido, CA 92029",33.117047225511,-117.107351611732,matched
+Jaguar Land Rover San Diego,Jaguar; Land Rover,San Diego,San Diego,"9320 Miramar Rd, San Diego, CA 92126",32.893804201115,-117.12658713963,matched
+Tesla San Diego - Miramar,Tesla,San Diego,San Diego,"9250 Trade Pl, San Diego, CA 92121",32.892019668515,-117.153440074892,matched
+Lucid Studio San Diego,Lucid,San Diego,San Diego,"4141 Ruffin Rd., San Diego, CA 92123",32.816846981177,-117.123929145434,matched
+Rivian San Diego,Rivian,San Diego,San Diego,"925 Waterfront Pl Ste 189, San Diego, CA 92101",32.70077849916,-117.156454022302,matched
+Riverside Volkswagen,Volkswagen,Riverside,Riverside,"8330 Indiana Ave, Riverside, CA 92504",33.926384088057,-117.419743554248,matched
+BMW of Riverside,BMW,Riverside,Riverside,"3060 Adams St, Riverside, CA 92504",33.923142106601,-117.416285883876,matched
+Walter's Mercedes-Benz of Riverside,Mercedes-Benz,Riverside,Riverside,"3213 Adams St, Riverside, CA 92504",33.924792189544,-117.417474201446,matched
+Raceway Ford,Ford,Riverside,Riverside,"5900 Sycamore Canyon Blvd, Riverside, CA 92507",33.945255720208,-117.300024649207,matched
+Riverside Honda,Honda,Riverside,Riverside,"8330a Indiana Ave, Riverside, CA 92504",33.926384088057,-117.419743554248,matched
+Riverside Mazda,Mazda,Riverside,Riverside,"8330 Indiana Ave, Riverside, CA 92504",33.926384088057,-117.419743554248,matched
+Dutton Motor Company,Buick; Cadillac; GMC,Riverside,Riverside,"8201 Auto Dr, Riverside, CA 92504",33.926832828038,-117.416509024617,matched
+Jaguar Land Rover Riverside,Jaguar; Land Rover,Riverside,Riverside,"8051 Auto Dr, Riverside, CA 92504",33.928684643077,-117.413241258959,matched
+Riverside Chevrolet,Chevrolet,Riverside,Riverside,"8200 Auto Dr, Riverside, CA 92504",33.926738337179,-117.416430895441,matched
+Toyota of Riverside,Toyota,Riverside,Riverside,"7870 Indiana Ave, Riverside, CA 92504",33.931287466452,-117.41113064109,matched
+Audi Riverside,Audi,Riverside,Riverside,"3210 Adams St, Riverside, CA 92504",33.924711802479,-117.417575315114,matched
+Lexus of Riverside,Lexus,Riverside,Riverside,"3150 Adams St, Riverside, CA 92504",33.924234527437,-117.417183817508,matched
+Porsche Riverside,Porsche,Riverside,Riverside,"8423 Indiana Ave, Riverside, CA 92504",33.925355931432,-117.421815264037,matched
+Raceway Nissan,Nissan,Riverside,Riverside,"6030 Sycamore Canyon Blvd, Riverside, CA 92507",33.941581489777,-117.298633623868,matched
+Riverside Hyundai,Hyundai,Riverside,Riverside,"8001 Auto Dr, Riverside, CA 92504",33.929274310292,-117.412190901082,matched
+DCH Subaru of Riverside,Subaru,Riverside,Riverside,"8043 Indiana Ave, Riverside, CA 92504",33.929577808023,-117.414363172527,matched
+Acura of Riverside,Acura,Riverside,Riverside,"8101 Auto Dr, Riverside, CA 92504",33.928054616825,-117.414365065712,matched
+Fritts Ford,Ford,Riverside,Riverside,"8000 Auto Dr, Riverside, CA 92504",33.928999920481,-117.412432764451,matched
+Riverside Kia,Kia,Riverside,Riverside,"8100 Auto Dr, Riverside, CA 92504",33.927960296033,-117.414286637528,matched
+Larry H. Miller Toyota Corona,Toyota,Corona,Riverside,"1700 W 6th St, Corona, CA 92882",33.878814698158,-117.598604597618,matched
+CardinaleWay Mazda Corona,Mazda,Corona,Riverside,"2595 Wardlow Rd, Corona, CA 92882",33.882324434222,-117.616737346475,matched
+Corona Nissan,Nissan,Corona,Riverside,"2575 Wardlow Rd, Corona, CA 92882",33.882568714373,-117.615931808559,matched
+Spreen Honda Corona,Honda,Corona,Riverside,"1080 Pomona Rd, Corona, CA 92882",33.883530248681,-117.580849954305,matched
+Aaron Kia of Corona,Kia,Corona,Riverside,"2550 Wardlow Rd, Corona, CA 92882",33.882090490992,-117.61691177683,matched
+Genesis of Corona,Genesis,Corona,Riverside,"2530 Wardlow Rd, Corona, CA 92882",33.882429305389,-117.615378782665,matched
+Moss Bros. Chevrolet Moreno Valley,Chevrolet,Moreno Valley,Riverside,"12625 Auto Mall Dr, Moreno Valley, CA 92555",33.936705236444,-117.175363169834,matched
+Moss Bros. Honda of Moreno Valley,Honda,Moreno Valley,Riverside,"27990 Eucalyptus Ave, Moreno Valley, CA 92555",33.937384272464,-117.174116081011,matched
+Moss Bros. Toyota of Moreno Valley,Toyota,Moreno Valley,Riverside,"12630 Motor Way, Moreno Valley, CA 92555",33.934311129068,-117.176935323634,matched
+Moss Bros. Volkswagen of Moreno Valley,Volkswagen,Moreno Valley,Riverside,"27750 Eucalyptus Ave, Moreno Valley, CA 92555",33.937372312201,-117.177878009147,matched
+Pedder Hyundai of Moreno Valley,Hyundai,Moreno Valley,Riverside,"27500 Eucalyptus Ave, Moreno Valley, CA 92555",33.937185451107,-117.183354384317,matched
+Car Pros Kia Moreno Valley,Kia,Moreno Valley,Riverside,"12840 Auto Mall Dr, Moreno Valley, CA 92555",33.933698967264,-117.175464950022,matched
+Moss Bros. Buick GMC Moreno Valley,Buick; GMC,Moreno Valley,Riverside,"12675 Auto Mall Dr, Moreno Valley, CA 92555",33.935561440739,-117.175089986914,matched
+Moss Bros. Chrysler Dodge Jeep Ram Moreno Valley,Chrysler; Dodge; Jeep; Ram,Moreno Valley,Riverside,"27910 Eucalyptus Ave, Moreno Valley, CA 92555",33.937374105702,-117.175366243341,matched
+Hello Mazda of Temecula,Mazda,Temecula,Riverside,"42050 Dlr Dr, Temecula, CA 92591",,,unmatched
+Temecula Hyundai,Hyundai,Temecula,Riverside,"27430 Ynez Road, Temecula, CA 92591",33.511629310035,-117.151613096971,matched
+DCH Honda of Temecula,Honda,Temecula,Riverside,"26755 Ynez Rd, Temecula, CA 92591",33.513552096146,-117.154563666416,matched
+DCH Kia of Temecula,Kia,Temecula,Riverside,"26799 Ynez Rd, Temecula, CA 92591",33.512898392356,-117.153714114815,matched
+Temecula Valley Buick GMC,Buick; GMC,Temecula,Riverside,"27420 Ynez Rd, Temecula, CA 92591",33.511674636458,-117.151654605434,matched
+Paradise Chevrolet Cadillac,Chevrolet; Cadillac,Temecula,Riverside,"27360 Ynez Rd, Temecula, CA 92591",33.511944001223,-117.151911175287,matched
+Temecula Valley Toyota,Toyota,Temecula,Riverside,"26631 Ynez Rd, Temecula, CA 92591",33.516343426654,-117.155713061616,matched
+Audi Temecula,Audi,Temecula,Riverside,"40955 Temecula Center Dr, Temecula, CA 92591",33.537120632735,-117.169357571498,matched
+Temecula Valley Lexus,Lexus,Temecula,Riverside,"42081 Dlr Dr, Temecula, CA 92591",,,unmatched
+Mercedes-Benz of Temecula,Mercedes-Benz,Temecula,Riverside,"40910 Temecula Center Dr, Temecula, CA 92591",33.537829387764,-117.168452533271,matched
+DCH Chrysler Dodge Jeep Ram FIAT of Temecula,Chrysler; Dodge; Jeep; Ram; Fiat,Temecula,Riverside,"26845 Ynez Rd, Temecula, CA 92591",33.512349370245,-117.152712836074,matched
+Hello Subaru of Temecula,Subaru,Temecula,Riverside,"42050 Dlr Dr, Temecula, CA 92591",,,unmatched
+Gosch Ford Temecula,Ford,Temecula,Riverside,"26895 Ynez Rd, Temecula, CA 92591",33.511628702206,-117.151785459778,matched
+Temecula Nissan,Nissan,Murrieta,Riverside,"26825 Auto Mall Pkwy, Murrieta, CA 92562",,,unmatched
+BMW of Murrieta,BMW,Murrieta,Riverside,"41430 Auto Mall Pkwy, Murrieta, CA 92562",,,unmatched
+Volkswagen of Murrieta,Volkswagen,Murrieta,Riverside,"41300 Date St, Murrieta, CA 92562",33.531582506109,-117.172462861261,matched
+Diamond Valley Honda,Honda,Hemet,Riverside,"300 Carriage Cir, Hemet, CA 92545",33.740859311715,-117.029499126332,matched
+Pedder Nissan,Nissan,Hemet,Riverside,"200 Carriage Cir, Hemet, CA 92545",33.741170681719,-117.030838267179,matched
+Tim Moran Hyundai,Hyundai,Hemet,Riverside,"100 Carriage Cir, Hemet, CA 92545",,,unmatched
+Toyota of Hemet,Toyota,Hemet,Riverside,"350 Carriage Cir, Hemet, CA 92545",33.743152762539,-117.03146616316,matched
+Hemet Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Hemet,Riverside,"425 Motor Way, Hemet, CA 92545",,,unmatched
+Gosch Ford Hemet,Ford,Hemet,Riverside,"150 Carriage Circle, Hemet, CA 92545",,,unmatched
+Tim Moran Chevrolet,Chevrolet,Hemet,Riverside,"400 Carriage Cir, Hemet, CA 92545",,,unmatched
+Shottenkirk Desert Lexus,Lexus,Cathedral City,Riverside,"67855 E Palm Canyon Dr, Cathedral City, CA 92234",,,unmatched
+Palm Springs Kia,Kia,Cathedral City,Riverside,"68130 Kyle Rd, Cathedral City, CA 92234",33.784513026901,-116.472089644779,matched
+Crystal Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Cathedral City,Riverside,"36444 Auto Park Dr, Cathedral City, CA 92234",33.784029709868,-116.473084362137,matched
+Palm Springs Nissan,Nissan,Cathedral City,Riverside,"68177 Kyle Rd, Cathedral City, CA 92234",33.784499751188,-116.472694651864,matched
+Tesla Palm Springs,Tesla (direct sales),Cathedral City,Riverside,"68080 Perez Rd, Cathedral City, CA 92234",33.785798679515,-116.474550570809,matched
+Volvo Cars Palm Springs,Volvo,Cathedral City,Riverside,"67615 E Palm Canyon Dr, Cathedral City, CA 92234",33.787180845269,-116.480376016178,matched
+Coachella Valley Volkswagen,Volkswagen,Cathedral City,Riverside,"67909 E Palm Canyon Dr, Cathedral City, CA 92234",33.785393595717,-116.477219677947,matched
+Acura of the Desert,Acura,Cathedral City,Riverside,"68100 Perez Rd, Cathedral City, CA 92234",33.785955346322,-116.474270891218,matched
+INFINITI of the Desert,Infiniti,Cathedral City,Riverside,"36400 Auto Park Dr, Cathedral City, CA 92234",33.784498408893,-116.472701661194,matched
+Jessup Auto Plaza,Chevrolet; Buick; GMC; Cadillac,Cathedral City,Riverside,"68111 E Palm Canyon Dr, Cathedral City, CA 92234",33.784281049393,-116.475298650269,matched
+Palm Springs Mazda,Mazda,Cathedral City,Riverside,"69200 E Palm Canyon Dr, Cathedral City, CA 92234",33.776678940998,-116.454494717502,matched
+Honda of the Desert,Honda,Cathedral City,Riverside,"68025 Kyle Rd, Cathedral City, CA 92234",33.785589048235,-116.474178696232,matched
+Palm Springs Ford Lincoln,Ford; Lincoln,Cathedral City,Riverside,"69200 Highway 111, Cathedral City, CA 92234",,,unmatched
+Palm Springs Subaru,Subaru,Cathedral City,Riverside,"67925 E Palm Canyon Dr, Cathedral City, CA 92234",33.785267936011,-116.477008857848,matched
+Mercedes-Benz of Palm Springs,Mercedes-Benz,Palm Springs,Riverside,"4095 E Palm Canyon Dr, Palm Springs, CA 92264",33.795188221801,-116.50262589324,matched
+Genesis of Palm Springs,Genesis,Palm Springs,Riverside,"4057 E Palm Canyon Dr, Palm Springs, CA 92264",33.795273117428,-116.502959648086,matched
+Hyundai of Palm Springs,Hyundai,Palm Springs,Riverside,"3919 East Palm Canyon, Palm Springs, CA 92264",33.795585728031,-116.504178217145,matched
+Porsche Palm Springs,Porsche,Palm Springs,Riverside,"3735 E Palm Canyon Dr, Palm Springs, CA 92264",33.795388022407,-116.503425206489,matched
+Tesla Palm Desert,Tesla (direct sales),Palm Desert,Riverside,"73545 El Paseo, Palm Desert, CA 92260",33.719714470909,-116.381787446321,matched
+Chavez-Jessup GMC,GMC,Indio,Riverside,"78960 Varner Rd, Indio, CA 92203",33.755942000938,-116.287010500363,matched
+Fiesta Ford,Ford,Indio,Riverside,"78990 Varner Rd, Indio, CA 92203",33.755851047961,-116.286719761706,matched
+Fiesta Kia,Kia,Indio,Riverside,"78550 Varner Rd, Indio, CA 92203",33.757166006332,-116.290993017057,matched
+I-10 Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Indio,Riverside,"79200 Varner Rd, Indio, CA 92203",33.754585262981,-116.283507871314,matched
+Unicars Honda,Honda,Indio,Riverside,"78970 Varner Rd, Indio, CA 92203",33.755911683279,-116.286913587477,matched
+I-10 Toyota,Toyota,Indio,Riverside,"78980 Varner Rd, Indio, CA 92203",33.75588136562,-116.286816674592,matched
+Volkswagen of Coachella Valley,Volkswagen,Indio,Riverside,"79050 Varner Rd, Indio, CA 92203",33.75548545696,-116.285756996708,matched
+Aaron Ford of Lake Elsinore,Ford,Lake Elsinore,Riverside,"31500 Auto Center Dr, Lake Elsinore, CA 92530",33.66434363522,-117.303987277092,matched
+Lake Elsinore Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Lake Elsinore,Riverside,"31400 Auto Center Dr, Lake Elsinore, CA 92530",33.665499392492,-117.305365627158,matched
+Lake Elsinore Honda,Honda,Lake Elsinore,Riverside,"18450 Collier Ave, Lake Elsinore, CA 92530",,,unmatched
+Anderson Chevrolet Lake Elsinore,Chevrolet,Lake Elsinore,Riverside,"31201 Auto Center Drive, Lake Elsinore, CA 92530",33.668317944595,-117.309138089528,matched
+Crown Toyota,Toyota,Ontario,San Bernardino,"1201 Kettering Dr, Ontario, CA 91761",34.050433200643,-117.548281932675,matched
+Ontario Hyundai,Hyundai,Ontario,San Bernardino,"1307 Kettering Drive, Ontario, CA 91761",34.048475526575,-117.54740596357,matched
+Audi Ontario,Audi,Ontario,San Bernardino,"2272 Inland Empire Blvd, Ontario, CA 91764",,,unmatched
+BMW of Ontario,BMW,Ontario,San Bernardino,"1350 Auto Center Dr, Ontario, CA 91761",34.049630595346,-117.545070408826,matched
+Crown Lexus,Lexus,Ontario,San Bernardino,"1125 Kettering Dr, Ontario, CA 91761",34.052167004603,-117.547623704476,matched
+Empire Nissan,Nissan,Ontario,San Bernardino,"1377 Kettering Dr, Ontario, CA 91761",34.048718761022,-117.545602283731,matched
+INFINITI of Ontario,Infiniti,Ontario,San Bernardino,"2192 Inland Empire Blvd, Ontario, CA 91764",34.073413752211,-117.610914915392,matched
+Jeep Chrysler Dodge Ram Fiat of Ontario,Chrysler; Dodge; Jeep; Ram; Fiat,Ontario,San Bernardino,"1202 Auto Center Dr, Ontario, CA 91761",34.051431427766,-117.544821711476,matched
+Mark Christopher Auto Center,Buick; Cadillac; Chevrolet; GMC,Ontario,San Bernardino,"2131 E Convention Center Way, Ontario, CA 91764",34.066173014303,-117.605417360485,matched
+MINI of Ontario,MINI,Ontario,San Bernardino,"1251 Auto Center Dr, Ontario, CA 91761",34.05176163772,-117.544684649171,matched
+Penske Honda Ontario,Honda,Ontario,San Bernardino,"1401 Auto Center Dr, Ontario, CA 91761",34.048147803306,-117.543088688679,matched
+Genesis of Ontario,Genesis,Ontario,San Bernardino,"2100 Inland Empire Blvd, Ontario, CA 91764",34.073408355098,-117.61068607837,matched
+Ontario Volkswagen,Volkswagen,Ontario,San Bernardino,"701 Kettering Dr, Ontario, CA 91761",34.057047045479,-117.545145864215,matched
+Porsche Ontario,Porsche,Ontario,San Bernardino,"2262 Inland Empire Blvd, Ontario, CA 91764",,,unmatched
+Subaru of Ontario,Subaru,Ontario,San Bernardino,"1195 Auto Center Dr, Ontario, CA 91761",34.052842930067,-117.544683114133,matched
+Volvo Cars Ontario,Volvo,Ontario,San Bernardino,"1300 Auto Center Dr, Ontario, CA 91761",34.05025657118,-117.545014993602,matched
+Mercedes-Benz of Ontario,Mercedes-Benz,Ontario,San Bernardino,"3787 E Guasti Rd, Ontario, CA 91761",34.063865144125,-117.569477624479,matched
+Citrus Motors Ford Kia,Ford; Kia,Ontario,San Bernardino,"3627 E Guasti Rd, Ontario, CA 91761",34.063881937877,-117.56995393272,matched
+Toyota of San Bernardino,Toyota,San Bernardino,San Bernardino,"650 Auto Center Dr, San Bernardino, CA 92408",34.073185406549,-117.29643153029,matched
+Fairview Ford,Ford,San Bernardino,San Bernardino,"292 N G St, San Bernardino, CA 92410",34.103869423853,-117.299338687462,matched
+Diamond Chevrolet of San Bernardino,Chevrolet,San Bernardino,San Bernardino,"909 W 21st St, San Bernardino, CA 92405",34.135030191579,-117.303400707197,matched
+AllStar Kia San Bernardino,Kia,San Bernardino,San Bernardino,"735 Showcase Dr N, San Bernardino, CA 92408",34.073950909765,-117.29934640073,matched
+Volkswagen of San Bernardino,Volkswagen,San Bernardino,San Bernardino,"1600 Camino Real, San Bernardino, CA 92408",34.069850710699,-117.296351357919,matched
+Nissan of San Bernardino,Nissan,San Bernardino,San Bernardino,"735 West Showcase Drive S, San Bernardino, CA 92408",,,unmatched
+Moss Bros. Chrysler Dodge Jeep Ram San Bernardino,Chrysler; Dodge; Jeep; Ram,San Bernardino,San Bernardino,"1100 S E St, San Bernardino, CA 92408",,,unmatched
+Fontana Nissan,Nissan,Fontana,San Bernardino,"16444 S Highland Ave, Fontana, CA 92336",34.134720373297,-117.445825627521,matched
+Rotolo Chevrolet,Chevrolet,Fontana,San Bernardino,"16666 S Highland Ave, Fontana, CA 92336",34.133548001616,-117.43924983265,matched
+Fontana Mazda,Mazda,Fontana,San Bernardino,"16800 S Highland Ave, Fontana, CA 92336",34.13355062763,-117.438666207721,matched
+Valley Kia Fontana,Kia,Fontana,San Bernardino,"16272 S Highland Ave, Fontana, CA 92336",34.134732129686,-117.449626229419,matched
+Rock Honda,Honda,Fontana,San Bernardino,"16570 S Highland Ave, Fontana, CA 92336",34.133733755611,-117.441547370383,matched
+Fontana Hyundai,Hyundai,Fontana,San Bernardino,"16850 S Highland Ave, Fontana, CA 92336",34.133556967393,-117.437380724917,matched
+Sunrise Ford Fontana,Ford,Fontana,San Bernardino,"16005 Valley Blvd, Fontana, CA 92335",34.070236698906,-117.455830219074,matched
+Fontana Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Fontana,San Bernardino,"16263 S Highland Ave, Fontana, CA 92336",34.134618865229,-117.449851636756,matched
+Caposio Buick GMC,Buick; GMC,Victorville,San Bernardino,"14555 Civic Dr, Victorville, CA 92394",34.515080624174,-117.323590815822,matched
+High Desert Ford,Ford,Victorville,San Bernardino,"15330 Palmdale Rd, Victorville, CA 92392",34.507047633627,-117.329328227354,matched
+Victorville Chevrolet,Chevrolet,Victorville,San Bernardino,"15425 Dos Palmas Rd, Victorville, CA 92392",34.499658584876,-117.328575728669,matched
+Victorville Mitsubishi,Mitsubishi,Victorville,San Bernardino,"15529 Ramona Ave, Victorville, CA 92392",34.508854574744,-117.325882622851,matched
+Genesis of Victorville,Genesis,Victorville,San Bernardino,"14821 Palmdale Rd, Victorville, CA 92392",34.506718792154,-117.340677098804,matched
+Valley Hi Honda,Honda,Victorville,San Bernardino,"15710 Valley Park Ln, Victorville, CA 92392",34.517996738291,-117.322696887206,matched
+Valley Hi Kia,Kia,Victorville,San Bernardino,"14644 Valley Center Dr, Victorville, CA 92395",34.517709679557,-117.31754119885,matched
+Valley Hi Nissan,Nissan,Victorville,San Bernardino,"15722 Valley Park Ln, Victorville, CA 92394",34.517997856609,-117.322595801941,matched
+Valley Hi Toyota,Toyota,Victorville,San Bernardino,"14612 Valley Center Dr, Victorville, CA 92395",34.517355956222,-117.317890236697,matched
+Victorville Motors,Chrysler; Dodge; Jeep; Ram,Victorville,San Bernardino,"14617 Civic Dr, Victorville, CA 92394",34.516032526989,-117.323611439631,matched
+Victorville Hyundai,Hyundai,Victorville,San Bernardino,"14507 7th St, Victorville, CA 92395",34.514296859875,-117.315199219299,matched
+Hatfield Buick GMC,Buick; GMC,Redlands,San Bernardino,"301 E Redlands Blvd, Redlands, CA 92373",34.057354753622,-117.17919484921,matched
+Ken Grody Ford Inland Empire,Ford,Redlands,San Bernardino,"1121 W Colton Ave, Redlands, CA 92374",34.062817325693,-117.198764508367,matched
+Tom Bell Chevrolet,Chevrolet,Redlands,San Bernardino,"800 Alabama St, Redlands, CA 92374",,,unmatched
+Toyota of Redlands,Toyota,Redlands,San Bernardino,"921 New York St, Redlands, CA 92374",34.063902423492,-117.195704589938,matched
+Nissan of Redlands,Nissan,Redlands,San Bernardino,"1665 Industrial Park Ave, Redlands, CA 92374",34.064997237304,-117.210161249852,matched
+Redlands Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Redlands,San Bernardino,"500 W Redlands Blvd, Redlands, CA 92373",34.057517154378,-117.188738080954,matched
+Chino Hills Ford,Ford,Chino,San Bernardino,"4480 Chino Hills Pkwy, Chino, CA 91710",34.011769469362,-117.707024513172,matched
+Orel Hershiser Chevrolet,Chevrolet,Chino,San Bernardino,"12845 Central Ave, Chino, CA 91710",34.02007755723,-117.689258033375,matched
+Ford of Upland,Ford,Upland,San Bernardino,"555 W Foothill Boulevard, Upland, CA 91786",34.107042998352,-117.659387622352,matched
+Mountain View Chevrolet,Chevrolet,Upland,San Bernardino,"1079 W Foothill Blvd, Upland, CA 91786",34.107030289729,-117.668454311751,matched
+Tesla Upland,Tesla (direct sales),Upland,San Bernardino,"1018 E 20th St, Upland, CA 91784",34.136028923763,-117.642056807875,matched
+Metro Honda,Honda,Montclair,San Bernardino,"9399 Autoplex St, Montclair, CA 91763",34.082176623408,-117.693813521404,matched
+Metro Nissan of Montclair,Nissan,Montclair,San Bernardino,"9440 Autoplex Dr, Montclair, CA 91763",34.081870675984,-117.693981959383,matched
+Metro Acura,Acura,Montclair,San Bernardino,"9377 Autoplex St, Montclair, CA 91763",34.082339994686,-117.693793967242,matched
+Tesla Rancho Cucamonga,Tesla (direct sales),Rancho Cucamonga,San Bernardino,"10851 Edison Ct, Rancho Cucamonga, CA 91730",34.097776158864,-117.568446968673,matched
+Joshua Tree Chrysler Dodge Jeep RAM,Chrysler; Dodge; Jeep; Ram,Yucca Valley,San Bernardino,"57909 29 Palms Hwy, Yucca Valley, CA 92284",34.126975027008,-116.401468477628,matched
+Mojave Toyota CDJR,Toyota; Chrysler; Dodge; Jeep; Ram,Barstow,San Bernardino,"631 W Main St, Barstow, CA 92311",34.897786896594,-117.033706046791,matched
+Mojave Ford of Barstow,Ford,Barstow,San Bernardino,"1010 W Main St, Barstow, CA 92311",34.896154766914,-117.039114928294,matched
+CardinaleWay Hyundai of Corona,Hyundai,Corona,Riverside,"2525 Wardlow Rd, Corona, CA 92882",33.88235117086,-117.613843082404,matched
+CardinaleWay Volkswagen Corona,Volkswagen,Corona,Riverside,"2603 Wardlow Rd, Corona, CA 92882",33.8821665728,-117.61702283979,matched
+BMW of Palm Springs,BMW,Palm Springs,Riverside,"3737 E Palm Canyon Dr, Palm Springs, CA 92264",33.79537474014,-116.503371390972,matched
+Torre Nissan,Nissan,La Quinta,Riverside,"79125 Highway 111, La Quinta, CA 92253",33.707732365223,-116.283698975868,matched
+Hyundai of La Quinta,Hyundai,La Quinta,Riverside,"79025 Highway 111, La Quinta, CA 92253",33.708023679644,-116.285698089515,matched
+Chevrolet Cadillac of La Quinta,Chevrolet; Cadillac,La Quinta,Riverside,"79225 Highway 111, La Quinta, CA 92253",33.707522581266,-116.281849105193,matched
+Audi Rancho Mirage,Audi,Rancho Mirage,Riverside,"71265 Highway 111, Rancho Mirage, CA 92270",33.746587550814,-116.419152674997,matched
+Jaguar Land Rover Rancho Mirage,Jaguar; Land Rover,Rancho Mirage,Riverside,"71377 Highway 111, Rancho Mirage, CA 92270",33.745861563139,-116.417656955421,matched
+Desert European Motorcars,Aston Martin; Bentley; Maserati; Rolls-Royce,Rancho Mirage,Riverside,"71387 Highway 111, Rancho Mirage, CA 92270",33.745796742811,-116.41752340903,matched
+Hemborg Ford,Ford,Norco,Riverside,"1845 Second St, Norco, CA 92860",33.909531570586,-117.561572965075,matched
+Moss Bros. Chrysler Dodge Jeep Ram Riverside,Chrysler; Dodge; Jeep; Ram,Riverside,Riverside,"8151 Auto Dr, Riverside, CA 92504",33.927464366944,-117.4154008454,matched
+Maserati Alfa Romeo Ontario,Alfa Romeo; Maserati,Ontario,San Bernardino,"1201 Auto Center Dr, Ontario, CA 91761",34.052689303958,-117.544681305061,matched
+Niello Audi,Audi,Sacramento,Sacramento,"2350 Auburn Blvd, Sacramento, CA 95821",38.627436260487,-121.408062253285,matched
+Niello Volvo Cars Sacramento,Volvo,Sacramento,Sacramento,"4609 Madison Avenue, Sacramento, CA 95841",38.661015147979,-121.356625261985,matched
+Niello BMW Sacramento,BMW; MINI,Sacramento,Sacramento,"2020 Fulton Ave, Sacramento, CA 95825",38.602364722501,-121.401348025931,matched
+Porsche Sacramento,Porsche,Sacramento,Sacramento,"2200 Auburn Blvd, Sacramento, CA 95821",38.62451338228,-121.415183520511,matched
+Niello Volkswagen,Volkswagen,Sacramento,Sacramento,"2701 Arden Way, Sacramento, CA 95825",38.596018261124,-121.400962049296,matched
+Jaguar Land Rover Sacramento,Jaguar; Land Rover,Sacramento,Sacramento,"3210 Auburn Blvd, Sacramento, CA 95821",38.634627531346,-121.389336432379,matched
+Lexus of Sacramento,Lexus,Sacramento,Sacramento,"2600 Fulton Avenue, Sacramento, CA 95821",38.612888534996,-121.401351861984,matched
+Epic Chevrolet Cadillac,Chevrolet; Cadillac,Sacramento,Sacramento,"2449 Fulton Ave, Sacramento, CA 95825",38.609983811949,-121.401505330193,matched
+Capital City Honda,Honda,Sacramento,Sacramento,"3630 Fulton Ave, Sacramento, CA 95821",38.632585403646,-121.401015135799,matched
+Maita Toyota of Sacramento,Toyota,Sacramento,Sacramento,"2500 Auburn Blvd, Sacramento, CA 95821",38.629077373841,-121.403804241605,matched
+Maita Mazda,Mazda,Sacramento,Sacramento,"2410 Auburn Blvd, Sacramento, CA 95821",38.628092846806,-121.406359150684,matched
+Maita Subaru,Subaru,Sacramento,Sacramento,"2912 Auburn Blvd, Sacramento, CA 95821",38.632358743063,-121.39527136512,matched
+Nissan of Sacramento,Nissan,Sacramento,Sacramento,"2820 Auburn Blvd, Sacramento, CA 95821",38.631779029384,-121.396786265871,matched
+Downtown Ford Sacramento,Ford,Sacramento,Sacramento,"1535 Howe Ave, Sacramento, CA 95825",38.593679719014,-121.4153772987,matched
+Future Ford of Sacramento,Ford,Sacramento,Sacramento,"4625 Madison Ave, Sacramento, CA 95841",38.661010993321,-121.356278609618,matched
+Future Chevrolet of Sacramento,Chevrolet,Sacramento,Sacramento,"4811 Madison Avenue, Sacramento, CA 95841",38.660964725975,-121.352545615677,matched
+Sacramento Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Sacramento,Sacramento,"3610 Fulton Ave, Sacramento, CA 95821",38.63182533314,-121.401306854485,matched
+Mercedes-Benz of Sacramento,Mercedes-Benz,Sacramento,Sacramento,"1810 Howe Ave, Sacramento, CA 95825",38.598503459543,-121.415217036742,matched
+Tesla Sacramento,Tesla (direct sales),Sacramento,Sacramento,"2535 Arden Way, Sacramento, CA 95825",38.596046553862,-121.402466849734,matched
+Future Honda,Honda,Citrus Heights,Sacramento,"6151 Auburn Blvd, Citrus Heights, CA 95621",38.677837008841,-121.322525727515,matched
+Folsom Lake Honda,Honda,Rancho Cordova,Sacramento,"12505 Automall Pkwy, Rancho Cordova, CA 95742",38.630612565286,-121.2076827173,matched
+Elk Grove Acura,Acura,Elk Grove,Sacramento,"8585 Laguna Grove Dr, Elk Grove, CA 95757",,,unmatched
+Audi Elk Grove,Audi,Elk Grove,Sacramento,"9776 West Stockton Blvd, Elk Grove, CA 95757",38.403777331774,-121.385764286492,matched
+Niello BMW Elk Grove,BMW,Elk Grove,Sacramento,"8580 Laguna Grove Dr, Elk Grove, CA 95757",38.406190054908,-121.387881200834,matched
+Elk Grove Buick GMC,Buick; GMC,Elk Grove,Sacramento,"8450 Laguna Grove Dr, Elk Grove, CA 95757",38.406163322684,-121.391172732063,matched
+Elk Grove Chevrolet,Chevrolet,Elk Grove,Sacramento,"9650 Auto Center Dr, Elk Grove, CA 95757",38.407066757043,-121.392223604717,matched
+Elk Grove Dodge Chrysler Jeep Ram,Chrysler; Dodge; Jeep; Ram,Elk Grove,Sacramento,"8575 Laguna Grove Dr, Elk Grove, CA 95757",,,unmatched
+Elk Grove Ford,Ford,Elk Grove,Sacramento,"9645 Auto Center Drive, Elk Grove, CA 95757",38.408436535214,-121.392555831338,matched
+Elk Grove Honda,Honda,Elk Grove,Sacramento,"8550 Laguna Grove Dr, Elk Grove, CA 95757",38.406146719173,-121.388583910861,matched
+Elk Grove Hyundai,Hyundai,Elk Grove,Sacramento,"8480 Auto Passage Dr, Elk Grove, CA 95757",38.40338142414,-121.391646256966,matched
+Elk Grove Kia,Kia,Elk Grove,Sacramento,"8480 Laguna Grove Blvd, Elk Grove, CA 95757",38.406158271381,-121.390454642414,matched
+Mazda of Elk Grove,Mazda,Elk Grove,Sacramento,"8588 Laguna Grove Dr, Elk Grove, CA 95757",38.406226158655,-121.387697432976,matched
+Nissan of Elk Grove,Nissan,Elk Grove,Sacramento,"8590 Laguna Grove Dr, Elk Grove, CA 95757",38.40623878218,-121.387649102098,matched
+Elk Grove Subaru,Subaru,Elk Grove,Sacramento,"8581 Laguna Grove Dr, Elk Grove, CA 95757",,,unmatched
+Elk Grove Toyota,Toyota,Elk Grove,Sacramento,"9640 W. Stockton Blvd, Elk Grove, CA 95757",38.407881750241,-121.38993487311,matched
+Elk Grove Volkswagen,Volkswagen,Elk Grove,Sacramento,"9776 W Stockton Blvd, Elk Grove, CA 95757",38.403777331774,-121.385764286492,matched
+Folsom Lake Ford,Ford,Folsom,Sacramento,"12755 Folsom Blvd, Folsom, CA 95630",38.636136812461,-121.200092585674,matched
+Folsom Lake Kia,Kia,Folsom,Sacramento,"12751 Folsom Blvd, Folsom, CA 95630",38.636012367177,-121.200209094809,matched
+Folsom Lake Toyota,Toyota,Folsom,Sacramento,"12747 Folsom Blvd, Folsom, CA 95630",38.635885076769,-121.200328566815,matched
+Folsom Lake Hyundai,Hyundai,Folsom,Sacramento,"12530 Auto Mall Circle, Folsom, CA 95630",38.633776694782,-121.206796703122,matched
+Lumin Folsom Mitsubishi,Mitsubishi,Folsom,Sacramento,"12565 Auto Mall Circle, Folsom, CA 95630",38.634806860097,-121.207036743857,matched
+Folsom Lake Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Folsom,Sacramento,"12545 Folsom Blvd, Folsom, CA 95630",38.631967486062,-121.20863273222,matched
+Folsom Buick GMC,Buick; GMC,Folsom,Sacramento,"12640 Auto Mall Circle, Folsom, CA 95630",38.634834210507,-121.203742186729,matched
+Folsom Lake Nissan,Nissan,Folsom,Sacramento,"12610 Auto Mall Circle, Folsom, CA 95630",38.634708138535,-121.205035799395,matched
+Folsom Chevrolet,Chevrolet,Folsom,Sacramento,"12655 Auto Mall Circle, Folsom, CA 95630",38.635148826949,-121.203270483871,matched
+Niello Acura,Acura,Roseville,Placer,"150 Automall Drive, Roseville, CA 95661",38.752541402128,-121.259165554938,matched
+BMW of Roseville,BMW,Roseville,Placer,"500 Automall Drive, Roseville, CA 95661",38.749688905057,-121.254868727831,matched
+Reliable Buick GMC Cadillac,Buick; GMC; Cadillac,Roseville,Placer,"400 Automall Dr, Roseville, CA 95661",38.749863299011,-121.257489979994,matched
+Roseville Chevrolet,Chevrolet,Roseville,Placer,"350 Automall Dr, Roseville, CA 95661",38.750347354154,-121.258787476089,matched
+AutoNation Chrysler Dodge Jeep Ram Roseville,Chrysler; Dodge; Jeep; Ram,Roseville,Placer,"200 Automall Dr, Roseville, CA 95661",38.751988939372,-121.258949372226,matched
+Future Ford Lincoln of Roseville,Ford; Lincoln,Roseville,Placer,"650 Automall Dr, Roseville, CA 95661",38.752172822339,-121.257447902635,matched
+AutoNation Honda Roseville,Honda,Roseville,Placer,"230 Automall Drive, Roseville, CA 95661",38.751767331534,-121.259752055664,matched
+Roseville INEOS Grenadier,INEOS,Roseville,Placer,"880 Automall Dr, Roseville, CA 95661",38.750414882654,-121.258935792424,matched
+INFINITI Roseville,Infiniti,Roseville,Placer,"830 Automall Drive, Roseville, CA 95661",,,unmatched
+Roseville Kia,Kia,Roseville,Placer,"110 Automall Dr, Roseville, CA 95661",38.753014464967,-121.259290051099,matched
+Lexus of Roseville,Lexus,Roseville,Placer,"300 Automall Drive, Roseville, CA 95661",38.750879082585,-121.260035867436,matched
+Mazda Roseville,Mazda,Roseville,Placer,"800 Automall Dr, Roseville, CA 95661",,,unmatched
+Future Nissan of Roseville,Nissan,Roseville,Placer,"600 Automall Dr, Roseville, CA 95661",38.751426248393,-121.256356652069,matched
+AutoNation Subaru Roseville,Subaru,Roseville,Placer,"250 Automall Dr, Roseville, CA 95661",38.751652111565,-121.260305145782,matched
+Roseville Toyota,Toyota,Roseville,Placer,"700 Automall Dr, Roseville, CA 95661",,,unmatched
+Roseville Hyundai,Hyundai,Roseville,Placer,"200 N Sunrise Ave, Roseville, CA 95661",38.748439030876,-121.264972186879,matched
+Porsche Rocklin,Porsche,Rocklin,Placer,"4525 Granite Dr, Rocklin, CA 95677",38.793930106767,-121.219116441998,matched
+Land Rover Rocklin,Land Rover; Jaguar,Rocklin,Placer,"4545 Granite Drive, Rocklin, CA 95677",38.793384018582,-121.219763302964,matched
+Mercedes-Benz of Rocklin,Mercedes-Benz,Rocklin,Placer,"4747 Granite Dr, Rocklin, CA 95677",38.793124565621,-121.220073182962,matched
+Audi Rocklin,Audi,Rocklin,Placer,"4448 Granite Dr, Rocklin, CA 95677",38.795567077779,-121.217088847688,matched
+Tesla Rocklin,Tesla (direct sales),Rocklin,Placer,"4361 Granite Drive, Rocklin, CA 95677",38.800509074051,-121.211392113627,matched
+Lucid Studio Rocklin,Lucid (direct sales),Rocklin,Placer,"4425 Granite Drive, Rocklin, CA 95677",38.796978313792,-121.215406156935,matched
+Rivian Rocklin,Rivian (direct sales),Rocklin,Placer,"4401 Granite Drive, Rocklin, CA 95677",38.799240056954,-121.212900550025,matched
+Auburn Honda,Honda,Auburn,Placer,"1801 Grass Valley Hwy, Auburn, CA 95603",38.929794229587,-121.088746756478,matched
+Auburn Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Auburn,Placer,"1901 Grass Valley Hwy, Auburn, CA 95603",38.930556332391,-121.089369500484,matched
+DuPratt Ford Auburn,Ford,Auburn,Placer,"1650 Grass Valley Hwy, Auburn, CA 95603",38.926934639621,-121.086356889419,matched
+Gold Rush Chevrolet,Chevrolet,Auburn,Placer,"570 Grass Valley Hwy, Auburn, CA 95603",38.911040611231,-121.077327072275,matched
+Gold Rush Subaru,Subaru,Auburn,Placer,"670 Grass Valley Hwy, Auburn, CA 95603",38.914136819818,-121.078135230565,matched
+Auburn Toyota,Toyota,Auburn,Placer,"800 Nevada Street, Auburn, CA 95603",38.918430772821,-121.082250012795,matched
+Thompsons Toyota,Toyota,Placerville,El Dorado,"140 Forni Rd, Placerville, CA 95667",,,unmatched
+Thompsons Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Placerville,El Dorado,"126 Forni Road, Placerville, CA 95667",,,unmatched
+Thompsons Buick GMC,Buick; GMC,Placerville,El Dorado,"55 Placerville Drive, Placerville, CA 95667",38.723902366828,-120.834529394262,matched
+El Dorado Honda,Honda,Shingle Springs,El Dorado,"4070 Mother Lode Dr, Shingle Springs, CA 95682",38.662986820197,-120.93463111806,matched
+Shingle Springs Subaru,Subaru,Shingle Springs,El Dorado,"4045 Wild Chaparral Dr, Shingle Springs, CA 95682",38.662439179891,-120.940152191023,matched
+Mercedes-Benz of El Dorado Hills,Mercedes-Benz,El Dorado Hills,El Dorado,"1000 Mercedes Ln, El Dorado Hills, CA 95762",38.652762971974,-121.066374671608,matched
+Jim Bagan Toyota,Toyota,South Lake Tahoe,El Dorado,"1855 Lake Tahoe Blvd, South Lake Tahoe, CA 96150",38.910463716858,-120.010269294757,matched
+Hanlees Davis Toyota,Toyota,Davis,Yolo,"4202 Chiles Rd, Davis, CA 95616",38.551046097464,-121.70083919257,matched
+Hanlees Davis Chrysler Dodge Jeep Ram Kia,Chrysler; Dodge; Jeep; Ram; Kia,Davis,Yolo,"4318 Chiles Rd, Davis, CA 95618",38.551141838372,-121.698989997725,matched
+Hanlees Davis Chevrolet,Chevrolet,Davis,Yolo,"4989 Chiles Rd, Davis, CA 95618",38.551842104047,-121.692061659591,matched
+Hanlees Davis Nissan,Nissan,Davis,Yolo,"5009 Chiles Rd, Davis, CA 95618",38.552105629568,-121.691646394975,matched
+Shottenkirk Honda of Davis,Honda,Davis,Yolo,"4343 Chiles Rd, Davis, CA 95618",38.551182373046,-121.698565764188,matched
+Woodland Ford,Ford,Woodland,Yolo,"524 Quality Cir, Woodland, CA 95776",38.676743154183,-121.719157367946,matched
+Hoblit Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Woodland,Yolo,"333 Main St, Woodland, CA 95695",38.677583418347,-121.77755954512,matched
+Woodland Motors,Chevrolet; GMC; Cadillac,Woodland,Yolo,"530 Quality Circle, Woodland, CA 95776",38.67666450805,-121.719158579198,matched
+Clovis Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Clovis,Fresno,"395 W Herndon Ave, Clovis, CA 93612",36.837637023217,-119.719972211167,matched
+Future Ford of Clovis,Ford,Clovis,Fresno,"920 W Shaw Ave, Clovis, CA 93612",36.808456755509,-119.729686207683,matched
+Future Kia of Clovis,Kia,Clovis,Fresno,"900 W Shaw Ave, Clovis, CA 93612",36.808451970208,-119.729086334367,matched
+Hedrick's Chevrolet,Chevrolet,Clovis,Fresno,"961 W Shaw Ave, Clovis, CA 93612",36.808580346211,-119.730774317833,matched
+Honda North,Honda,Clovis,Fresno,"750 W Herndon Ave, Clovis, CA 93612",36.837530043131,-119.727208987419,matched
+Lithia Nissan of Clovis,Nissan,Clovis,Fresno,"370 W Herndon Ave, Clovis, CA 93612",36.837530360973,-119.717400058425,matched
+Toyota of Clovis,Toyota,Clovis,Fresno,"895 W Shaw Ave, Clovis, CA 93612",36.808567830493,-119.729227855732,matched
+Volkswagen of Clovis,Volkswagen,Clovis,Fresno,"350 Herndon Ave, Clovis, CA 93612",36.837273050044,-119.705816212816,matched
+Blackstone Cadillac,Cadillac,Fresno,Fresno,"5787 N. Blackstone Ave, Fresno, CA 93710",36.822649816644,-119.790424691893,matched
+Blackstone Chevrolet,Chevrolet,Fresno,Fresno,"5735 N. Blackstone Ave, Fresno, CA 93710",36.821748127623,-119.790428721048,matched
+Blackstone Toyota of Fresno,Toyota,Fresno,Fresno,"50 W Bullard Ave, Fresno, CA 93704",36.822964859902,-119.791546461743,matched
+Clawson Honda of Fresno,Honda,Fresno,Fresno,"6346 N Blackstone Ave, Fresno, CA 93710",36.829164785114,-119.790214057382,matched
+Fresno Chrysler Dodge Jeep Ram Fiat,Chrysler; Dodge; Jeep; Ram; Fiat,Fresno,Fresno,"6162 N Blackstone Ave, Fresno, CA 93710",36.825825047658,-119.790251124921,matched
+Fresno Mazda,Mazda,Fresno,Fresno,"5499 N Blackstone Ave, Fresno, CA 93710",36.817518312411,-119.790448163101,matched
+Fresno Mitsubishi,Mitsubishi,Fresno,Fresno,"5505 N Blackstone Ave, Fresno, CA 93710",36.817625808653,-119.790447625834,matched
+Lithia Hyundai of Fresno,Hyundai,Fresno,Fresno,"5590 N Blackstone Ave, Fresno, CA 93710",36.819166235964,-119.790297984247,matched
+Lithia Subaru of Fresno,Subaru,Fresno,Fresno,"5200 N Blackstone Ave, Fresno, CA 93710",36.812122048333,-119.790332074785,matched
+Tesla Fresno,Tesla (direct sales),Fresno,Fresno,"711 W Palmdon Dr, Fresno, CA 93704",36.836739939188,-119.80681995342,matched
+Gill Chevrolet,Chevrolet,Kerman,Fresno,"14680 W Whitesbridge Ave, Kerman, CA 93630",36.7350011657,-120.055469207418,matched
+Martens Chevrolet,Chevrolet,Reedley,Fresno,"1050 I St, Reedley, CA 93654",36.595404573058,-119.453533247577,matched
+Sanger Chevrolet Buick GMC,Chevrolet; Buick; GMC,Sanger,Fresno,"1028 Academy Ave, Sanger, CA 93657",36.70223014271,-119.55500494397,matched
+Liberty Chevrolet,Chevrolet,Selma,Fresno,"2755 Auto Mall Dr, Selma, CA 93662",36.5716558226,-119.625149788065,matched
+Selma Honda,Honda,Selma,Fresno,"2705 Auto Mall Dr, Selma, CA 93662",36.570471737434,-119.623671476445,matched
+Selma Hyundai,Hyundai,Selma,Fresno,"2505 S Highland Ave, Selma, CA 93662",,,unmatched
+Selma Kia,Kia,Selma,Fresno,"2775 Auto Mall Dr, Selma, CA 93662",36.572132509983,-119.625732578873,matched
+Selma Mazda,Mazda,Selma,Fresno,"2725 Auto Mall Dr, Selma, CA 93662",36.570934556374,-119.624274558037,matched
+Selma Nissan,Nissan,Selma,Fresno,"2525 S Highland Ave, Selma, CA 93662",,,unmatched
+Swanson Fahrney Ford,Ford,Selma,Fresno,"3105 Highland Ave, Selma, CA 93662",36.578617681056,-119.62870362519,matched
+Toyota of Selma,Toyota,Selma,Fresno,"3480 E Floral Ave, Selma, CA 93662",36.576435197131,-119.630959263954,matched
+Audi Volkswagen Porsche Bakersfield,Audi; Volkswagen; Porsche,Bakersfield,Kern,"6000 Wible Rd, Bakersfield, CA 93313",35.300987712065,-119.038886766831,matched
+Bakersfield Chrysler Jeep Dodge Ram,Chrysler; Jeep; Dodge; Ram,Bakersfield,Kern,"3101 Bashirtash Dr, Bakersfield, CA 93313",,,unmatched
+Bakersfield Hyundai,Hyundai,Bakersfield,Kern,"5300 Wible Rd, Bakersfield, CA 93313",35.307121392496,-119.03888676091,matched
+Bakersfield Mazda,Mazda,Bakersfield,Kern,"3201 Bashirtash Dr, Bakersfield, CA 93313",,,unmatched
+Bakersfield Mitsubishi,Mitsubishi,Bakersfield,Kern,"4600 Wible Rd, Bakersfield, CA 93313",35.31265272169,-119.038887761462,matched
+Barber Honda,Honda,Bakersfield,Kern,"4500 Wible Rd, Bakersfield, CA 93313",35.313526702643,-119.038887760623,matched
+Bill Wright Toyota,Toyota,Bakersfield,Kern,"5100 Gasoline Alley Dr, Bakersfield, CA 93313",35.307161741615,-119.035437719325,matched
+Haddad Dodge Ram,Dodge; Ram,Bakersfield,Kern,"3000 Harris Rd, Bakersfield, CA 93313",35.303207374024,-119.035574068644,matched
+Haddad Kia,Kia,Bakersfield,Kern,"5445 Gasoline Alley Dr, Bakersfield, CA 93313",35.303743773089,-119.035574759562,matched
+Jim Burke Ford Lincoln,Ford; Lincoln,Bakersfield,Kern,"2001 Oak St, Bakersfield, CA 93301",35.376849531416,-119.038710955654,matched
+Motor City Buick GMC,Buick; GMC,Bakersfield,Kern,"3101 Pacheco Rd, Bakersfield, CA 93313",,,unmatched
+Motor City Lexus of Bakersfield,Lexus,Bakersfield,Kern,"5101 Gasoline Alley Dr, Bakersfield, CA 93313",,,unmatched
+Nissan of Bakersfield,Nissan,Bakersfield,Kern,"2800 Pacheco Rd, Bakersfield, CA 93313",35.310467412681,-119.03454102222,matched
+North Bakersfield Toyota,Toyota,Bakersfield,Kern,"19651 Industry Parkway Dr, Bakersfield, CA 93308",35.438873352321,-119.078382810425,matched
+Sangera Subaru,Subaru,Bakersfield,Kern,"5500 Gasoline Alley Dr, Bakersfield, CA 93313",35.30451665591,-119.035435104179,matched
+Tesla Bakersfield,Tesla (direct sales),Bakersfield,Kern,"5206 Young St, Bakersfield, CA 93311",35.30820377207,-119.098600182488,matched
+Three-Way Chevrolet Cadillac,Chevrolet; Cadillac,Bakersfield,Kern,"4501 Wible Rd, Bakersfield, CA 93313",35.313526702652,-119.039028191145,matched
+Delano Chevrolet Buick GMC,Chevrolet; Buick; GMC,Delano,Kern,"600 1st Ave, Delano, CA 93215",35.757704869705,-119.247457187979,matched
+Jim Charlon Ford,Ford,Ridgecrest,Kern,"269 S China Lake Blvd, Ridgecrest, CA 93555",35.61924525833,-117.670138732014,matched
+Toyota of Ridgecrest,Toyota,Ridgecrest,Kern,"321 N China Lake Blvd, Ridgecrest, CA 93555",35.626552681686,-117.670018579099,matched
+Richland Chevrolet,Chevrolet,Shafter,Kern,"511 Central Ave, Shafter, CA 93263",35.503903863381,-119.273270910454,matched
+Freeway Toyota,Toyota,Hanford,Kings,"1835 Glendale Ave, Hanford, CA 93230",36.318075609748,-119.678359121024,matched
+Hanford Hyundai,Hyundai,Hanford,Kings,"1990 Glendale Ave, Hanford, CA 93230",36.320151997996,-119.67626514564,matched
+Keller Chevrolet Cadillac GMC,Chevrolet; Cadillac; GMC,Hanford,Kings,"700 Cadillac Ln Bldg A, Hanford, CA 93230",36.320277154296,-119.655179243596,matched
+Keller Lincoln,Lincoln,Hanford,Kings,"1073 Cadillac Ln, Hanford, CA 93230",,,unmatched
+Steve's Chevrolet,Chevrolet,Chowchilla,Madera,"1 Auto Park Dr, Chowchilla, CA 93610",37.125179228172,-120.2477153243,matched
+Gill Buick GMC Cadillac of Madera,Buick; GMC; Cadillac,Madera,Madera,"1100 S Madera Ave, Madera, CA 93637",,,unmatched
+Madera Chevrolet,Chevrolet,Madera,Madera,"1300 Country Club Dr Ste B, Madera, CA 93638",36.977763201711,-120.074271559898,matched
+Madera Ford,Ford,Madera,Madera,"200 S Madera Ave, Madera, CA 93637",36.955169971551,-120.056143039564,matched
+Madera Toyota,Toyota,Madera,Madera,"1300 Country Club Dr, Madera, CA 93638",36.977763201711,-120.074271559898,matched
+Merced Chevrolet,Chevrolet,Merced,Merced,"1485 W 15th St, Merced, CA 95340",37.30460779639,-120.499418728538,matched
+Merced Honda,Honda,Merced,Merced,"1775 Auto Center Dr, Merced, CA 95340",37.306254448674,-120.504750446848,matched
+Merced Hyundai,Hyundai,Merced,Merced,"1620 V St, Merced, CA 95340",37.306160623897,-120.498767430607,matched
+Merced Kia,Kia,Merced,Merced,"1575 W 16th St, Merced, CA 95340",37.306808512423,-120.501104796919,matched
+Merced Toyota,Toyota,Merced,Merced,"1400 Auto Center Dr, Merced, CA 95340",37.305148246945,-120.502075548035,matched
+Merced Volkswagen,Volkswagen,Merced,Merced,"1555 W 16th St, Merced, CA 95340",37.306596054615,-120.500536941326,matched
+Razzari Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Merced,Merced,"1605 Auto Center Dr, Merced, CA 95340",37.305798939658,-120.503507187379,matched
+Razzari Ford,Ford,Merced,Merced,"1234 Auto Center Dr, Merced, CA 95340",37.304833015683,-120.500784622378,matched
+Razzari Nissan,Nissan,Merced,Merced,"1675 Auto Center Dr, Merced, CA 95340",37.305986502194,-120.504019117749,matched
+Ron Smith GMC,GMC,Merced,Merced,"1900 Auto Center Dr, Merced, CA 95340",37.306487979346,-120.50573219353,matched
+Lodi Honda,Honda,Lodi,San Joaquin,"1700 S Cherokee Ln, Lodi, CA 95240",38.113732132696,-121.26011058738,matched
+Lodi Toyota,Toyota,Lodi,San Joaquin,"1020 S Beckman Rd, Lodi, CA 95240",38.122765429307,-121.256641801562,matched
+Sanborn Chevrolet,Chevrolet,Lodi,San Joaquin,"1210 S Cherokee Ln, Lodi, CA 95240",38.119617946103,-121.26016048475,matched
+Cabral Chrysler Jeep Dodge Ram Fiat,Chrysler; Dodge; Jeep; Ram; Fiat,Manteca,San Joaquin,"1145 W Yosemite Ave, Manteca, CA 95337",37.797460088739,-121.234388040711,matched
+Kia Country,Kia,Manteca,San Joaquin,"1515 N Main St, Manteca, CA 95336",37.819151748117,-121.217400750085,matched
+Phil Waterford's Manteca Ford,Ford,Manteca,San Joaquin,"555 N Main St, Manteca, CA 95336",37.806074535656,-121.216941265379,matched
+Acura of Stockton,Acura,Stockton,San Joaquin,"2222 E Hammer Ln, Stockton, CA 95210",38.020932440432,-121.286861026536,matched
+Big Valley Ford,Ford,Stockton,San Joaquin,"3282 Auto Center Cir, Stockton, CA 95212",38.019103993562,-121.274077579114,matched
+Chase Chevrolet,Chevrolet,Stockton,San Joaquin,"6441 Holman Road, Stockton, CA 95212",38.018466470082,-121.270642024885,matched
+Kia of Stockton,Kia,Stockton,San Joaquin,"6215 Holman Rd, Stockton, CA 95212",38.01652347044,-121.270799240372,matched
+Mataga Buick GMC Cadillac,GMC; Buick; Cadillac,Stockton,San Joaquin,"3261 Auto Center Cir, Stockton, CA 95212",38.019232877963,-121.273437867482,matched
+Nissan of Stockton,Nissan,Stockton,San Joaquin,"3077 E Hammer Ln, Stockton, CA 95212",38.021140290659,-121.276233367587,matched
+Stockton Dodge Chrysler Jeep Ram,Chrysler; Dodge; Jeep; Ram,Stockton,San Joaquin,"3333 Auto Center Cir, Stockton, CA 95212",38.019476677371,-121.272271414175,matched
+Stockton Honda,Honda,Stockton,San Joaquin,"2002 E Hammer Ln Suite A, Stockton, CA 95210",38.02090727831,-121.288868425491,matched
+Stockton Hyundai,Hyundai,Stockton,San Joaquin,"2979 Auto Center Cir, Stockton, CA 95212",38.017150384882,-121.277716779027,matched
+Tesla Stockton,Tesla (direct sales),Stockton,San Joaquin,"3131 Auto Center Cir, Stockton, CA 95212",38.018886432835,-121.275681103125,matched
+Toyota Town of Stockton,Toyota,Stockton,San Joaquin,"2150 E Hammer Ln, Stockton, CA 95210",38.020924205556,-121.287517993467,matched
+Tracy Chevrolet,Chevrolet,Tracy,San Joaquin,"3400 Auto Plaza Way, Tracy, CA 95304",37.760485119537,-121.463847226749,matched
+Tracy Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Tracy,San Joaquin,"3460 Naglee Rd, Tracy, CA 95304",,,unmatched
+Tracy Ford,Ford,Tracy,San Joaquin,"3500 Auto Plaza Way, Tracy, CA 95304",37.761490618983,-121.464043482127,matched
+Tracy Honda,Honda,Tracy,San Joaquin,"3450 Auto Plaza Way, Tracy, CA 95304",37.760967816964,-121.464007035679,matched
+Tracy Mazda,Mazda,Tracy,San Joaquin,"2680 Auto Plaza Dr, Tracy, CA 95304",37.762010258968,-121.468466142448,matched
+Tracy Nissan,Nissan,Tracy,San Joaquin,"3195 Naglee Rd, Tracy, CA 95304",,,unmatched
+Tracy Toyota,Toyota,Tracy,San Joaquin,"2895 Naglee Rd, Tracy, CA 95304",,,unmatched
+Tracy Volkswagen,Volkswagen,Tracy,San Joaquin,"2605 Auto Plaza Way, Tracy, CA 95304",37.76237499378,-121.464943138696,matched
+Acura of Modesto,Acura,Modesto,Stanislaus,"4325 McHenry Ave, Modesto, CA 95356",37.7026842391,-120.994698559751,matched
+American Chevrolet,Chevrolet,Modesto,Stanislaus,"4742 McHenry Ave, Modesto, CA 95356",37.70751945329,-120.994708318295,matched
+Audi Modesto,Audi,Modesto,Stanislaus,"4151 McHenry Ave, Modesto, CA 95356",37.698425156865,-120.994559817177,matched
+Central Valley Chrysler Jeep Dodge Ram,Chrysler; Dodge; Jeep; Ram,Modesto,Stanislaus,"4460 McHenry Ave, Modesto, CA 95356",37.704105926904,-120.994599209074,matched
+Central Valley Hyundai,Hyundai,Modesto,Stanislaus,"4620 McHenry Ave, Modesto, CA 95356",37.7059467513,-120.994658272496,matched
+Central Valley Nissan,Nissan,Modesto,Stanislaus,"4530 McHenry Ave, Modesto, CA 95356",37.704911287577,-120.994625049321,matched
+Central Valley Volkswagen,Volkswagen,Modesto,Stanislaus,"4130 McHenry Ave, Modesto, CA 95356",37.698453869876,-120.994415877306,matched
+Heritage Ford,Ford,Modesto,Stanislaus,"2100 Sisk Rd, Modesto, CA 95350",37.674072849638,-121.041824835146,matched
+Mercedes-Benz of Modesto,Mercedes-Benz,Modesto,Stanislaus,"3900 McHenry Ave, Modesto, CA 95356",37.695554855261,-120.994319606716,matched
+Mistlin Honda,Honda,Modesto,Stanislaus,"4754 McHenry Ave, Modesto, CA 95356",37.707680783063,-120.994713383021,matched
+Modesto Mazda,Mazda,Modesto,Stanislaus,"4100 McHenry Ave, Modesto, CA 95356",37.697881709116,-120.994397410823,matched
+Modesto Subaru,Subaru,Modesto,Stanislaus,"4360 McHenry Ave, Modesto, CA 95356",37.702283012128,-120.99454040116,matched
+Modesto Toyota,Toyota,Modesto,Stanislaus,"4513 McHenry Ave, Modesto, CA 95356",37.704853556354,-120.994768078749,matched
+Valley BMW,BMW,Modesto,Stanislaus,"4725 McHenry Ave, Modesto, CA 95356",37.707299336191,-120.994846294301,matched
+Valley Kia Of Modesto,Kia,Modesto,Stanislaus,"4369 McHenry Ave, Modesto, CA 95356",37.703224322315,-120.994715691123,matched
+Valley Lexus,Lexus,Modesto,Stanislaus,"4701 McHenry Avenue, Modesto, CA 95356",37.706978842146,-120.994836232832,matched
+Haidlen Ford,Ford,Oakdale,Stanislaus,"1355 E F St, Oakdale, CA 95361",37.771239997659,-120.834624639532,matched
+Steve's Chevrolet of Oakdale,Chevrolet,Oakdale,Stanislaus,"1285 E F St, Oakdale, CA 95361",37.770599744743,-120.836240142582,matched
+Thompson Chevrolet Buick GMC,Chevrolet; GMC; Buick,Patterson,Stanislaus,"701 S 2nd St, Patterson, CA 95363",37.479239058463,-121.133737525967,matched
+Price Ford of Turlock,Ford,Turlock,Stanislaus,"5200 N Golden State Blvd, Turlock, CA 95382",37.541519860857,-120.896209658386,matched
+Price Honda of Turlock,Honda,Turlock,Stanislaus,"5220 N Golden State Blvd, Turlock, CA 95382",37.541768674965,-120.89652319418,matched
+Smith Chevrolet of Turlock,Chevrolet,Turlock,Stanislaus,"1601 Auto Mall Dr, Turlock, CA 95380",37.507299320659,-120.881456215351,matched
+Turlock Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Turlock,Stanislaus,"1600 Auto Mall Dr, Turlock, CA 95380",37.507299283958,-120.881311762065,matched
+Monarch Ford,Ford,Exeter,Tulare,"132 N D St, Exeter, CA 93221",36.297174436936,-119.139955188137,matched
+Merle Stone Chevrolet Porterville,Chevrolet,Porterville,Tulare,"800 W Henderson Ave, Porterville, CA 93257",36.080600557032,-119.035065796706,matched
+Porterville Chrysler Jeep Dodge Ram,Chrysler; Dodge; Jeep; Ram,Porterville,Tulare,"777 W Olive Ave, Porterville, CA 93257",36.065775318248,-119.034601685401,matched
+Porterville Ford,Ford,Porterville,Tulare,"701 N Main St, Porterville, CA 93257",36.078596983673,-119.018653140488,matched
+Stone Chevrolet Buick GMC,Chevrolet; GMC; Buick,Tulare,Tulare,"2100 E Tulare Ave, Tulare, CA 93274",36.211410226593,-119.315195162213,matched
+Giant Chevrolet Cadillac,Chevrolet; Cadillac,Visalia,Tulare,"1001 S Ben Maddox Way, Visalia, CA 93292",36.326053932378,-119.278573150876,matched
+Lampe Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Visalia,Tulare,"151 N Neeley St, Visalia, CA 93291",36.330025300858,-119.394593698252,matched
+Nissan Of Visalia,Nissan,Visalia,Tulare,"830 S Ben Maddox Way, Visalia, CA 93292",36.325580236322,-119.278423042073,matched
+Visalia Ford,Ford,Visalia,Tulare,"1300 E Mineral King Ave, Visalia, CA 93292",36.327433685401,-119.278416138496,matched
+Visalia GMC,GMC,Visalia,Tulare,"1313 E Main Street, Visalia, CA 93292",36.330158586836,-119.278365713652,matched
+Visalia Honda,Honda,Visalia,Tulare,"1016 S Ben Maddox Way, Visalia, CA 93292",36.323061705714,-119.276794337159,matched
+Visalia Hyundai,Hyundai,Visalia,Tulare,"220 S Ben Maddox Way, Visalia, CA 93292",36.329603238366,-119.278457357322,matched
+Visalia Kia,Kia,Visalia,Tulare,"825 S Ben Maddox Way, Visalia, CA 93292",36.324515935904,-119.278295278367,matched
+Visalia Toyota,Toyota,Visalia,Tulare,"922 S Ben Maddox Way, Visalia, CA 93292",36.32423856613,-119.277931989647,matched
+Bakersfield Acura,Acura,Bakersfield,Kern,"5200 Gasoline Alley DR., Bakersfield, CA 93313",35.306500470189,-119.035437065539,matched
+Volkswagen Bakersfield,Volkswagen,Bakersfield,Kern,"6150 Wible Road, Bakersfield, CA 93313",35.299592106503,-119.03888676696,matched
+BMW of Visalia,BMW,Visalia,Tulare,"111 N Neeley Street, Visalia, CA 93291",36.32938920287,-119.394592302855,matched
+Gill Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Madera,Madera,"1100 S Madera Ave, Madera, CA 93637",,,unmatched
+Gold Coast Acura,Acura,Ventura,Ventura,"3195 Perkin Ave, Ventura, CA 93003",34.2438417896,-119.201495308119,matched
+Paradise Chevrolet,Chevrolet,Ventura,Ventura,"6350 Leland St, Ventura, CA 93003",34.24728728546,-119.202854202844,matched
+Ventura Toyota,Toyota,Ventura,Ventura,"6360 Auto Center Dr, Ventura, CA 93003",,,unmatched
+Ventura Volkswagen,Volkswagen,Ventura,Ventura,"3270 Perkin Ave, Ventura, CA 93003",34.241741940712,-119.202147381123,matched
+Crown Dodge Chrysler Jeep Ram,Chrysler; Dodge; Jeep; Ram,Ventura,Ventura,"6300 King Dr, Ventura, CA 93003",,,unmatched
+Ocean Honda of Ventura,Honda,Ventura,Ventura,"6450 Auto Center Dr, Ventura, CA 93003",34.242834644847,-119.193218204381,matched
+Kirby Kia of Ventura,Kia,Ventura,Ventura,"6424 Auto Center Dr, Ventura, CA 93003",34.242889018319,-119.193182239145,matched
+Jaguar Land Rover Ventura,Jaguar; Land Rover,Ventura,Ventura,"3190 Perkin Ave, Ventura, CA 93003",34.243906468138,-119.201284533549,matched
+Alexander Cadillac,Cadillac,Oxnard,Ventura,"1501 Ventura Blvd #101, Oxnard, CA 93036",34.228097357318,-119.15629339382,matched
+Lexus of Oxnard,Lexus,Oxnard,Ventura,"1640 Auto Center Dr, Oxnard, CA 93036",34.22841123833,-119.154653459046,matched
+Team Nissan of Oxnard,Nissan,Oxnard,Ventura,"1801 Auto Center Dr, Oxnard, CA 93036",34.227141911902,-119.150744466836,matched
+Vista Ford Lincoln of Oxnard,Ford; Lincoln,Oxnard,Ventura,"1501 Auto Center Dr, Oxnard, CA 93036",34.228206493315,-119.156343372893,matched
+Alexander Hyundai of Oxnard,Hyundai,Oxnard,Ventura,"1600 Auto Center Dr, Oxnard, CA 93036",34.228100098106,-119.156291899368,matched
+Oxnard Mazda,Mazda,Oxnard,Ventura,"1601 Ventura Blvd, Oxnard, CA 93036",34.228097357318,-119.15629339382,matched
+Mercedes-Benz of Oxnard,Mercedes-Benz,Oxnard,Ventura,"1511 Auto Center Dr, Oxnard, CA 93036",34.228272243322,-119.15614456663,matched
+Audi Oxnard,Audi,Oxnard,Ventura,"1600 E Ventura Blvd, Oxnard, CA 93036",34.228058774842,-119.156423896735,matched
+DCH Honda of Oxnard,Honda,Oxnard,Ventura,"1500 Ventura Blvd, Oxnard, CA 93036",34.228058774842,-119.156423896735,matched
+Oxnard Mitsubishi,Mitsubishi,Oxnard,Ventura,"1345 N Oxnard Blvd, Oxnard, CA 93030",34.216462875826,-119.177212832869,matched
+DCH Toyota of Oxnard,Toyota,Oxnard,Ventura,"1631 Auto Center Dr, Oxnard, CA 93036",34.228337505996,-119.153598862605,matched
+Shaver Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Thousand Oaks,Ventura,"3888 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.162497251188,-118.826040858911,matched
+DCH Subaru of Thousand Oaks,Subaru,Thousand Oaks,Ventura,"3725 Auto Mall Dr, Thousand Oaks, CA 91362",34.161830127882,-118.830283048262,matched
+Lexus of Thousand Oaks,Lexus,Thousand Oaks,Ventura,"3755 Auto Mall Dr, Thousand Oaks, CA 91362",34.161564679105,-118.82986572967,matched
+Mercedes-Benz of Thousand Oaks,Mercedes-Benz,Thousand Oaks,Ventura,"3905 Auto Mall Dr, Thousand Oaks, CA 91362",34.160093307869,-118.827523473337,matched
+Swickard Honda of Thousand Oaks,Honda,Thousand Oaks,Ventura,"3925 Auto Mall Dr, Thousand Oaks, CA 91362",34.159873467372,-118.827186401887,matched
+Bentley Westlake,Bentley,Thousand Oaks,Ventura,"3610 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.165002349359,-118.830856839486,matched
+DCH Ford of Thousand Oaks,Ford,Thousand Oaks,Ventura,"3810 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.163294618155,-118.827582582208,matched
+Rusnak/Westlake Audi,Audi,Thousand Oaks,Ventura,"3832 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.163059034212,-118.827132933898,matched
+Thousand Oaks Toyota,Toyota,Thousand Oaks,Ventura,"2401 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.174168749927,-118.84339911089,matched
+Acura of Thousand Oaks,Acura,Thousand Oaks,Ventura,"3945 Auto Mall Dr, Thousand Oaks, CA 91362",34.159655477271,-118.826846065821,matched
+Land Rover Thousand Oaks,Land Rover,Thousand Oaks,Ventura,"3595 Auto Mall Dr, Thousand Oaks, CA 91362",34.163057881233,-118.832231690518,matched
+Mazda Thousand Oaks,Mazda,Thousand Oaks,Ventura,"3500 Auto Mall Dr, Thousand Oaks, CA 91362",34.163618563132,-118.833319883584,matched
+Tesla Thousand Oaks,Tesla (direct sales),Thousand Oaks,Ventura,"2000 Corporate Center Dr, Thousand Oaks, CA 91320",34.197971319296,-118.922555792495,matched
+Rusnak BMW,BMW,Thousand Oaks,Ventura,"3645 Auto Mall Dr, Thousand Oaks, CA 91362",34.162518561848,-118.831391603024,matched
+Cadillac of Thousand Oaks,Cadillac,Thousand Oaks,Ventura,"3601 Auto Mall Dr, Thousand Oaks, CA 91362",34.162919197354,-118.832007913442,matched
+Ferrari Westlake,Ferrari,Thousand Oaks,Ventura,"3195 Willow Ln, Thousand Oaks, CA 91361",34.165537962131,-118.838878241857,matched
+Westlake Hyundai,Hyundai,Thousand Oaks,Ventura,"3610 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.165002349359,-118.830856839486,matched
+Infiniti of Thousand Oaks,Infiniti,Thousand Oaks,Ventura,"3570 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.165332316769,-118.831451223243,matched
+McLaren Westlake,McLaren,Thousand Oaks,Ventura,"3610 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.165002349359,-118.830856839486,matched
+Volkswagen Thousand Oaks,Volkswagen,Thousand Oaks,Ventura,"3550 Auto Mall Drive, Thousand Oaks, CA 91362",34.163199926406,-118.832691633035,matched
+Nissan of Thousand Oaks,Nissan,Thousand Oaks,Ventura,"3570 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.165332316769,-118.831451223243,matched
+Swickard Buick GMC of Thousand Oaks,Buick; GMC,Thousand Oaks,Ventura,"3601 Auto Mall Dr, Thousand Oaks, CA 91362",34.162919197354,-118.832007913442,matched
+Swickard Chevrolet of Thousand Oaks,Chevrolet,Thousand Oaks,Ventura,"3440 E Thousand Oaks Blvd, Thousand Oaks, CA 91362",34.166167925591,-118.832657677878,matched
+Simi Valley Toyota,Toyota,Simi Valley,Ventura,"2380 1st St, Simi Valley, CA 93065",34.278549216764,-118.778825191172,matched
+1st Kia of Simi Valley,Kia,Simi Valley,Ventura,"2081 First St, Simi Valley, CA 93065",34.273432417256,-118.778947436362,matched
+1st Nissan of Simi Valley,Nissan,Simi Valley,Ventura,"2325 First St, Simi Valley, CA 93065",34.276699706733,-118.778965322334,matched
+Simi Valley Chevrolet,Chevrolet,Simi Valley,Ventura,"1001 Cochran St, Simi Valley, CA 93065",34.27903846935,-118.782700461692,matched
+Alexander Buick GMC of Simi Valley,Buick; GMC,Simi Valley,Ventura,"2100 First Street, Simi Valley, CA 93065",34.274188943052,-118.77881747464,matched
+Simi Valley Honda,Honda,Simi Valley,Ventura,"2283 1st St, Simi Valley, CA 93065",34.276327949382,-118.778965322365,matched
+Simi Valley Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Simi Valley,Ventura,"2350 1st St, Simi Valley, CA 93065",34.27803388921,-118.778825640732,matched
+Price Ford of Simi Valley,Ford,Simi Valley,Ventura,"2440 First St, Simi Valley, CA 93065",34.279568590314,-118.778820952636,matched
+BMW of Camarillo,BMW,Camarillo,Ventura,"411 E Daily Dr, Camarillo, CA 93010",,,unmatched
+Lexus of Santa Barbara,Lexus,Santa Barbara,Santa Barbara,"350 Hitchcock Way, Santa Barbara, CA 93105",34.43485182783,-119.74558935804,matched
+Perry Ford of Santa Barbara,Ford; Lincoln,Santa Barbara,Santa Barbara,"440 Hitchcock Way, Santa Barbara, CA 93105",34.433618833848,-119.745807971787,matched
+Perry Mazda Santa Barbara,Mazda,Santa Barbara,Santa Barbara,"440 Hitchcock Way, Santa Barbara, CA 93105",34.433618833848,-119.745807971787,matched
+Santa Barbara Chrysler Dodge Jeep Ram Fiat,Chrysler; Dodge; Jeep; Ram; Fiat,Santa Barbara,Santa Barbara,"300 Hitchcock Way, Santa Barbara, CA 93105",34.435505827604,-119.745392416523,matched
+Tesla Santa Barbara,Tesla (direct sales),Santa Barbara,Santa Barbara,"400 Hitchcock Way, Santa Barbara, CA 93105",34.43416803928,-119.745681621012,matched
+BMW Santa Barbara,BMW,Santa Barbara,Santa Barbara,"402 S Hope Ave, Santa Barbara, CA 93105",,,unmatched
+Audi Santa Barbara,Audi,Santa Barbara,Santa Barbara,"402 S Hope Ave, Santa Barbara, CA 93105",,,unmatched
+Porsche Santa Barbara,Porsche,Santa Barbara,Santa Barbara,"402 S Hope Ave Ste C, Santa Barbara, CA 93105",,,unmatched
+Toyota of Santa Barbara,Toyota,Goleta,Santa Barbara,"5611 Hollister Ave, Goleta, CA 93117",34.435502319353,-119.821777092222,matched
+Santa Maria Nissan,Nissan,Santa Maria,Santa Barbara,"1001 E Battles Rd, Santa Maria, CA 93454",34.931402376396,-120.4211420157,matched
+Honda Santa Maria,Honda,Santa Maria,Santa Barbara,"1735 S Bradley Rd, Santa Maria, CA 93454",34.929424270047,-120.418335264834,matched
+Hyundai of Santa Maria,Hyundai,Santa Maria,Santa Barbara,"800 West Main Street, Santa Maria, CA 93458",34.953137325321,-120.445810459283,matched
+Kia Santa Maria,Kia,Santa Maria,Santa Barbara,"2175 S Bradley Rd, Santa Maria, CA 93455",34.92105404705,-120.422032520571,matched
+Santa Maria Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Santa Maria,Santa Barbara,"1918 S Broadway, Santa Maria, CA 93454",34.925910296587,-120.435857683384,matched
+Santa Maria Ford Lincoln,Ford; Lincoln,Santa Maria,Santa Barbara,"1035 E Battles Rd, Santa Maria, CA 93454",34.931390899698,-120.420256414005,matched
+Toyota of Santa Maria,Toyota,Santa Maria,Santa Barbara,"1643 S Bradley Rd, Santa Maria, CA 93454",34.930533303159,-120.418333314709,matched
+Stowasser Buick GMC,Buick; GMC,Santa Maria,Santa Barbara,"600 E Betteravia Rd, Santa Maria, CA 93454",34.923557672391,-120.425574395403,matched
+Home Motors Chevrolet Cadillac,Chevrolet; Cadillac,Santa Maria,Santa Barbara,"1313 E Main St, Santa Maria, CA 93454",34.953017433273,-120.414927560926,matched
+Santa Maria Mazda,Mazda,Santa Maria,Santa Barbara,"1001 B E Battles Rd, Santa Maria, CA 93454",34.931402376396,-120.4211420157,matched
+Community Volkswagen,Volkswagen,Santa Maria,Santa Barbara,"2150 S College Dr, Santa Maria, CA 93455",34.921644992299,-120.425315113972,matched
+Toyota of Lompoc,Toyota,Lompoc,Santa Barbara,"203 East Ocean Avenue, Lompoc, CA 93436",34.639069834697,-120.456508543748,matched
+Jim Vreeland Ford,Ford,Buellton,Santa Barbara,"340 E Hwy 246, Buellton, CA 93427",,,unmatched
+Porsche San Luis Obispo,Porsche,San Luis Obispo,San Luis Obispo,"12100 Los Osos Valley Road, San Luis Obispo, CA 93405",35.250409853698,-120.685523512534,matched
+Mercedes-Benz of San Luis Obispo,Mercedes-Benz,San Luis Obispo,San Luis Obispo,"1423 Calle Joaquin, San Luis Obispo, CA 93405",35.248126877834,-120.680557518242,matched
+Coast BMW,BMW,San Luis Obispo,San Luis Obispo,"1251 Calle Joaquin Road, San Luis Obispo, CA 93405",35.250578328118,-120.679118149631,matched
+Toyota San Luis Obispo,Toyota,San Luis Obispo,San Luis Obispo,"12350 Los Osos Valley Rd, San Luis Obispo, CA 93405",35.247572897361,-120.68345146465,matched
+Coast Nissan,Nissan,San Luis Obispo,San Luis Obispo,"12150 Los Osos Valley Rd, San Luis Obispo, CA 93405",35.250167884681,-120.68532194599,matched
+Subaru of San Luis Obispo,Subaru,San Luis Obispo,San Luis Obispo,"1404 Auto Park Way, San Luis Obispo, CA 93405",35.250748353315,-120.683673468515,matched
+Hyundai San Luis Obispo,Hyundai,San Luis Obispo,San Luis Obispo,"1407 Auto Park Way, San Luis Obispo, CA 93405",35.250636473547,-120.683625219407,matched
+Smith Volvo,Volvo,San Luis Obispo,San Luis Obispo,"1219 Monterey St, San Luis Obispo, CA 93401",35.283532782984,-120.658224254259,matched
+Mullahey Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Paso Robles,San Luis Obispo,"2520 Golden Hill Road, Paso Robles, CA 93446",35.645938004528,-120.657989670252,matched
+Borjon Auto Center,Buick; GMC,Paso Robles,San Luis Obispo,"2345 Golden Hill Rd, Paso Robles, CA 93446",35.643634052358,-120.658211465962,matched
+Kia of Paso Robles,Kia,Paso Robles,San Luis Obispo,"2700 Theatre Dr, Paso Robles, CA 93446",,,unmatched
+Paso Robles Chevrolet,Chevrolet,Paso Robles,San Luis Obispo,"2485 Theatre Dr, Paso Robles, CA 93446",35.581935711563,-120.697007079799,matched
+Paso Robles Ford,Ford,Paso Robles,San Luis Obispo,"2401 Oakwood St, Paso Robles, CA 93446",35.644862081727,-120.655132710698,matched
+Arroyo Grande Chevrolet,Chevrolet,Arroyo Grande,San Luis Obispo,"303 Traffic Way, Arroyo Grande, CA 93420",35.120232075203,-120.576713974384,matched
+Mullahey Ford,Ford,Arroyo Grande,San Luis Obispo,"330 Traffic Way, Arroyo Grande, CA 93420",35.120069091841,-120.576750563709,matched
+Lexus Monterey Peninsula,Lexus,Seaside,Monterey,"1721 Del Monte Blvd, Seaside, CA 93955",36.612875310082,-121.846354059972,matched
+Victory Toyota,Toyota,Seaside,Monterey,"5 Heitzinger Plaza, Seaside, CA 93955",36.611113327535,-121.84719108938,matched
+Audi Monterey,Audi,Seaside,Monterey,"3 Heitzinger Plaza, Seaside, CA 93955",,,unmatched
+Jaguar Land Rover Monterey,Jaguar; Land Rover,Seaside,Monterey,"1711 Del Monte Blvd, Seaside, CA 93955",36.612602039209,-121.846783995836,matched
+Porsche Monterey,Porsche,Seaside,Monterey,"1781 Del Monte Blvd, Seaside, CA 93955",36.615004139553,-121.844562428911,matched
+Cardinale Nissan,Nissan,Seaside,Monterey,"1661 Del Monte Blvd, Seaside, CA 93955",36.6113284574,-121.84905206974,matched
+Toyota Salinas,Toyota,Salinas,Monterey,"700 Auto Center Circle, Salinas, CA 93907",36.71723063761,-121.662811370371,matched
+Salinas Honda,Honda,Salinas,Monterey,"300 Auto Center Circle, Salinas, CA 93907",36.720825943827,-121.662928423578,matched
+Cardinale Mazda Salinas,Mazda; Volkswagen,Salinas,Monterey,"555 Auto Center Cir, Salinas, CA 93907",36.715399619095,-121.663363233167,matched
+My Nissan Kia,Nissan; Kia,Salinas,Monterey,"222 Auto Center Cir, Salinas, CA 93907",36.72088010816,-121.663838153263,matched
+Salinas Valley Ford Lincoln,Ford; Lincoln,Salinas,Monterey,"1100 Auto Center Cir, Salinas, CA 93907",36.721578993887,-121.665036809962,matched
+Gold Star Buick GMC,Buick; GMC,Salinas,Monterey,"1980 North Davis Road, Salinas, CA 93907",36.710122692944,-121.664190291514,matched
+Santa Cruz Volkswagen,Volkswagen,Santa Cruz,Santa Cruz,"1616 Soquel Ave, Santa Cruz, CA 95062",36.98144659877,-122.003982472611,matched
+North Bay Ford,Ford,Santa Cruz,Santa Cruz,"1999 Soquel Ave, Santa Cruz, CA 95062",36.981717451073,-121.99886836696,matched
+Santa Cruz Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Santa Cruz,Santa Cruz,"1616 Soquel Ave, Santa Cruz, CA 95062",36.98144659877,-122.003982472611,matched
+Santa Cruz Nissan,Nissan,Santa Cruz,Santa Cruz,"1605 Soquel Ave, Santa Cruz, CA 95062",36.981564991882,-122.004116463399,matched
+Santa Cruz Subaru,Subaru,Capitola,Santa Cruz,"4100 Auto Plaza Dr, Capitola, CA 95010",36.981791851561,-121.964102082735,matched
+Chevrolet of Watsonville,Chevrolet,Watsonville,Santa Cruz,"490 Auto Center Dr, Watsonville, CA 95076",36.919392517206,-121.769972796148,matched
+Watsonville Ford Lincoln,Ford; Lincoln,Watsonville,Santa Cruz,"550 Auto Center Dr, Watsonville, CA 95076",36.918947739119,-121.768888306329,matched
+Greenwood Ford,Ford,Hollister,San Benito,"300 Gateway Dr, Hollister, CA 95023",36.862435254658,-121.404876954311,matched
+Greenwood Chevrolet,Chevrolet,Hollister,San Benito,"270 San Felipe Rd, Hollister, CA 95023",36.860419859556,-121.401786230831,matched
+Kirby Subaru of Ventura,Subaru,Ventura,Ventura,"6500 Auto Center Dr, Ventura, CA 93003",34.242641900314,-119.193357823594,matched
+Infiniti of Oxnard,Infiniti,Oxnard,Ventura,"1701 Auto Center Dr, Oxnard, CA 93036",34.227668229374,-119.152209146202,matched
+Alexander Buick GMC Cadillac,Buick; GMC; Cadillac,Oxnard,Ventura,"1501 Ventura Blvd, Oxnard, CA 93036",34.228097357318,-119.15629339382,matched
+Santa Barbara Honda,Honda,Goleta,Santa Barbara,"475 S Kellogg Ave, Goleta, CA 93117",34.432628486215,-119.820893694672,matched
+Santa Barbara Nissan,Nissan,Goleta,Santa Barbara,"425 S Kellogg Ave, Goleta, CA 93117",34.433145748343,-119.820607386717,matched
+Mercedes-Benz of Santa Barbara,Mercedes-Benz,Santa Barbara,Santa Barbara,"402 S Hope Ave Ste D, Santa Barbara, CA 93105",,,unmatched
+Coastal Chevrolet Santa Barbara,Chevrolet,Santa Barbara,Santa Barbara,"301 S Hope Ave, Santa Barbara, CA 93105",,,unmatched
+Rio Vista Chevrolet,Chevrolet,Buellton,Santa Barbara,"390 E Highway 246, Buellton, CA 93427",,,unmatched
+Rocket Town Honda,Honda,Lompoc,Santa Barbara,"1224 N H St, Lompoc, CA 93436",34.657619309052,-120.457496734011,matched
+Sunset Auto Center,Buick; Chevrolet,Lompoc,Santa Barbara,"1300 N H St, Lompoc, CA 93436",34.658952966831,-120.457504580731,matched
+Sunset Honda,Honda,San Luis Obispo,San Luis Obispo,"12250 Los Osos Valley Rd, San Luis Obispo, CA 93405",35.249110994013,-120.684463933077,matched
+Rancho Grande Motors,Cadillac; Buick; GMC,San Luis Obispo,San Luis Obispo,"1404 Auto Park Way, San Luis Obispo, CA 93405",35.250748353315,-120.683673468515,matched
+Chevrolet of San Luis Obispo,Chevrolet,San Luis Obispo,San Luis Obispo,"1423 Calle Joaquin, San Luis Obispo, CA 93405",35.248126877834,-120.680557518242,matched
+Cypress Coast Subaru,Subaru; Mazda,Seaside,Monterey,"2 Geary Plaza, Seaside, CA 93955",,,unmatched
+Seaside Chrysler Dodge Jeep Ram Chevrolet,Chrysler; Dodge; Jeep; Ram; Chevrolet,Seaside,Monterey,"3 Geary Plaza, Seaside, CA 93955",36.613933167796,-121.844196410092,matched
+Cypress Coast Ford Lincoln,Ford; Lincoln,Seaside,Monterey,"4 Geary Plaza, Seaside, CA 93955",36.614289703868,-121.844086900184,matched
+Val Strough Honda,Honda,Seaside,Monterey,"1 Heitzinger Plaza, Seaside, CA 93955",,,unmatched
+BMW of Monterey,BMW,Seaside,Monterey,"1 Geary Plaza, Seaside, CA 93955",36.613942822207,-121.844210146486,matched
+Volvo Cars Monterey,Volvo,Seaside,Monterey,"1711 Del Monte Blvd, Seaside, CA 93955",36.612602039209,-121.846783995836,matched
+Cardinale GMC,GMC,Seaside,Monterey,"2 Heitzinger Plaza, Seaside, CA 93955",,,unmatched
+Mercedes-Benz of Monterey,Mercedes-Benz,Monterey,Monterey,"498 Fremont St, Monterey, CA 93940",36.595097436409,-121.891028770153,matched
+Tesla Service Monterey-Seaside,Tesla (direct sales),Seaside,Monterey,"1901 Del Monte Blvd, Seaside, CA 93955",36.616749815725,-121.843636059828,matched
+My Chevrolet,Chevrolet,Salinas,Monterey,"444 Auto Center Cir, Salinas, CA 93907",36.719800082731,-121.662191358359,matched
+My Jeep Chrysler Dodge Ram,Chrysler; Dodge; Jeep; Ram,Salinas,Monterey,"600 Auto Center Cir, Salinas, CA 93907",36.71823432711,-121.662569178179,matched
+Salinas Hyundai,Hyundai,Salinas,Monterey,"900 Auto Center Cir, Salinas, CA 93907",36.715445972581,-121.663109152334,matched
+Ocean Honda of Santa Cruz,Honda,Soquel,Santa Cruz,"3801 Soquel Dr, Soquel, CA 95073",36.987185921435,-121.967026706168,matched
+Santa Cruz Toyota,Toyota,Capitola,Santa Cruz,"4200 Auto Plaza Dr, Capitola, CA 95010",36.982152386359,-121.963247794601,matched
+Santa Cruz Kia,Kia,Capitola,Santa Cruz,"4000 Auto Plaza Dr, Capitola, CA 95010",36.981118664775,-121.964386903905,matched
+Watsonville Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Watsonville,Santa Cruz,"555 Auto Center Drive, Watsonville, CA 95076",36.919067532286,-121.768594103972,matched
+Watsonville Cadillac GMC,Cadillac; GMC; Buick,Watsonville,Santa Cruz,"500 Auto Center Dr, Watsonville, CA 95076",,,unmatched
+Cardinale Volkswagen Salinas,Volkswagen,Salinas,Monterey,"500 Auto Center Circle, Salinas, CA 93907",36.719238016611,-121.662326985986,matched
+Lithia Toyota of Redding,Toyota,Redding,Shasta,"250 E Cypress Ave, Redding, CA 96002",40.571162922513,-122.36624946381,matched
+Lithia Chevrolet of Redding,Chevrolet,Redding,Shasta,"200 E Cypress Ave, Redding, CA 96002",40.571164929826,-122.36668510283,matched
+Crown Ford,Ford; Lincoln,Redding,Shasta,"555 Cypress Ave, Redding, CA 96001",40.573361960206,-122.378062461511,matched
+Crown Honda,Honda,Redding,Shasta,"555 Cypress Ave, Redding, CA 96001",40.573361960206,-122.378062461511,matched
+Crown Nissan,Nissan,Redding,Shasta,"300 E Cypress Ave, Redding, CA 96002",40.5711609152,-122.365813824791,matched
+Crown Dodge Ram,Dodge; Ram,Redding,Shasta,"555 Cypress Ave, Redding, CA 96001",40.573361960206,-122.378062461511,matched
+SJ Denham Chrysler Jeep,Chrysler; Jeep,Redding,Shasta,"772 N Market St, Redding, CA 96001",40.595766786836,-122.38812282997,matched
+Redding Kia,Kia,Redding,Shasta,"418 E Cypress Ave, Redding, CA 96002",40.571154504607,-122.364435295267,matched
+Redding Subaru,Subaru,Redding,Shasta,"481 E Cypress Ave, Redding, CA 96002",40.570904319187,-122.36326473798,matched
+Taylor Motors,Buick; GMC; Cadillac,Redding,Shasta,"2525 Churn Creek Rd, Redding, CA 96002",40.570617690314,-122.352923823873,matched
+Wittmeier Auto Center,Ford; Lincoln; Chevrolet; Honda,Chico,Butte,"2288 Forest Ave, Chico, CA 95928",39.719157893146,-121.80147238646,matched
+Chuck Patterson Toyota,Toyota; Chrysler; Dodge; Jeep; Ram,Chico,Butte,"200 East Ave, Chico, CA 95926",39.757777195925,-121.859737422474,matched
+Chico Nissan,Nissan,Chico,Butte,"575 Manzanita Ave, Chico, CA 95926",39.75504988722,-121.843427551926,matched
+Chico Hyundai,Hyundai,Chico,Butte,"2562 Cohasset Rd, Chico, CA 95973",39.76307017907,-121.84342437607,matched
+Chico Volkswagen,Volkswagen,Chico,Butte,"902 Main St, Chico, CA 95928",39.725485834845,-121.834881597789,matched
+Chico Mazda,Mazda,Chico,Butte,"928 Main St, Chico, CA 95928",39.725447037624,-121.834793475555,matched
+BMW of Chico,BMW,Chico,Butte,"13330 Garner Ln, Chico, CA 95973",39.786871774297,-121.890916134665,matched
+Subaru of Chico,Subaru,Chico,Butte,"13340 Garner Ln, Chico, CA 95973",39.787303209456,-121.890922608206,matched
+Mercedes-Benz of Chico,Mercedes-Benz,Chico,Butte,"13330 Garner Ln, Chico, CA 95973",39.786871774297,-121.890916134665,matched
+GMC of Chico,GMC; Buick,Chico,Butte,"13320 Garner Ln, Chico, CA 95973",39.786440339138,-121.890909661124,matched
+Oroville Toyota,Toyota,Oroville,Butte,"1250 Oro Dam Blvd E, Oroville, CA 95965",39.50168217373,-121.559565303007,matched
+Oroville Ford,Ford,Oroville,Butte,"1350 Oro Dam Blvd E, Oroville, CA 95965",39.502063600246,-121.55811426047,matched
+Oroville Chevrolet,Chevrolet; Cadillac,Oroville,Butte,"1250 Oro Dam Blvd E, Oroville, CA 95965",39.50168217373,-121.559565303007,matched
+Harper Motors,Ford; Kia,Eureka,Humboldt,"4800 US-101, Eureka, CA 95503",40.763278801885,-124.191056172403,matched
+Mid-City Motor World,Toyota; Honda; Mazda,Eureka,Humboldt,"4800 N Highway 101, Eureka, CA 95503",40.763278801885,-124.191056172403,matched
+Northwood Chevrolet Hyundai,Chevrolet; Hyundai,Eureka,Humboldt,"221 7th St, Eureka, CA 95501",40.799920822645,-124.168490846262,matched
+McCrea Subaru,Subaru,Eureka,Humboldt,"1406 5th St, Eureka, CA 95501",40.803223058284,-124.156043799324,matched
+McCrea Nissan,Nissan,Eureka,Humboldt,"601 7th St, Eureka, CA 95501",40.800484731139,-124.164421429391,matched
+Eureka Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram; Fiat,Eureka,Humboldt,"4320 Broadway St, Eureka, CA 95503",40.767108685609,-124.19177339422,matched
+BMW of Humboldt Bay,BMW,McKinleyville,Humboldt,"1795 Central Ave, McKinleyville, CA 95519",40.937700068491,-124.100772532296,matched
+Thurston Auto Plaza,Toyota; Honda; Chevrolet; Chrysler; Dodge; Jeep; Ram,Ukiah,Mendocino,"2800 N State St, Ukiah, CA 95482",39.186599738277,-123.210132779437,matched
+Fowler Auto Center,GMC; Subaru; Mazda,Ukiah,Mendocino,"1265 Airport Park Blvd, Ukiah, CA 95482",,,unmatched
+Lakeport Auto Plaza,Chevrolet; Chrysler; Dodge; Jeep; Ram,Lakeport,Lake,"1175 Parallel Dr, Lakeport, CA 95453",39.033584009119,-122.925218135073,matched
+Geweke Ford,Ford,Yuba City,Sutter,"871 E Onstott Rd, Yuba City, CA 95991",39.138252299085,-121.634127455025,matched
+Geweke Kia,Kia,Yuba City,Sutter,"1234 Sunsweet Blvd, Yuba City, CA 95991",,,unmatched
+Wheeler Chevrolet Cadillac,Chevrolet; Cadillac; Mazda,Yuba City,Sutter,"350 Colusa Ave, Yuba City, CA 95991",,,unmatched
+Future Toyota of Yuba City,Toyota,Yuba City,Sutter,"955 Harter Pkwy, Yuba City, CA 95993",,,unmatched
+Nissan of Yuba City,Nissan,Yuba City,Sutter,"1340 Bridge St, Yuba City, CA 95993",39.132328638612,-121.635891886756,matched
+Yuba City Honda,Honda,Yuba City,Sutter,"399 Highway 99, Yuba City, CA 95993",39.121846008315,-121.634709935563,matched
+Lithia Chrysler Dodge Jeep Ram of Yuba City,Chrysler; Dodge; Jeep; Ram,Yuba City,Sutter,"950 Harter Pkwy, Yuba City, CA 95993",,,unmatched
+Dow Lewis Motors,Buick; GMC,Yuba City,Sutter,"2913 Colusa Hwy, Yuba City, CA 95993",,,unmatched
+Red Bluff Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Red Bluff,Tehama,"545 Adobe Rd, Red Bluff, CA 96080",,,unmatched
+Corning Ford,Ford,Corning,Tehama,"2280 Short Dr, Corning, CA 96021",39.928461116728,-122.197508818528,matched
+Corning Chevrolet Buick,Chevrolet; Buick,Corning,Tehama,"2087 Solano St, Corning, CA 96021",39.927968096591,-122.194698215898,matched
+Hoblit Chevrolet GMC,Chevrolet; GMC,Colusa,Colusa,"315 Market St, Colusa, CA 95932",39.2134408919,-122.0055817209,matched
+Hoblit Motors Ford,Ford,Colusa,Colusa,"46 5th St, Colusa, CA 95932",39.215237973211,-122.007605107518,matched
+SJ Denham Chrysler Jeep Dodge Ram,Chrysler; Jeep; Dodge; Ram,Mount Shasta,Siskiyou,"603 S Mount Shasta Blvd, Mount Shasta, CA 96067",41.308795653086,-122.311095860924,matched
+Yreka Motors,Ford; Honda,Yreka,Siskiyou,"1545 S Main St, Yreka, CA 96097",41.710004827375,-122.642396328377,matched
+Susanville Ford,Ford; Chrysler; Jeep; Dodge; Ram,Susanville,Lassen,"704-550 Richmond Rd E, Susanville, CA 96130",40.410608311835,-120.660863656661,matched
+Sonora Ford,Ford,Sonora,Tuolumne,"13254 Mono Way, Sonora, CA 95370",37.975564425794,-120.354266677455,matched
+Subaru of Sonora,Subaru,Sonora,Tuolumne,"13411 Mono Way, Sonora, CA 95370",37.974724226215,-120.351943564363,matched
+Sierra Motors,Chevrolet; Buick; GMC; Cadillac,Jamestown,Tuolumne,"18475 5th Ave, Jamestown, CA 95327",37.957941566475,-120.418121809019,matched
+Perry Motors,Toyota; Honda,Bishop,Inyo,"310 S Main St, Bishop, CA 93514",37.359423708802,-118.395081054667,matched
+El Centro Motors,Ford; Lincoln,El Centro,Imperial,"1520 Ford Dr, El Centro, CA 92243",32.816809022539,-115.571577587352,matched
+Imperial Valley Chevrolet GMC,Chevrolet; GMC; Buick; Cadillac,El Centro,Imperial,"602 Wake Ave, El Centro, CA 92243",32.770634469173,-115.533233978537,matched
+Imperial Valley Honda,Honda,El Centro,Imperial,"664 Thomas Ln, El Centro, CA 92243",32.772372350648,-115.559071676655,matched
+Imperial Valley Hyundai,Hyundai,El Centro,Imperial,"634 Thomas Ln, El Centro, CA 92243",32.77236925688,-115.558589312334,matched
+United Toyota Imperial,Toyota,Imperial,Imperial,"2351 Highway 86, Imperial, CA 92251",32.821895241335,-115.570054627595,matched
+United Kia Imperial,Kia,Imperial,Imperial,"2349 CA-86, Imperial, CA 92251",,,unmatched
+United Nissan Imperial,Nissan,Imperial,Imperial,"2361 CA-86, Imperial, CA 92251",,,unmatched
+Imperial Valley Volkswagen,Volkswagen,Imperial,Imperial,"2381 CA-86, Imperial, CA 92251",,,unmatched
+Imperial Valley Chrysler Dodge Jeep Ram,Chrysler; Dodge; Jeep; Ram,Imperial,Imperial,"2329 US Highway 86, Imperial, CA 92251",32.818524100523,-115.570026421407,matched
