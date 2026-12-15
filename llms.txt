@@ -59,6 +59,7 @@ Example:
 
 - Home / concierge chat: https://dealsnbids.com/
 - Browse deals: https://dealsnbids.com/#view=browse
+- Total cost to own (payment + insurance + fuel/charging + maintenance/tires, estimated ranges, methodology): https://dealsnbids.com/total-cost-to-own/
 - Use with your AI agent (connect prompts): https://dealsnbids.com/agents/
 - Agent negotiation: https://dealsnbids.com/negotiate/
 - Dealer claim + competitor comparison: https://dealsnbids.com/dealers/

@@ -556,6 +556,21 @@ body{background:linear-gradient(180deg,#e8eef5 0,#f2f5f9 320px,#eef2f7 100%)}
 .grid .card{break-inside:avoid;margin-bottom:10px}
 @media(max-width:1020px){.grid{columns:2}}
 @media(max-width:640px){.grid{columns:1}}
+
+ /* total cost to own v1 */
+ .tco{margin:10px 0 2px;background:#f2f7f2;border:1px solid #cfe3d4;border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.5;color:#16324f}
+ .tco summary{cursor:pointer;font-weight:800;min-height:32px}
+ .tco .tco-range{color:#146c2e}
+ .tco ul{margin:6px 0;padding-left:18px}
+ .tco .tco-note{color:#5b6b82;font-size:12.5px}
+ .tco-bar{max-width:1120px;margin:14px auto 0;padding:0 14px;box-sizing:border-box}
+ .tco-bar details{background:#fff;border:1px solid #dbe4ef;border-radius:16px;padding:12px 16px}
+ .tco-bar summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+ .tco-fields{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+ .tco-fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#40566e}
+ .tco-fields input{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;width:130px;min-height:44px;box-sizing:border-box}
+ .tco-bar .tco-note{color:#5b6b82;font-size:13px;line-height:1.55}
+ @media(max-width:760px){.tco-fields input{width:calc(50vw - 44px)}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
 <style>
@@ -2314,6 +2329,80 @@ function kbLookup(text){
      return money2(s.priceVal)+"/mo advertised + "+money2(_cd)+" due (term not stated)";
    return money2(s.priceVal)+"/mo advertised (due not stated)";
  }
+
+ /* ---- Total cost to own v1 (plain English, ranges, never fake precision) ----
+    Estimated monthly total = real monthly cost (only when exact) + insurance
+    estimate + fuel/charging + maintenance/tires. Unknown payment => running
+    costs only, clearly labeled. Assumptions editable, saved in browser. */
+ var TCO_STATE={CA:{ins:205,gas:4.60,elec:0.32},TX:{ins:204,gas:2.90,elec:0.15},FL:{ins:234,gas:3.20,elec:0.16},NY:{ins:230,gas:3.30,elec:0.24},PA:{ins:161,gas:3.40,elec:0.18},US:{ins:190,gas:3.30,elec:0.20}};
+ function tcoStateFromZip(z){z=String(z||"").replace(/\D/g,"");if(z.length<3)return null;var n=parseInt(z.slice(0,3),10);
+   if(n>=900&&n<=961)return "CA"; if((n>=750&&n<=799)||n===885)return "TX";
+   if(n>=320&&n<=349)return "FL"; if((n>=100&&n<=149)||n===501||n===544)return "NY";
+   if(n>=150&&n<=196)return "PA"; return "US";}
+ function tcoAssumptions(){
+   var a={zip:"",miles:12000,gas:null,elec:null};
+   try{var s=JSON.parse(localStorage.getItem("dnb-tco-v1")||"{}");if(s&&typeof s==="object")for(var k in a)if(s[k]!==undefined)a[k]=s[k];}catch(e){}
+   if(!a.zip){try{var zi=document.getElementById("zipInput");if(zi&&zi.value)a.zip=zi.value.trim();}catch(e){}}
+   var st=tcoStateFromZip(a.zip)||"US",base=TCO_STATE[st]||TCO_STATE.US;
+   return {zip:a.zip,state:st,miles:Math.min(40000,Math.max(3000,Number(a.miles)||12000)),
+     gas:(a.gas!==null&&a.gas!==""&&Number(a.gas)>0)?Number(a.gas):base.gas,
+     elec:(a.elec!==null&&a.elec!==""&&Number(a.elec)>0)?Number(a.elec):base.elec,
+     insBase:base.ins,gasIsDefault:!(a.gas!==null&&a.gas!==""&&Number(a.gas)>0)};
+ }
+ function tcoSave(a){try{localStorage.setItem("dnb-tco-v1",JSON.stringify(a));}catch(e){}}
+ var TCO_EV=/tesla|rivian|lucid|ioniq\s*[569]|\bev6\b|\bev9\b|niro ev|equinox ev|blazer ev|silverado ev|mach-e|ariya|\bleaf\b|id\.4|id\. buzz|bz4x|\bbz\b|solterra|prologue|\bzdx\b|lyriq|optiq|vistiq|escalade iq|hummer ev|wagoneer s|charger daytona|500e|taycan|macan electric|cayenne electric|gv60|kona electric|f-150 lightning|model [3ysx]|cybertruck|r1t|r1s|\bbolt\b|e-tron|\bi4\b|\bi5\b|\bi7\b|\bix\b|eqb|eqe|eqs|ex30|ex40|ex90|c40/i;
+ var TCO_HYB=/hybrid|prius|phev|plug-in/i;
+ var TCO_TRUCK=/tacoma|tundra|f-150|f150|silverado|sierra|ram 1500|frontier|colorado|canyon|ranger|ridgeline|gladiator|titan|maverick|santa cruz/i;
+ var TCO_SUV=/rav4|cr-v|pilot|highlander|forester|outback|crosstrek|ascent|tucson|santa fe|palisade|sportage|sorento|telluride|equinox|traverse|tahoe|suburban|yukon|escalade|explorer|escape|bronco|wrangler|grand cherokee|rogue|pathfinder|murano|cx-5|cx-50|cx-90|cx-30|mdx|rdx|rx\b|nx\b|gx\b|lx\b|x3|x5|x7|q5|q7|glc|gle|xc60|xc90|atlas|tiguan|model y|model x|ioniq 5|ev9|id\.4|mach-e|ariya|prologue|lyriq/i;
+ var TCO_LUX=/porsche|mercedes|bmw|audi|lexus|cadillac|lucid|land rover|range rover|maserati|bentley|ferrari|lamborghini/i;
+ function tcoClass(s){
+   var t=((s.brand||"")+" "+(s.vehicle||"")+" "+(s.title||"")+" "+(s.vehMake||"")+" "+(s.vehModel||""));
+   var fuel=TCO_EV.test(t)?"electric":TCO_HYB.test(t)?"hybrid":"gas";
+   var body=TCO_TRUCK.test(t)?"truck":TCO_SUV.test(t)?"suv":"car";
+   var known=!!(s.vehModel||s.vehicle);
+   return {fuel:fuel,body:body,luxury:TCO_LUX.test(t),known:known};
+ }
+ function tcoRound5(n){return Math.round(n/5)*5;}
+ function tcoEstimate(s,payment){
+   if(!s||s.type==="service")return null;
+   var a=tcoAssumptions(),c=tcoClass(s),mi=a.miles/12;
+   var msrp=Number(String(s.msrp||"").replace(/[^0-9.]/g,""))||null;
+   var insMid=a.insBase*(c.luxury?1.35:1)*(msrp&&msrp>60000?1.25:msrp&&msrp<28000?0.88:1)*(c.fuel==="electric"?1.12:1);
+   var ins=[tcoRound5(insMid*0.7),tcoRound5(insMid*1.35)];
+   var fuelMid,fuelLabel;
+   if(c.fuel==="electric"){fuelMid=mi*0.30*a.elec;fuelLabel="Charging (about 0.30 kWh a mile at $"+a.elec.toFixed(2)+"/kWh)";}
+   else{var mpg=c.fuel==="hybrid"?44:c.body==="truck"?19:c.body==="suv"?26:32;
+     fuelMid=mi/mpg*a.gas;fuelLabel="Gas (about "+mpg+" mpg at $"+a.gas.toFixed(2)+"/gal)";}
+   var fuel=[tcoRound5(fuelMid*0.8),tcoRound5(fuelMid*1.25)];
+   var cents=s.type==="lease"?(c.fuel==="electric"?5.5:7):(c.fuel==="electric"?8:11);
+   var maintMid=mi*cents/100;
+   var maint=[tcoRound5(maintMid*0.7),tcoRound5(maintMid*1.4)];
+   var run=[ins[0]+fuel[0]+maint[0],ins[1]+fuel[1]+maint[1]];
+   var pay=(payment!==null&&payment!==undefined&&isFinite(payment)&&payment>=50)?payment:null; /* APR % is not a payment */
+   return {a:a,cls:c,ins:ins,fuel:fuel,fuelLabel:fuelLabel,maint:maint,run:run,pay:pay,
+     total:pay?[tcoRound5(pay+run[0]),tcoRound5(pay+run[1])]:null,msrp:msrp};
+ }
+ function tcoMoney(n){return "$"+Math.round(n).toLocaleString("en-US");}
+ function tcoHtml(s,payment){
+   var e=tcoEstimate(s,payment);if(!e)return "";
+   var a=e.a;
+   var head=e.total
+     ?"Total cost to own: <span class=\"tco-range\">about "+tcoMoney(e.total[0])+"–"+tcoMoney(e.total[1])+"/mo all-in</span>"
+     :"Running costs: <span class=\"tco-range\">about "+tcoMoney(e.run[0])+"–"+tcoMoney(e.run[1])+"/mo</span> plus your payment";
+   var payLine=e.pay?"<li>Car payment (real monthly cost, money down included): "+tcoMoney(e.pay)+"/mo</li>"
+     :"<li>Car payment: not added — the ad does not state enough to work out the real monthly cost, so we will not guess it.</li>";
+   return '<details class="tco"><summary>'+head+' — see the math</summary><ul>'
+     +payLine
+     +"<li>Insurance estimate ("+(a.state==="US"?"national":a.state)+" starting point, full coverage): "+tcoMoney(e.ins[0])+"–"+tcoMoney(e.ins[1])+"/mo. Your age, record and ZIP can move this a lot.</li>"
+     +"<li>"+e.fuelLabel+": "+tcoMoney(e.fuel[0])+"–"+tcoMoney(e.fuel[1])+"/mo</li>"
+     +"<li>Maintenance and tires estimate: "+tcoMoney(e.maint[0])+"–"+tcoMoney(e.maint[1])+"/mo</li></ul>"
+     +'<p class="tco-note">Estimate only, not a quote. Based on '+a.miles.toLocaleString("en-US")+" miles a year"
+     +(a.zip?", ZIP "+esc(a.zip):", no ZIP set yet")
+     +". Tax, registration and parking are not included. "
+     +'<a href="/total-cost-to-own/">How we work this out, and change the numbers</a>.</p></details>';
+ }
+ try{window.__tco={estimate:tcoEstimate,html:tcoHtml,assumptions:tcoAssumptions,save:tcoSave,stateFromZip:tcoStateFromZip};}catch(e){}
+
  function say(html,actions){
    if(!thread)thread=el("thread");
    var m=document.createElement("div");m.className="msg";
@@ -2570,6 +2659,7 @@ function kbLookup(text){
    '<div class="truecost">'+amt+'</div>'+
    '<div class="deal-meta"><span>'+esc(d.dealer)+' · '+esc(cityState(d))+'</span>'+(d.msrp?'<span>Car price (MSRP): '+esc(d.msrp)+'</span>':"")+(d.exp?"<span>Ends "+esc(fmtExp(d.exp))+"</span>":'<span class="exp-none">⚠ No end date listed — check it is still available</span>')+'</div>'+
    '<div class="catch"><b>The catch, plainly:</b> '+(genericLanding(d)?'<span class="generic-label">Generic landing offer — no specific model/trim stated. </span>':'')+catchTxt+'</div>'+(d._similar&&d._similar.length?'<div class="similar-note">+'+d._similar.length+' identical offer'+(d._similar.length===1?'':'s')+(d._similar.some(function(x){return dealerKey11(x.dealer)!==dealerKey11(d.dealer)})?' at other dealers':' at this dealer')+' — see Browse for the full list.</div>':'')+'</div></div>'+
+   tcoHtml(d,tc)+
    '<div class="deal-actions"><button type="button" class="btn btn-green btn-sm" data-neg="'+esc(d.vehicle||d.title)+'">Negotiate this <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'+
    '<button type="button" class="btn btn-ghost btn-sm" data-save="'+esc(d.dealer+"|"+(d.vehicle||d.title))+'">Save</button>'+
    '<button type="button" class="btn btn-ghost btn-sm'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0?" is-in-compare":"")+'" data-compare="'+esc(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)+'" aria-pressed="'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0)+'">'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0?"✓ In compare":"Compare")+'</button>'+
@@ -2836,7 +2926,7 @@ function kbLookup(text){
    return null;}
  function parse(text){
    initSlots();
-   var raw=text,t=text.toLowerCase();
+   var raw=text,t=text.toLowerCase();ctx._lastText=raw;
    var prev={budget:ctx.budget,model:ctx.model,modelKey:ctx.modelKey,brand:ctx.brand,car:ctx.car,zip:ctx.zip,type:ctx.type,segment:ctx.segment,ev:ctx.ev};
    var correction=/\b(actually|instead|change (it|that)? ?to|make it|switch to|no wait)\b/.test(t);
    /* --- negation / exclusions: extract, then strip so base parser
@@ -2859,7 +2949,7 @@ function kbLookup(text){
    parseBase(stripped);
    /* --- slot extraction --- */
    ctx.intent=cmp?"compare":/\bnegotiat/.test(t)?"negotiate":
-     /^(what|how|why|explain)\b.*\b(true cost|lease|apr|money factor|residual|money due when you sign)\b/.test(t)?"info":
+     /^(what|how|why|explain)\b.*\b(true cost|total cost|own|insurance|lease|apr|money factor|residual|money due when you sign)\b/.test(t)||/\btotal cost to own\b/.test(t)?"info":
      (ctx.type||"lease");
    if(excl.length)ctx.exclusions=Array.from(new Set((ctx.exclusions||[]).concat(excl)));
    if(ctx.exclusions.indexOf("electric")>=0)ctx.ev=false;
@@ -2968,6 +3058,9 @@ function kbLookup(text){
        [["widen","Widen search"],["negotiate","🤖 Negotiate anyway"],["show","See results below ↓"]]);
      return;}
    ctx._cheaperTyped=false;
+   if(ctx.intent==="info"&&/total cost|own|insurance/.test(String(ctx._lastText||"").toLowerCase())){
+     say("The <b>total cost to own</b> is the payment plus insurance, gas or charging, and maintenance and tires. A $300/mo lease is often $600+/mo all-in. Every deal card here shows that as an honest <b>range</b> — tap <b>see the math</b> on any card, and change your ZIP, miles a year and gas price in Browse or at <a href=\"/total-cost-to-own/\">total cost to own</a>. If an ad does not state enough to work out the payment, we show running costs only and say so. What car or budget are you looking for?",
+       [["ev","EV lease under $300/mo advertised"],["zero","$0-down leases"],["negotiate","Negotiate for me"]]);return;}
    if(ctx.intent==="info"){
      say("Simple version: the <b>real monthly cost</b> is the price in the ad plus the money down spread over the lease. So a $199/mo lease with $4,999 due when you sign really costs about $338/mo. I rank deals that way, show the catch on every card, and I can push dealers below their published specials. What car or budget are you looking for?",
        [["ev","🚗 EV lease under $300/mo advertised"],["zero","💰 $0-down leases"],["negotiate","🤖 Negotiate for me"]]);return;}
@@ -3031,6 +3124,19 @@ function kbLookup(text){
   </div>
 </section>
 
+
+<section class="tco-bar browse-only" aria-label="Total cost to own assumptions">
+<details id="tcoPanel"><summary>Total cost to own — your numbers (ZIP, miles, gas price)</summary>
+<p class="tco-note">Every lease and finance card shows an estimated total: payment + insurance + gas or charging + maintenance and tires, as a range. Change these and the cards update. Estimates only, not quotes — <a href="/total-cost-to-own/">how we work it out</a>.</p>
+<div class="tco-fields">
+<label>ZIP code<input id="tcoZip" type="text" inputmode="numeric" maxlength="5" placeholder="95035" autocomplete="postal-code"></label>
+<label>Miles a year<input id="tcoMiles" type="number" min="3000" max="40000" step="1000" value="12000"></label>
+<label>Gas price $/gal<input id="tcoGas" type="number" min="1" max="9" step="0.05" placeholder="auto"></label>
+<label>Electricity $/kWh<input id="tcoElec" type="number" min="0.05" max="1" step="0.01" placeholder="auto"></label>
+</div>
+<p class="tco-note" id="tcoAssumpNote"></p>
+</details>
+</section>
 <section class="wrap best-section" id="bestSection" aria-label="Best deals near you" hidden>
   <div class="best-head"><h2 id="bestTitle">⭐ Best deals near you</h2><span>Great-rated, hand-picked by the math</span></div>
   <div class="best-row" id="bestRow"></div>
@@ -4825,7 +4931,7 @@ function specialCard(s){
     +'<div class="dealerline">'+(vehMake8(s)?brandLogos([vehMake8(s)]):'<span class="dealer-brands-label">Dealer brands:</span>'+brandLogos(s.brands))
     +'<button type="button" class="dealer-btn" title="'+esc(s.dealer)+'" data-dealer="'+esc(s.dealer)+'" data-city="'+esc(s.city)+'">'+esc(s.dealer)+'</button>'
     +'<span class="where">'+where+"</span></div>"
-    +catchHtml(s)+similarHtml(s)
+    +catchHtml(s)+similarHtml(s)+(window.__tco?window.__tco.html(s,tm!==null?tm:(s.type==="finance"&&s.priceKind==="dollar"?s.priceVal:null)):"")
     +terms
     +'<div class="card-foot"><button type="button" class="btn'+(compareIds.indexOf(cmpKey(s))>=0?" is-in-compare":"")+'" data-compare="'+esc(cmpKey(s))+'" aria-pressed="'+(compareIds.indexOf(cmpKey(s))>=0)+'">'+(compareIds.indexOf(cmpKey(s))>=0?"✓ In compare":"＋ Compare")+'</button>'
     +'<button type="button" class="btn share-btn" data-share="1" data-share-title="'+esc((s.vehicle||s.title)+" — "+(tm!==null?fmtMo(tm)+"/mo real cost":s.type==="lease"&&s.priceVal!==null?fmtMo(s.priceVal)+"/mo advertised"+(dueEffB(s)?" + "+fmtMo(dueEffB(s))+" due (term not stated)":dueEffB(s)===0?" · $0 down":" (due not stated)"):s.price||""))+'" data-share-text="'+esc("The catch, in plain words: "+((catchHtml(s).replace(/<[^>]+>/g,"").replace("The catch, in plain words:","").trim())||"Confirm eligibility, fees, and expiration with the dealer.")+" "+s.dealer+" · "+cityStateB(s)+(s.exp?" · ends "+s.exp:"")+". Ranked by real monthly cost on DealsNBids.")+'" data-share-q="'+esc(s.vehicle||s.title)+'" data-share-type="'+esc(s.type)+'">Share</button>'
@@ -5791,6 +5897,7 @@ function renderTray(){
       +row("Money due",dueLabel(s)||(dueEffB(s)?fmtMo(dueEffB(s))+" due":"not stated"))
       +row("Term",s.termVal?s.termVal+" months":"")
       +row("Miles",s.miles?(function(){var n=parseInt(String(s.miles).replace(/[^0-9]/g,""),10);return isNaN(n)?String(s.miles):n.toLocaleString("en-US")+" mi/yr";})():"") /* fix5 miles comma */
+      +row("Total to own",window.__tco?(function(){var e=window.__tco.estimate(s,tm!==null?tm:(s.type==="finance"&&s.priceKind==="dollar"?s.priceVal:null));return e?(e.total?"~$"+e.total[0].toLocaleString("en-US")+"–$"+e.total[1].toLocaleString("en-US")+"/mo all-in":"~$"+e.run[0].toLocaleString("en-US")+"–$"+e.run[1].toLocaleString("en-US")+"/mo + payment"):"";})():"")
       +row("Rating",s.rating?s.rating+" deal":"")
       +row("Ends",s.exp?new Date(s.exp+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"not listed")
       +"</div>";
@@ -5991,7 +6098,7 @@ window.addEventListener("pageshow",function(){renderTray();});
 <li><button type="button" data-desk-view="concierge" style="background:none;border:0;font:inherit;color:#5b6b82;cursor:pointer;padding:0">Ask us</button></li>
 <li><button type="button" data-desk-view="browse" style="background:none;border:0;font:inherit;color:#5b6b82;cursor:pointer;padding:0">Browse deals</button></li>
 <li><button type="button" data-desk-view="bidding" style="background:none;border:0;font:inherit;color:#5b6b82;cursor:pointer;padding:0">Dealers compete</button></li>
-<li><a href="negotiate/mine/">My negotiations</a></li></ul></div>
+<li><a href="negotiate/mine/">My negotiations</a></li><li><a href="/total-cost-to-own/">Total cost to own</a></li></ul></div>
 <div><h4>Dealers</h4><ul>
 <li><a href="/dealers/">For dealers</a></li>
 <li><a href="negotiate/dealer/">Dealers compete</a></li>
@@ -6054,6 +6161,33 @@ window.addEventListener("pageshow",function(){renderTray();});
       if(ci)setTimeout(function(){ci.focus()},350);
     }
   });
+})();
+</script>
+
+<script>
+/* total cost to own assumptions wiring */
+(function(){
+  function $(id){return document.getElementById(id);}
+  function fill(){
+    if(!window.__tco)return;
+    var a=window.__tco.assumptions();
+    if($("tcoZip")&&document.activeElement!==$("tcoZip"))$("tcoZip").value=a.zip||"";
+    if($("tcoMiles")&&document.activeElement!==$("tcoMiles"))$("tcoMiles").value=a.miles;
+    var n=$("tcoAssumpNote");
+    if(n)n.textContent="Using "+(a.state==="US"?"national":a.state)+" starting points: gas $"+a.gas.toFixed(2)+"/gal, electricity $"+a.elec.toFixed(2)+"/kWh, insurance from about $"+a.insBase+"/mo before your own record and car. Leave gas/electricity blank to use the starting point for your ZIP.";
+  }
+  function save(){
+    if(!window.__tco)return;
+    window.__tco.save({zip:($("tcoZip")||{}).value||"",miles:Number(($("tcoMiles")||{}).value)||12000,
+      gas:($("tcoGas")||{}).value||null,elec:($("tcoElec")||{}).value||null});
+    fill();
+    try{if(typeof render==="function")render();}catch(e){}
+    try{if(typeof renderTray==="function")renderTray();}catch(e){}
+  }
+  ["tcoZip","tcoMiles","tcoGas","tcoElec"].forEach(function(id){
+    var el=$(id);if(el)el.addEventListener("change",save);
+  });
+  fill();
 })();
 </script>
 </body>
