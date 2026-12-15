@@ -44,6 +44,26 @@ button{background:#15803d;color:#fff;border:0;border-radius:12px;padding:14px 18
  @media(prefers-reduced-motion:reduce){.skel{animation:none}}
 }
 </style>
+
+<style id="mobile-fix6-sub">/* mobile re-critique 2026-12-15: header tabs/targets, <=1023 only */
+@media(max-width:1023px){
+ .wordmark,.logo{min-height:44px;display:inline-flex;align-items:center}
+ .avatar{width:auto!important;min-width:44px;height:44px;min-height:44px;padding:0 16px;white-space:nowrap;flex:none;border-radius:999px!important;font-size:14px;display:inline-flex;align-items:center;justify-content:center;margin-left:auto;overflow:visible}
+ .tabs{display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:999px;margin:12px 0 10px;width:100%;box-sizing:border-box}
+ .tab{flex:1 1 0;min-width:0;border-radius:999px;white-space:nowrap;overflow:hidden;justify-content:center;text-align:center;min-height:48px;padding:8px 2px;font-size:13px;line-height:1.15;color:#c7d3e6;gap:3px}
+ .tabs .tab:nth-child(1){flex:.78 1 0}
+ .tabs .tab:nth-child(2){flex:1.08 1 0}
+ .tabs .tab:nth-child(3){flex:1.30 1 0}
+ .tab[aria-selected="true"]{background:#fff;color:#0B1F3A}
+ .tab svg{width:14px;height:14px;flex:none}
+ .tab .live-dot{width:7px;height:7px;flex:none;margin:0;box-shadow:0 0 0 2px rgba(46,204,113,.25)}
+ .switch a,.terms a,.sub a,main p a{min-height:44px;display:inline-flex;align-items:center;padding:4px 2px}
+ #showPw{min-height:44px;min-width:56px}
+ #logout{min-height:44px;display:inline-flex;align-items:center;padding:4px 8px}
+}
+@media(max-width:430px){.tab{font-size:12.5px}}
+@media(max-width:380px){.tabs{gap:2px;padding:3px}.tab{font-size:12px;gap:2px;padding:8px 1px}}
+</style>
 </head><body>
 <header><a class="logo" href="../../">Deal<span class="d">$</span><span class="n">n</span>Bid<span class="d">$</span></a></header><main>
 <h1>Dealers compete 🏢</h1>

@@ -77,6 +77,26 @@ body{font-family:Nunito,system-ui,-apple-system,sans-serif;background:#EEF1F5;co
 #showPw{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;border:0;background:#eef2f8;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer;font-family:inherit}
 .pw-rules,.terms{font-size:13px;color:#64748b;line-height:1.5;margin:8px 0 0}.terms a{color:#0e7490;font-weight:700}
 </style>
+
+<style id="mobile-fix6-sub">/* mobile re-critique 2026-12-15: header tabs/targets, <=1023 only */
+@media(max-width:1023px){
+ .wordmark,.logo{min-height:44px;display:inline-flex;align-items:center}
+ .avatar{width:auto!important;min-width:44px;height:44px;min-height:44px;padding:0 16px;white-space:nowrap;flex:none;border-radius:999px!important;font-size:14px;display:inline-flex;align-items:center;justify-content:center;margin-left:auto;overflow:visible}
+ .tabs{display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:999px;margin:12px 0 10px;width:100%;box-sizing:border-box}
+ .tab{flex:1 1 0;min-width:0;border-radius:999px;white-space:nowrap;overflow:hidden;justify-content:center;text-align:center;min-height:48px;padding:8px 2px;font-size:13px;line-height:1.15;color:#c7d3e6;gap:3px}
+ .tabs .tab:nth-child(1){flex:.78 1 0}
+ .tabs .tab:nth-child(2){flex:1.08 1 0}
+ .tabs .tab:nth-child(3){flex:1.30 1 0}
+ .tab[aria-selected="true"]{background:#fff;color:#0B1F3A}
+ .tab svg{width:14px;height:14px;flex:none}
+ .tab .live-dot{width:7px;height:7px;flex:none;margin:0;box-shadow:0 0 0 2px rgba(46,204,113,.25)}
+ .switch a,.terms a,.sub a,main p a{min-height:44px;display:inline-flex;align-items:center;padding:4px 2px}
+ #showPw{min-height:44px;min-width:56px}
+ #logout{min-height:44px;display:inline-flex;align-items:center;padding:4px 8px}
+}
+@media(max-width:430px){.tab{font-size:12.5px}}
+@media(max-width:380px){.tabs{gap:2px;padding:3px}.tab{font-size:12px;gap:2px;padding:8px 1px}}
+</style>
 </head><body>
 <header class="topbar"><div class="topbar-in"><div class="top-row"><a class="wordmark" href="../" aria-label="Deal$nBid$ home">Deal<span class="dollar">$</span><span class="n-pill">n</span>Bid<span class="dollar">$</span></a><div class="top-spacer"></div><a class="avatar" id="avatarBtn" href="../login/?next=../%23view%3Dbidding" aria-label="Sign in">Sign in</a></div><nav class="tabs" role="tablist" aria-label="Main views"><a class="tab" role="tab" href="../#view=concierge" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Ask us</a><a class="tab" role="tab" href="../#view=browse" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Browse deals</a><a class="tab" role="tab" href="../#view=bidding" aria-selected="false"><span class="live-dot" aria-hidden="true"></span>Dealers compete</a></nav></div></header><main>
 <h1 id="title">Welcome back</h1>
@@ -177,5 +197,5 @@ function initGoogle(n){
 <script>
 try{var av=document.getElementById("avatarBtn"),tok=localStorage.getItem("dnb-token"),
  em=localStorage.getItem("dnb-email")||"";
- if(av&&tok){av.textContent=(em.trim()[0]||"T").toUpperCase();av.href="../negotiate/mine/";av.setAttribute("aria-label","My negotiations");}else if(av){av.textContent="Sign in";av.setAttribute("aria-label","Sign in");}}catch(e){}
+ if(av&&tok){av.textContent=(em.trim()[0]||"T").toUpperCase();av.href="../negotiate/mine/";av.setAttribute("aria-label","My negotiations");}else if(av){av.style.display="none";}}catch(e){}
 </script></body></html>

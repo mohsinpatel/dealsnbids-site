@@ -1939,6 +1939,74 @@ table.results thead th:first-child{z-index:7}
 #compareTray .winner-badge{display:inline-block;background:#1a9e54;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;margin-bottom:6px}
 #zipInput[aria-invalid="true"]{border-color:#b91c1c!important;outline:2px solid #fecaca}
 </style>
+<style id="mobile-fix6">/* mobile re-critique 2026-12-15: P1 table/tabs + P2, <=1023 only */
+@media(max-width:1023px){
+ html{scroll-padding-top:184px}
+ /* tabs: unequal shares so no label truncates or touches the edge */
+ .tabs{box-sizing:border-box;gap:3px;padding:4px}
+ .tab{font-size:13px;padding:8px 2px;gap:3px;min-height:48px}
+ .tabs .tab:nth-child(1){flex:.78 1 0}
+ .tabs .tab:nth-child(2){flex:1.08 1 0}
+ .tabs .tab:nth-child(3){flex:1.30 1 0}
+ .tab svg{width:14px;height:14px;flex:none}
+ .tab .live-dot{width:7px;height:7px;flex:none;margin:0;box-shadow:0 0 0 2px rgba(46,204,113,.25)}
+ /* table: price sub-line wraps inside its column, never over Offer */
+ .table-wrap{max-height:none;overflow-x:auto;overflow-y:hidden;scroll-margin-top:184px}
+ table.results td{overflow:hidden}
+ table.results td.t-price{white-space:normal;overflow-wrap:break-word}
+ table.results .t-amt{white-space:nowrap}
+ table.results .t-sub{white-space:normal;overflow-wrap:break-word}
+ table.results th:nth-child(1),table.results td:nth-child(1){width:124px;min-width:124px;max-width:124px}
+ table.results th:nth-child(2),table.results td:nth-child(2){width:226px}
+ table.results tr.tail-row td{padding:10px 12px}
+ table.results tr.tail-row .sec-toggle{position:sticky;left:12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:calc(100vw - 72px);max-width:calc(100vw - 72px);min-height:44px;line-height:1.25}
+ table.results tr.tail-row .sec-count{white-space:nowrap;flex:none}
+ table.results tr.tail-row .t-sub{position:sticky;left:12px;width:calc(100vw - 72px);max-width:calc(100vw - 72px)}
+ /* cloned sticky header (JS) stays under the topbar while page scrolls */
+ .table-sticky-clone{position:fixed;z-index:35;overflow:hidden;background:#f6f8fa;border:1px solid #e2e8f2;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 8px 18px -12px rgba(11,31,58,.45);pointer-events:none}
+ .table-sticky-clone table{border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0}
+ .table-sticky-clone th{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5b6b82;background:#f6f8fa;padding:12px 10px;text-align:left;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+ /* location bar: title / actions one row (Clear never wraps) / slider */
+ .locbar{scroll-margin-top:184px}
+ .locbar-inner{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-top:10px;padding-bottom:12px}
+ .loc-main{order:1;width:100%}
+ .loc-actions{order:2;width:100%;display:flex;flex-wrap:nowrap;gap:6px;align-items:stretch}
+ .loc-slider{order:3;flex:none;width:100%;min-width:0}
+ .loc-btn{flex:.95 1 0;min-width:0;min-height:48px;justify-content:center;font-size:13.5px;line-height:1.15;padding:6px 8px;white-space:normal}
+ .loc-zip{flex:1.18 1 0;display:flex;min-width:0;gap:6px}
+ .loc-zip input{flex:1 1 0;min-width:0;min-height:48px;font-size:16px;padding:8px 10px}
+ .loc-zip button{flex:0 0 54px;min-width:54px;min-height:48px;padding:8px 6px}
+ .loc-clear{flex:0 0 60px;min-width:60px;min-height:48px;padding:8px 6px}
+ /* location panel opened from chat: stay in chat, panel under topbar */
+ body.loc-open .locbar{display:block!important;position:fixed;top:calc(var(--topbar-h,172px) + 6px);left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:65;max-width:none;margin:0;border:1px solid #d3e0ef;border-radius:16px;box-shadow:0 22px 44px -16px rgba(11,31,58,.5);max-height:calc(100dvh - var(--topbar-h,172px) - 24px);overflow-y:auto}
+ /* compare tray: title never truncates */
+ #compareTray .tray-head{flex-wrap:wrap}
+ #compareTray .tray-title{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+ #compareTray .tray-head button{flex:1 1 0;min-height:44px}
+ /* card total-cost strip: one flowing line, not 3 columns */
+ details.tco>summary,details.inc>summary{display:block;min-height:44px;line-height:1.45;padding:10px 2px;white-space:normal}
+ /* first paint: loading pill + share toast clear of footer/composer */
+ .load-pill{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));max-width:none;bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ /* sub-44 links where feasible */
+ .dealer-btn{min-height:44px;display:inline-flex;align-items:center;text-align:left}
+ .source{min-height:44px;display:inline-flex;align-items:center}
+ .tco-note a,.catch a,.bubble a,.seo a,footer a{min-height:44px;display:inline-flex;align-items:center;padding-top:4px;padding-bottom:4px}
+ .composer input::placeholder{font-size:14.5px}
+}
+@media(max-width:430px){
+ .tab{font-size:12.5px}
+ .loc-btn svg{display:none}
+}
+@media(max-width:380px){
+ .tabs{gap:2px;padding:3px}
+ .tab{font-size:12px;gap:2px;padding:8px 1px}
+ .loc-btn{font-size:12.5px;padding:6px 4px}
+ .loc-zip button{flex-basis:50px;min-width:50px}
+ .loc-clear{flex-basis:56px;min-width:56px}
+}
+</style>
+
 </head>
 <body data-view="concierge">
 <h1 class="vh">DealsNBids — car lease deals, finance specials and service coupons from new-car dealers near you</h1>
@@ -1988,7 +2056,7 @@ table.results thead th:first-child{z-index:7}
 <button class="chip robot" type="button" data-chat="negotiate">Negotiate for me</button>
 </div>
 <div class="composer"><form class="composer-in" id="chatForm">
-<input id="chatInput" type="text" placeholder="Ask for a car, a budget, a service…" autocomplete="off" enterkeyhint="go" aria-label="Tell us what you want">
+<input id="chatInput" type="text" placeholder="Ask for a car or budget…" autocomplete="off" enterkeyhint="go" aria-label="Tell us what you want">
 <button class="send-btn" type="submit" aria-label="Send message"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>
 </form><div class="composer-note">We rank by the real monthly cost, money down included, and show the catch on every deal.</div></div>
 </div></section>
@@ -2135,7 +2203,7 @@ function kbLookup(text){
        window.scrollTo({top:document.documentElement.scrollHeight-window.innerHeight+pad-90,behavior:"smooth"});return;}
      var ms=document.querySelectorAll("#thread .msg:not(.user):not(.typing-msg)");
      var lm=ms[ms.length-1];
-     if(lm)window.scrollTo({top:window.scrollY+lm.getBoundingClientRect().top-150,behavior:"smooth"});
+     if(lm){var _tb=document.querySelector(".topbar");var _off=(_tb?_tb.getBoundingClientRect().height:172)+12;window.scrollTo({top:Math.max(0,window.scrollY+lm.getBoundingClientRect().top-_off),behavior:"smooth"});}
    })}catch(e){}
  }
  function setBusy(on){busy=on;
@@ -2786,7 +2854,7 @@ function kbLookup(text){
  function fmtExp(exp){if(!exp)return "";var d=new Date(exp+"T12:00:00");
    return isNaN(d)?exp:d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});}
  function normCase(x){return String(x||"").replace(/\b[A-Z]{2,}\b/g,function(w){
-   if(w==="XDRIVE")return "xDrive";return /^(IONIQ|MSRP|APR|PHEV|RAV4|CR-V|HR-V|CX-5|EV6|EV9|ID\.4|BZ4X|LYRIQ|OPTIQ|VISTIQ|EV|AWD|FWD|RWD|TRD|XLE|XSE|LE|SE|LT|RS|SS|GT|AMG|BMW|GMC|USA)$/.test(w)?w:w.charAt(0)+w.slice(1).toLowerCase();});} /* OCD13 casing universal */
+   if(w==="XDRIVE")return "xDrive";return /^(IONIQ|MSRP|APR|PHEV|RAV4|CR-V|HR-V|CX-5|EV6|EV9|ID\.4|BZ4X|LYRIQ|OPTIQ|VISTIQ|EV|AWD|FWD|RWD|TRD|XLE|XSE|LE|SE|LT|RS|SS|GT|AMG|BMW|GMC|USA|LX|SV|SR|SL|EX|DX|HX|RT|ST|XL|XLT|LTZ|WT|GTI|GLI|WRX|STI|SEL|LS|GS|GX)$/.test(w)?w:w.charAt(0)+w.slice(1).toLowerCase();});} /* OCD13 casing universal */
  function normVehKey11(s){var make=String(s.vehMake||"").toLowerCase(),model=String(s.vehModel||"").toLowerCase();
    var trim=String(s.vehTrim||"").toLowerCase().replace(/\b1lt\b/g,"lt").replace(/\b(fwd|2wd|front wheel drive)\b/g,"").replace(/[^a-z0-9]+/g," ").trim();
    if(model==="maverick")trim=""; /* OCD12 Maverick near-dup: trim/drivetrain variants of same price/due/term collapse */
@@ -3024,7 +3092,7 @@ function kbLookup(text){
    if(busy)return;
    if(/^negotiate/i.test(text.trim())&&!ctx.car){location.href="negotiate/";return;}
    userSay(text);
-   var i=el("chatInput");i.value="";i.placeholder="Ask a follow-up — \"cheaper\", \"only $0 down\", \"near 95035\"…";
+   var i=el("chatInput");i.value="";i.placeholder="Try \"cheaper\" or \"only $0 down\"…";
    reply(function(){parse(text);answer()});
  }
 
@@ -3269,7 +3337,7 @@ function kbLookup(text){
       </button>
       <form class="loc-zip" id="zipForm">
         <label class="sr-only" for="zipInput">ZIP code</label>
-        <input id="zipInput" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" enterkeyhint="go">
+        <input id="zipInput" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP" enterkeyhint="go">
         <button type="submit">Set</button>
       </form>
       <button type="button" class="loc-clear" id="locClear" hidden>Clear</button>
@@ -3645,7 +3713,7 @@ var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 function normCaseB(x){return String(x||"").replace(/\b[A-Z]{2,}\b/g,function(w){
-  if(w==="XDRIVE")return "xDrive";return /^(IONIQ|MSRP|APR|PHEV|RAV4|CR-V|HR-V|CX-5|EV6|EV9|ID\.4|BZ4X|LYRIQ|OPTIQ|VISTIQ|EV|AWD|FWD|RWD|TRD|XLE|XSE|LE|SE|LT|RS|SS|GT|AMG|BMW|GMC|USA)$/.test(w)?w:w.charAt(0)+w.slice(1).toLowerCase();});} /* OCD13 casing universal */
+  if(w==="XDRIVE")return "xDrive";return /^(IONIQ|MSRP|APR|PHEV|RAV4|CR-V|HR-V|CX-5|EV6|EV9|ID\.4|BZ4X|LYRIQ|OPTIQ|VISTIQ|EV|AWD|FWD|RWD|TRD|XLE|XSE|LE|SE|LT|RS|SS|GT|AMG|BMW|GMC|USA|LX|SV|SR|SL|EX|DX|HX|RT|ST|XL|XLT|LTZ|WT|GTI|GLI|WRX|STI|SEL|LS|GS|GX)$/.test(w)?w:w.charAt(0)+w.slice(1).toLowerCase();});} /* OCD13 casing universal */
 function fmtNum(n){ return n.toLocaleString("en-US"); }
 function fmtMo(n){ return "$"+Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,","); } /* OCD10 money format 2 decimals /mo */
 var _todayCacheB="",_todayAtB=0;function todayStrB(){var now=Date.now();if(_todayCacheB&&now-_todayAtB<60000)return _todayCacheB;var d=new Date(now);_todayAtB=now;return _todayCacheB=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
@@ -4660,7 +4728,7 @@ function fromLabel(m,rows){
       var low=Math.min.apply(null,aprs.map(function(r){return r.aprVal;}));
       return "from "+low+"% APR"+(cash.length?" · cash back too":"");
     }
-    if(cash.length) return "up to "+fmtMo(Math.max.apply(null,cash.map(function(r){return r.cashVal;})))+" cash back";
+    if(cash.length) return "up to $"+Math.floor(Math.max.apply(null,cash.map(function(r){return r.cashVal;}))).toLocaleString("en-US")+" cash back";
     return "Prices as listed";
   }
   if(m.id==="zero-apr"){
@@ -4671,25 +4739,25 @@ function fromLabel(m,rows){
   }
   if(m.id==="lease-under-300"){var _pl=rows.filter(function(r){return leasePenaltyB(r)===0&&!offerConflictB(r)&&r.priceVal!==null;});
     var _src=_pl.length?_pl:rows;var _mn=Math.min.apply(null,_src.map(function(r){return r.priceVal;}));
-    return "from "+fmtMo(_mn)+"/mo advertised";} /* OCD12 tile from-price plausible incl undated */
+    return "from $"+Math.ceil(_mn).toLocaleString("en-US")+"/mo advertised";} /* OCD12 tile from-price plausible incl undated */
   var plaus=rows.filter(function(r){return leasePenaltyB(r)===0&&!offerConflictB(r);});
   if(m.type==="lease"&&rows.length&&!plaus.length) return "Prices unverified — verify";
   var s=(m.type==="lease"&&plaus.length)?plaus[0]:rows[0],tier=priceTier(s);
   if(m.type==="lease"&&plaus.length){ /* OCD12 min real monthly cost among plausible incl undated (dated-first sort also asks for cheaper undated) */
     var _effs=plaus.map(effPrice).filter(function(e){return e!==null&&e>=50&&e<=3000;});
-    if(_effs.length)return "from "+fmtMo(Math.min.apply(null,_effs))+"/mo real cost";
+    if(_effs.length)return "from $"+Math.ceil(Math.min.apply(null,_effs)).toLocaleString("en-US")+"/mo real cost";
     var _adv=plaus.filter(function(r){return r.priceVal!==null;}).map(function(r){return r.priceVal;});
-    if(_adv.length)return "from "+fmtMo(Math.min.apply(null,_adv))+"/mo advertised";}
+    if(_adv.length)return "from $"+Math.ceil(Math.min.apply(null,_adv)).toLocaleString("en-US")+"/mo advertised";}
   if(tier===0) return "from Free";
   if(tier===1){
     if(s.priceKind==="apr") return "from "+s.priceVal+"% APR";
-    if(s.priceKind==="cash") return "up to "+fmtMo(s.priceVal)+" cash back";
+    if(s.priceKind==="cash") return "up to $"+Math.floor(s.priceVal).toLocaleString("en-US")+" cash back";
     if(m.type==="lease"||s.type==="lease"){
       var eff=effPrice(s);
-      if(eff!==null) return "from "+fmtMo(eff)+"/mo real cost";
-      return "from "+fmtMo(s.priceVal)+"/mo advertised";
+      if(eff!==null) return "from $"+Math.ceil(eff).toLocaleString("en-US")+"/mo real cost";
+      return "from $"+Math.ceil(s.priceVal).toLocaleString("en-US")+"/mo advertised";
     }
-    var amt="$"+(s.priceVal%1?s.priceVal.toFixed(2):fmtNum(s.priceVal));
+    var amt="$"+Math.ceil(s.priceVal).toLocaleString("en-US");
     return "from "+amt;
   }
   if(s.priceKind==="percent") return "from "+s.priceVal+"% off";
@@ -5244,7 +5312,7 @@ function render(){
       return head+specialCard(s);}).join("");
   }
   applyCollapsed12(); /* OCD12 */
-  $("resultTitle").innerHTML=(shardsLoading?'<span class="num-sub">≈ </span>':"")+'<span class="num">'+fmtNum(totalSpecials)+"</span> special"+(totalSpecials===1?"":"s")
+  $("resultTitle").innerHTML=(els.dealer.value.trim()?esc(els.dealer.value.trim())+" — ":"")+(shardsLoading?'<span class="num-sub">≈ </span>':"")+'<span class="num">'+fmtNum(totalSpecials)+"</span> special"+(totalSpecials===1?"":"s")
     +(units.length<totalSpecials?' <span class="num-sub">('+fmtNum(units.length)+' after grouping similar offers)</span>':"");
   var svc=0,lease=0,fin=0,dlr={},onlineBrands={};
   list.forEach(function(s){
@@ -5526,8 +5594,7 @@ grid.addEventListener("click",function(e){
   if(isPhone()) scrollToResults();
   else document.querySelector(".toolbar").scrollIntoView({behavior:"smooth",block:"start"});
 });
-function clearAllSilent(){
-  radiusMi=800; persistLoc();
+function clearAllSilent(){ /* dealer view keeps the user location + radius */
   els.q.value=""; els.pmin.value=""; els.pmax.value="";
   pendingSelect={};
   ["brand","preset","pkind","exp","term","miles","due","coverage"].forEach(function(k){els[k].value="";});
@@ -6360,6 +6427,64 @@ window.addEventListener("pageshow",function(){renderTray();});
     var el=$(id);if(el)el.addEventListener("change",save);
   });
   fill();
+})();
+</script>
+
+<script>/* mobile-fix6: sticky table header clone + location panel from chat (<=1023) */
+(function(){
+ var mq=window.matchMedia("(max-width:1023px)");
+ var clone=null,raf=0;
+ function topbarH(){var t=document.querySelector(".topbar");return t?t.getBoundingClientRect().height:172;}
+ function syncTopbar(){document.documentElement.style.setProperty("--topbar-h",topbarH()+"px");}
+ function build(wrap){
+   var table=wrap.querySelector("table.results");if(!table||!table.tHead)return null;
+   var c=document.createElement("div");c.className="table-sticky-clone";c.setAttribute("aria-hidden","true");c.hidden=true;
+   var t=document.createElement("table");t.className="results";
+   t.appendChild(table.tHead.cloneNode(true));c.appendChild(t);document.body.appendChild(c);
+   return c;
+ }
+ function update(){
+   raf=0;syncTopbar();
+   var wrap=document.querySelector("#grid .table-wrap");
+   if(!mq.matches||!wrap||document.body.getAttribute("data-view")!=="browse"){if(clone)clone.hidden=true;return;}
+   if(!clone||clone._wrap!==wrap){if(clone)clone.remove();clone=build(wrap);if(clone)clone._wrap=wrap;}
+   if(!clone)return;
+   var r=wrap.getBoundingClientRect(),head=topbarH();
+   var table=wrap.querySelector("table.results");
+   var show=r.top<head&&r.bottom>head+56;
+   clone.hidden=!show;if(!show)return;
+   clone.style.top=head+"px";clone.style.left=r.left+"px";clone.style.width=r.width+"px";
+   var ct=clone.querySelector("table");
+   ct.style.width=table.getBoundingClientRect().width+"px";
+   ct.style.transform="translateX("+(-wrap.scrollLeft)+"px)";
+   var src=table.tHead.rows[0].cells,dst=ct.tHead.rows[0].cells;
+   for(var i=0;i<src.length&&i<dst.length;i++){var w=src[i].getBoundingClientRect().width;dst[i].style.width=w+"px";dst[i].style.minWidth=w+"px";dst[i].style.maxWidth=w+"px";}
+ }
+ function queue(){if(!raf)raf=requestAnimationFrame(update);}
+ window.addEventListener("scroll",queue,{passive:true});
+ window.addEventListener("resize",queue);
+ document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("table-wrap"))queue();},true);
+ try{new MutationObserver(queue).observe(document.getElementById("grid"),{childList:true});}catch(e){}
+ try{new MutationObserver(function(){document.body.classList.remove("loc-open");queue();}).observe(document.body,{attributes:true,attributeFilter:["data-view"]});}catch(e){}
+ queue();setTimeout(queue,600);setTimeout(queue,2000);
+ /* location pill: in chat/bidding open the panel in place, never switch view */
+ var pill=document.getElementById("locPill");
+ if(pill){pill.addEventListener("click",function(e){
+   if(!mq.matches)return;
+   if(document.body.getAttribute("data-view")==="browse")return; /* existing scroll-to-bar handler */
+   e.preventDefault();e.stopImmediatePropagation();
+   syncTopbar();
+   var open=document.body.classList.toggle("loc-open");
+   pill.setAttribute("aria-expanded",String(open));
+   if(open){var z=document.getElementById("zipInput");if(z)setTimeout(function(){z.focus({preventScroll:true});},60);}
+ },true);}
+ document.addEventListener("click",function(e){
+   if(!document.body.classList.contains("loc-open"))return;
+   if(e.target.closest(".locbar")||e.target.closest("#locPill"))return;
+   document.body.classList.remove("loc-open");
+ });
+ ["locBtn","locClear"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(function(){document.body.classList.remove("loc-open");},400);});});
+ var zf=document.getElementById("zipForm");if(zf)zf.addEventListener("submit",function(){setTimeout(function(){if(!document.getElementById("locError")||document.getElementById("locError").hidden)document.body.classList.remove("loc-open");},400);});
 })();
 </script>
 </body>
