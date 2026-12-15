@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Total Cost to Own a Car: Payment + Insurance + Gas + Maintenance | DealsNBids</title>
-<meta name="description" content="A car payment is only part of the bill. See the estimated total cost to own — payment, insurance, gas or charging, maintenance and tires — as an honest range you can adjust.">
+<meta name="description" content="A car payment is only part of the bill. See the estimated total cost to own — payment, insurance, gas or charging, maintenance and tires, sales tax and DMV fees — as an honest range you can adjust.">
 <link rel="canonical" href="https://dealsnbids.com/total-cost-to-own/">
 <meta property="og:title" content="Total cost to own — DealsNBids"><meta property="og:description" content="Payment + insurance + gas or charging + maintenance and tires, as an honest range.">
 <meta property="og:image" content="https://dealsnbids.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://dealsnbids.com/og-image.png">
@@ -17,6 +17,8 @@
 <label>Gas price $/gal<input id="gas" type="number" min="1" max="9" step="0.05" placeholder="auto"></label>
 <label>Electricity $/kWh<input id="elec" type="number" min="0.05" max="1" step="0.01" placeholder="auto"></label>
 <label>Car price $<input id="price" type="number" min="10000" max="200000" step="1000" value="40000"></label>
+<label>Sales tax %<input id="tax" type="number" min="0" max="15" step="0.25" placeholder="auto"></label>
+<label>Registration $/yr<input id="reg" type="number" min="0" max="2000" step="10" placeholder="auto"></label>
 <label>Fuel<select id="fuel"><option value="gas">Gas</option><option value="hybrid">Hybrid</option><option value="electric">Electric</option></select></label>
 </div>
 <p class="note" id="assump"></p>
@@ -27,7 +29,9 @@
 <li><b>Insurance:</b> a full-coverage starting point for your state (CA, TX, FL, NY, PA, or national), adjusted up for luxury/high-price cars and electric cars, shown as a wide range. Your age, driving record, credit and exact ZIP can move your real quote far outside it — get a quote before you sign.</li>
 <li><b>Gas or charging:</b> your miles a year divided by a typical efficiency for the kind of car (truck about 19 mpg, SUV about 26, car about 32, hybrid about 44; electric about 0.30 kWh a mile), times your gas or electricity price. When we do not know the exact model, we use the typical figure and the range covers the error.</li>
 <li><b>Maintenance and tires:</b> a per-mile estimate in line with AAA's <i>Your Driving Costs</i> study (about 11 cents a mile for maintenance, repairs and tires on an average new car in the 2025 edition), lower during a lease when the warranty covers repairs, lower again for electric cars.</li>
-<li><b>Not included:</b> tax, registration, parking, tolls, and — for buying — the car's value when you sell it. That last one is why the cash and finance rows above show money out over the term, not profit or loss.</li>
+<li><b>Sales tax:</b> state starting rates (CA about 9.25% with local tax, TX 6.25%, FL about 6.5%, NY about 8%, PA about 6.5%) — your exact address sets the real rate, so the rate is editable. On a lease, CA and FL tax the monthly payment, PA adds a 3% lease tax, NY collects tax on all payments up front, and Texas taxes the full car price up front (spread over the lease here; skipped with a note when an ad does not state the car price). Financing or paying cash: tax on the car price up front, spread over 60 months here.</li>
+<li><b>DMV, registration and title:</b> annual registration starting points by state (CA about $450/yr including the value-based license fee, TX about $75, FL about $55, NY about $75, PA $48), plus electric-car fees where they apply (TX $200/yr, CA $121/yr at renewal), plus the one-time title fee spread over the term. Editable.</li>
+<li><b>Not included:</b> parking, tolls, and — for buying — the car's value when you sell it. That last one is why the cash and finance rows above show money out over the term, not profit or loss.</li>
 </ul>
 <h2>Lease vs finance vs cash, plainly</h2>
 <p>Leasing usually has the lowest monthly total but you own nothing at the end and miles are capped. Financing costs more a month and you own the car at the end. Paying cash has no payment and no interest, but the money is tied up in a car that loses value. The table above puts all three on the same miles, insurance and fuel so the trade-off is visible. Electric cars usually win on fuel and maintenance and lose a little on insurance — change the fuel above and watch the total move.</p>
@@ -38,7 +42,7 @@
 <footer><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/dealers/">For dealers</a></footer>
 <script>
 (function(){
-var ST={CA:{ins:205,gas:4.60,elec:0.32},TX:{ins:204,gas:2.90,elec:0.15},FL:{ins:234,gas:3.20,elec:0.16},NY:{ins:230,gas:3.30,elec:0.24},PA:{ins:161,gas:3.40,elec:0.18},US:{ins:190,gas:3.30,elec:0.20}};
+var ST={CA:{ins:205,gas:4.60,elec:0.32,tax:9.25,reg:450,title:15,evReg:121},TX:{ins:204,gas:2.90,elec:0.15,tax:6.25,reg:75,title:33,evReg:200},FL:{ins:234,gas:3.20,elec:0.16,tax:6.50,reg:55,title:75,evReg:0},NY:{ins:230,gas:3.30,elec:0.24,tax:8.00,reg:75,title:50,evReg:0},PA:{ins:161,gas:3.40,elec:0.18,tax:6.50,reg:48,title:72,evReg:0},US:{ins:190,gas:3.30,elec:0.20,tax:6.50,reg:120,title:50,evReg:0}};
 function $(id){return document.getElementById(id);}
 function stateFromZip(z){z=String(z||"").replace(/\D/g,"");if(z.length<3)return "US";var n=parseInt(z.slice(0,3),10);
  if(n>=900&&n<=961)return "CA";if((n>=750&&n<=799)||n===885)return "TX";if(n>=320&&n<=349)return "FL";
@@ -47,33 +51,40 @@ function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
 function r5(n){return Math.round(n/5)*5;}
 try{var s=JSON.parse(localStorage.getItem("dnb-tco-v1")||"{}");
  if(s.zip)$("zip").value=s.zip;if(s.miles)$("miles").value=s.miles;
- if(s.gas)$("gas").value=s.gas;if(s.elec)$("elec").value=s.elec;}catch(e){}
+ if(s.gas)$("gas").value=s.gas;if(s.elec)$("elec").value=s.elec;if(s.tax)$("tax").value=s.tax;if(s.reg)$("reg").value=s.reg;}catch(e){}
 function calc(){
  var zip=$("zip").value.trim(),st=stateFromZip(zip),base=ST[st];
  var miles=Math.min(40000,Math.max(3000,Number($("miles").value)||12000)),mi=miles/12;
  var gas=Number($("gas").value)>0?Number($("gas").value):base.gas;
  var elec=Number($("elec").value)>0?Number($("elec").value):base.elec;
  var price=Math.max(10000,Number($("price").value)||40000),fuel=$("fuel").value;
- try{localStorage.setItem("dnb-tco-v1",JSON.stringify({zip:zip,miles:miles,gas:$("gas").value||null,elec:$("elec").value||null}));}catch(e){}
- $("assump").textContent="Using "+(st==="US"?"national":st)+" starting points: gas $"+gas.toFixed(2)+"/gal, electricity $"+elec.toFixed(2)+"/kWh, insurance from about $"+base.ins+"/mo. Saved in your browser and used on deal cards.";
+ var taxRate=$("tax").value!==""&&Number($("tax").value)>=0?Number($("tax").value):base.tax;
+ var regYr=$("reg").value!==""&&Number($("reg").value)>=0?Number($("reg").value):base.reg;
+ try{localStorage.setItem("dnb-tco-v1",JSON.stringify({zip:zip,miles:miles,gas:$("gas").value||null,elec:$("elec").value||null,tax:$("tax").value||null,reg:$("reg").value||null}));}catch(e){}
+ $("assump").textContent="Using "+(st==="US"?"national":st)+" starting points: gas $"+gas.toFixed(2)+"/gal, electricity $"+elec.toFixed(2)+"/kWh, insurance from about $"+base.ins+"/mo, sales tax "+taxRate+"%, registration about $"+regYr+"/yr. Saved in your browser and used on deal cards.";
  var insMid=base.ins*(price>60000?1.25:price<28000?0.88:1)*(fuel==="electric"?1.12:1);
  var ins=[r5(insMid*0.7),r5(insMid*1.35)];
  var fuelMid=fuel==="electric"?mi*0.30*elec:mi/(fuel==="hybrid"?44:28)*gas;
  var fu=[r5(fuelMid*0.8),r5(fuelMid*1.25)];
  function maint(lease){var c=lease?(fuel==="electric"?5.5:7):(fuel==="electric"?8:11);var m=mi*c/100;return [r5(m*0.7),r5(m*1.4)];}
- function run(lease){var m=maint(lease);return [ins[0]+fu[0]+m[0],ins[1]+fu[1]+m[1]];}
+ function taxFees(pay,lease,term){var t;
+  if(lease){t=st==="TX"?price*taxRate/100/term:pay*(taxRate+(st==="PA"?3:0))/100;}
+  else t=price*taxRate/100/60;
+  var fees=(regYr+(fuel==="electric"?base.evReg:0))/12+base.title/term;
+  return [r5(t+fees*0.85),r5(t+fees*1.2)];}
+ function run(pay,lease,term){var m=maint(lease),tf=taxFees(pay,lease,term);return [ins[0]+fu[0]+m[0]+tf[0],ins[1]+fu[1]+m[1]+tf[1]];}
  var leasePay=(price*0.42)/36+price*0.0025;
  var loan=price*0.9,r=0.065/12,finPay=loan*r/(1-Math.pow(1+r,-60));
  var cashMo=price/60;
- function row(name,pay,lease,note){var rn=run(lease);
+ function row(name,pay,lease,note){var rn=run(pay,lease,lease?36:60);
    return "<tr><td><b>"+name+"</b><br><span class=\"note\">"+note+"</span></td><td>"+money(pay)+"/mo</td><td>"+money(rn[0])+"-"+money(rn[1])+"/mo</td><td class=\"big\">"+money(r5(pay+rn[0]))+"-"+money(r5(pay+rn[1]))+"/mo</td></tr>";}
- $("out").innerHTML="<table><tr><th>Way to get it</th><th>Payment</th><th>Insurance + fuel + upkeep</th><th>Estimated total</th></tr>"
+ $("out").innerHTML="<table><tr><th>Way to get it</th><th>Payment</th><th>Insurance + fuel + upkeep + tax/fees</th><th>Estimated total</th></tr>"
   +row("Lease, 36 months",leasePay,true,"Illustrative: car keeps about 58% of its price; you return it")
   +row("Finance, 60 months",finPay,false,"Illustrative: 10% down, 6.5% APR; you own it at the end")
   +row("Cash",cashMo,false,"Price spread over 60 months only to compare; no interest, value left at the end not counted")
-  +"</table><p class=\"note\">Payment rows are illustrations from the car price you entered, not dealer offers. Real dealer deals on the homepage use each ad's own real monthly cost. Tax and registration not included.</p>";
+  +"</table><p class=\"note\">Payment rows are illustrations from the car price you entered, not dealer offers. Real dealer deals on the homepage use each ad's own real monthly cost. Parking and tolls not included.</p>";
 }
-["zip","miles","gas","elec","price","fuel"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc);});
+["zip","miles","gas","elec","tax","reg","price","fuel"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc);});
 calc();
 })();
 </script>

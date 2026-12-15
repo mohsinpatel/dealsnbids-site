@@ -2334,20 +2334,20 @@ function kbLookup(text){
     Estimated monthly total = real monthly cost (only when exact) + insurance
     estimate + fuel/charging + maintenance/tires. Unknown payment => running
     costs only, clearly labeled. Assumptions editable, saved in browser. */
- var TCO_STATE={CA:{ins:205,gas:4.60,elec:0.32},TX:{ins:204,gas:2.90,elec:0.15},FL:{ins:234,gas:3.20,elec:0.16},NY:{ins:230,gas:3.30,elec:0.24},PA:{ins:161,gas:3.40,elec:0.18},US:{ins:190,gas:3.30,elec:0.20}};
+ var TCO_STATE={CA:{ins:205,gas:4.60,elec:0.32,tax:9.25,reg:450,title:15,evReg:121},TX:{ins:204,gas:2.90,elec:0.15,tax:6.25,reg:75,title:33,evReg:200},FL:{ins:234,gas:3.20,elec:0.16,tax:6.50,reg:55,title:75,evReg:0},NY:{ins:230,gas:3.30,elec:0.24,tax:8.00,reg:75,title:50,evReg:0},PA:{ins:161,gas:3.40,elec:0.18,tax:6.50,reg:48,title:72,evReg:0},US:{ins:190,gas:3.30,elec:0.20,tax:6.50,reg:120,title:50,evReg:0}};
  function tcoStateFromZip(z){z=String(z||"").replace(/\D/g,"");if(z.length<3)return null;var n=parseInt(z.slice(0,3),10);
    if(n>=900&&n<=961)return "CA"; if((n>=750&&n<=799)||n===885)return "TX";
    if(n>=320&&n<=349)return "FL"; if((n>=100&&n<=149)||n===501||n===544)return "NY";
    if(n>=150&&n<=196)return "PA"; return "US";}
  function tcoAssumptions(){
-   var a={zip:"",miles:12000,gas:null,elec:null};
+   var a={zip:"",miles:12000,gas:null,elec:null,tax:null,reg:null};
    try{var s=JSON.parse(localStorage.getItem("dnb-tco-v1")||"{}");if(s&&typeof s==="object")for(var k in a)if(s[k]!==undefined)a[k]=s[k];}catch(e){}
    if(!a.zip){try{var zi=document.getElementById("zipInput");if(zi&&zi.value)a.zip=zi.value.trim();}catch(e){}}
    var st=tcoStateFromZip(a.zip)||"US",base=TCO_STATE[st]||TCO_STATE.US;
    return {zip:a.zip,state:st,miles:Math.min(40000,Math.max(3000,Number(a.miles)||12000)),
      gas:(a.gas!==null&&a.gas!==""&&Number(a.gas)>0)?Number(a.gas):base.gas,
      elec:(a.elec!==null&&a.elec!==""&&Number(a.elec)>0)?Number(a.elec):base.elec,
-     insBase:base.ins,gasIsDefault:!(a.gas!==null&&a.gas!==""&&Number(a.gas)>0)};
+     insBase:base.ins,title:base.title,evReg:base.evReg,tax:(a.tax!==null&&a.tax!==""&&Number(a.tax)>=0)?Number(a.tax):base.tax,reg:(a.reg!==null&&a.reg!==""&&Number(a.reg)>=0)?Number(a.reg):base.reg};
  }
  function tcoSave(a){try{localStorage.setItem("dnb-tco-v1",JSON.stringify(a));}catch(e){}}
  var TCO_EV=/tesla|rivian|lucid|ioniq\s*[569]|\bev6\b|\bev9\b|niro ev|equinox ev|blazer ev|silverado ev|mach-e|ariya|\bleaf\b|id\.4|id\. buzz|bz4x|\bbz\b|solterra|prologue|\bzdx\b|lyriq|optiq|vistiq|escalade iq|hummer ev|wagoneer s|charger daytona|500e|taycan|macan electric|cayenne electric|gv60|kona electric|f-150 lightning|model [3ysx]|cybertruck|r1t|r1s|\bbolt\b|e-tron|\bi4\b|\bi5\b|\bi7\b|\bix\b|eqb|eqe|eqs|ex30|ex40|ex90|c40/i;
@@ -2377,9 +2377,22 @@ function kbLookup(text){
    var cents=s.type==="lease"?(c.fuel==="electric"?5.5:7):(c.fuel==="electric"?8:11);
    var maintMid=mi*cents/100;
    var maint=[tcoRound5(maintMid*0.7),tcoRound5(maintMid*1.4)];
-   var run=[ins[0]+fuel[0]+maint[0],ins[1]+fuel[1]+maint[1]];
    var pay=(payment!==null&&payment!==undefined&&isFinite(payment)&&payment>=50)?payment:null; /* APR % is not a payment */
-   return {a:a,cls:c,ins:ins,fuel:fuel,fuelLabel:fuelLabel,maint:maint,run:run,pay:pay,
+   var term=(s.type==="lease"?(leaseTerm(s)||36):60);
+   var taxMo=null,taxNote="";
+   if(pay&&s.type==="lease"){
+     if(a.state==="TX"){ if(msrp){taxMo=msrp*a.tax/100/term;taxNote="Texas taxes the full car price up front on a lease, spread over "+term+" months here.";}
+       else taxNote="Texas lease tax is on the full car price up front — not added here because this ad does not state the car price."; }
+     else{var leaseRate=a.tax+(a.state==="PA"?3:0);taxMo=pay*leaseRate/100;
+       taxNote=(a.state==="NY"?"New York collects lease tax on all payments up front, spread monthly here.":a.state==="PA"?"Pennsylvania adds a 3% lease tax on top of sales tax.":"Lease tax on the monthly payment.");}
+   }else if(pay&&s.type==="finance"){
+     if(msrp){taxMo=msrp*a.tax/100/60;taxNote="Sales tax on the car price, paid up front and spread over 60 months here.";}
+     else taxNote="Sales tax not added — this ad does not state the car price.";
+   }
+   var feesMo=(a.reg+(c.fuel==="electric"?a.evReg:0))/12+((a.title||0)/term);
+   var taxFees=[tcoRound5((taxMo||0)+feesMo*0.85),tcoRound5((taxMo||0)+feesMo*1.2)];
+   var run=[ins[0]+fuel[0]+maint[0]+taxFees[0],ins[1]+fuel[1]+maint[1]+taxFees[1]];
+   return {a:a,cls:c,ins:ins,fuel:fuel,fuelLabel:fuelLabel,maint:maint,run:run,pay:pay,taxMo:taxMo,taxNote:taxNote,feesMo:feesMo,taxFees:taxFees,term:term,
      total:pay?[tcoRound5(pay+run[0]),tcoRound5(pay+run[1])]:null,msrp:msrp};
  }
  function tcoMoney(n){return "$"+Math.round(n).toLocaleString("en-US");}
@@ -2395,10 +2408,11 @@ function kbLookup(text){
      +payLine
      +"<li>Insurance estimate ("+(a.state==="US"?"national":a.state)+" starting point, full coverage): "+tcoMoney(e.ins[0])+"–"+tcoMoney(e.ins[1])+"/mo. Your age, record and ZIP can move this a lot.</li>"
      +"<li>"+e.fuelLabel+": "+tcoMoney(e.fuel[0])+"–"+tcoMoney(e.fuel[1])+"/mo</li>"
-     +"<li>Maintenance and tires estimate: "+tcoMoney(e.maint[0])+"–"+tcoMoney(e.maint[1])+"/mo</li></ul>"
+     +"<li>Maintenance and tires estimate: "+tcoMoney(e.maint[0])+"–"+tcoMoney(e.maint[1])+"/mo</li>"
+     +"<li>Sales tax + DMV/registration/title estimate: "+tcoMoney(e.taxFees[0])+"–"+tcoMoney(e.taxFees[1])+"/mo ("+(a.state==="US"?"national":a.state)+" tax about "+a.tax+"%, registration about "+tcoMoney(a.reg)+"/yr"+(e.cls.fuel==="electric"&&a.evReg?", plus "+tcoMoney(a.evReg)+"/yr electric-car fee":"")+", title spread over "+e.term+" months). "+esc(e.taxNote)+"</li></ul>"
      +'<p class="tco-note">Estimate only, not a quote. Based on '+a.miles.toLocaleString("en-US")+" miles a year"
      +(a.zip?", ZIP "+esc(a.zip):", no ZIP set yet")
-     +". Tax, registration and parking are not included. "
+     +". Parking and tolls are not included. Local tax rates vary by exact address — change the tax rate in your numbers if yours differs. "
      +'<a href="/total-cost-to-own/">How we work this out, and change the numbers</a>.</p></details>';
  }
  try{window.__tco={estimate:tcoEstimate,html:tcoHtml,assumptions:tcoAssumptions,save:tcoSave,stateFromZip:tcoStateFromZip};}catch(e){}
@@ -3127,12 +3141,14 @@ function kbLookup(text){
 
 <section class="tco-bar browse-only" aria-label="Total cost to own assumptions">
 <details id="tcoPanel"><summary>Total cost to own — your numbers (ZIP, miles, gas price)</summary>
-<p class="tco-note">Every lease and finance card shows an estimated total: payment + insurance + gas or charging + maintenance and tires, as a range. Change these and the cards update. Estimates only, not quotes — <a href="/total-cost-to-own/">how we work it out</a>.</p>
+<p class="tco-note">Every lease and finance card shows an estimated total: payment + insurance + gas or charging + maintenance and tires + sales tax and DMV/registration/title fees, as a range. Change these and the cards update. Estimates only, not quotes — <a href="/total-cost-to-own/">how we work it out</a>.</p>
 <div class="tco-fields">
 <label>ZIP code<input id="tcoZip" type="text" inputmode="numeric" maxlength="5" placeholder="95035" autocomplete="postal-code"></label>
 <label>Miles a year<input id="tcoMiles" type="number" min="3000" max="40000" step="1000" value="12000"></label>
 <label>Gas price $/gal<input id="tcoGas" type="number" min="1" max="9" step="0.05" placeholder="auto"></label>
 <label>Electricity $/kWh<input id="tcoElec" type="number" min="0.05" max="1" step="0.01" placeholder="auto"></label>
+<label>Sales tax %<input id="tcoTax" type="number" min="0" max="15" step="0.25" placeholder="auto"></label>
+<label>Registration $/yr<input id="tcoReg" type="number" min="0" max="2000" step="10" placeholder="auto"></label>
 </div>
 <p class="tco-note" id="tcoAssumpNote"></p>
 </details>
@@ -6174,17 +6190,17 @@ window.addEventListener("pageshow",function(){renderTray();});
     if($("tcoZip")&&document.activeElement!==$("tcoZip"))$("tcoZip").value=a.zip||"";
     if($("tcoMiles")&&document.activeElement!==$("tcoMiles"))$("tcoMiles").value=a.miles;
     var n=$("tcoAssumpNote");
-    if(n)n.textContent="Using "+(a.state==="US"?"national":a.state)+" starting points: gas $"+a.gas.toFixed(2)+"/gal, electricity $"+a.elec.toFixed(2)+"/kWh, insurance from about $"+a.insBase+"/mo before your own record and car. Leave gas/electricity blank to use the starting point for your ZIP.";
+    if(n)n.textContent="Using "+(a.state==="US"?"national":a.state)+" starting points: gas $"+a.gas.toFixed(2)+"/gal, electricity $"+a.elec.toFixed(2)+"/kWh, insurance from about $"+a.insBase+"/mo, sales tax about "+a.tax+"%, registration about $"+a.reg+"/yr. Leave a field blank to use the starting point for your ZIP.";
   }
   function save(){
     if(!window.__tco)return;
     window.__tco.save({zip:($("tcoZip")||{}).value||"",miles:Number(($("tcoMiles")||{}).value)||12000,
-      gas:($("tcoGas")||{}).value||null,elec:($("tcoElec")||{}).value||null});
+      gas:($("tcoGas")||{}).value||null,elec:($("tcoElec")||{}).value||null,tax:($("tcoTax")||{}).value||null,reg:($("tcoReg")||{}).value||null});
     fill();
     try{if(typeof render==="function")render();}catch(e){}
     try{if(typeof renderTray==="function")renderTray();}catch(e){}
   }
-  ["tcoZip","tcoMiles","tcoGas","tcoElec"].forEach(function(id){
+  ["tcoZip","tcoMiles","tcoGas","tcoElec","tcoTax","tcoReg"].forEach(function(id){
     var el=$(id);if(el)el.addEventListener("change",save);
   });
   fill();
