@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dealer bidding — DealsNBids</title>
+<title>For dealers — DealsNBids</title>
 <meta property="og:image" content="https://dealsnbids.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,7 +46,7 @@ button{background:#15803d;color:#fff;border:0;border-radius:12px;padding:14px 18
 </style>
 </head><body>
 <header><a class="logo" href="../../">Deal<span class="d">$</span><span class="n">n</span>Bid<span class="d">$</span></a></header><main>
-<h1>Dealer bidding 🏢</h1>
+<h1>Dealers compete 🏢</h1>
 <p class="sub">Set the lowest price you'll accept and we'll offer it automatically to matching buyers — or make offers yourself below. You only get a buyer's contact info when they approve your offer.</p>
 <div class="card"><h2 style="margin:0">Your lowest price (automatic offers)</h2>
 <label>Dealership name</label><input id="dname" placeholder="Envision Toyota of Milpitas">
@@ -59,21 +59,44 @@ button{background:#15803d;color:#fff;border:0;border-radius:12px;padding:14px 18
 <label>Dealer website</label><input id="dweb" placeholder="https://www.yourdealer.com">
 <p class="meta">See how your offers rank vs competitors: <a href="../../dealers/">claim &amp; comparison →</a></p><button id="claimBtn">Claim &amp; verify</button><p id="claimMsg" class="meta"></p></div>
 <div class="card"><h2 style="margin:0 0 12px">Buyers looking now</h2><div id="leads">Loading…</div></div>
-</main><script>
+<p class="dnb-trust-line" style="max-width:960px;margin:18px auto 0;padding:0 16px;color:#5a6b80;font-size:13px;line-height:1.5;text-align:center"><b>Authorized dealer specials only.</b> Every offer comes from a franchised dealer's own specials page — no independent shops. Deals people report online are labeled as not checked by us. Tesla and Rivian prices come direct from Tesla and Rivian.</p></main><script>
 if(!localStorage.getItem("dnb-token"))location.href="../../login/?next=../negotiate/dealer/";
 function authH(){return{"Content-Type":"application/json","Authorization":"Bearer "+localStorage.getItem("dnb-token")}}
 var API="https://api.dealsnbids.com";
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+// Every API call on this page is login-gated: always send the bearer token
+// (authH, same pattern as negotiate/ and negotiate/mine/) and never assume
+// success — a 401/error body has no mandates[] and must not throw.
+async function api(path,opts){
+ opts=opts||{};opts.headers=authH();
+ var r=await fetch(API+path,opts);
+ var d={};try{d=await r.json()}catch(e){}
+ return {status:r.status,ok:r.ok,data:d};
+}
+function loginPrompt(el){
+ el.innerHTML='Your login has expired. <a href="../../login/?next=../negotiate/dealer/" style="font-weight:800;color:#16324f">Log in again →</a>';
+}
 document.getElementById("saveFloor").onclick=async function(){
  var b={dealer_name:document.getElementById("dname").value.trim(),city:document.getElementById("dcity").value.trim(),
  brand:document.getElementById("dbrand").value.trim(),floor_true:parseFloat(document.getElementById("dfloor").value)};
  if(!b.dealer_name||!b.floor_true){alert("Dealership name and lowest price required.");return;}
- await fetch(API+"/floors",{method:"POST",headers:authH(),body:JSON.stringify(b)});
- document.getElementById("floorMsg").textContent="✅ Automatic offers on: we'll offer $"+b.floor_true+"/mo real cost on matching mandates at or above your floor.";
+ var msg=document.getElementById("floorMsg");
+ try{
+  var r=await api("/floors",{method:"POST",body:JSON.stringify(b)});
+  if(r.status===401){loginPrompt(msg);return;}
+  if(!r.ok){msg.textContent="⚠️ Couldn't turn on automatic offers — "+(r.data.error||"please try again.");return;}
+ }catch(e){msg.textContent="⚠️ Couldn't reach DealsNBids — check your connection and try again.";return;}
+ msg.textContent="✅ Automatic offers on: we'll offer $"+b.floor_true+"/mo real cost on matching mandates at or above your floor.";
 };
 async function load(){
- var d=await (await fetch(API+"/mandates/open")).json();
  var el=document.getElementById("leads");
+ var d;
+ try{
+  var r=await api("/mandates/open");
+  if(r.status===401){loginPrompt(el);return;}
+  if(!r.ok||!Array.isArray(r.data.mandates)){if(!el.querySelector(".lead"))el.textContent="Couldn't load buyers right now — we'll retry automatically.";return;}
+  d=r.data;
+ }catch(e){if(!el.querySelector(".lead"))el.textContent="Couldn't load buyers right now — check your connection; we'll retry automatically.";return;}
  if(!d.mandates.length){el.textContent="No buyers looking right now.";return;}
  el.innerHTML=d.mandates.map(function(m,i){
   return '<div class="lead"><b>'+esc(m.car)+'</b><div class="meta">Will pay up to $'+Math.round(m.target_true)+'/mo real cost · max down $'+Math.round(m.max_down)
@@ -86,17 +109,26 @@ async function load(){
 async function bid(mid,i){
  var name=document.getElementById("dname").value.trim();
  if(!name){alert("Enter your dealership name above first.");return;}
- var r=await (await fetch(API+"/bids",{method:"POST",headers:authH(),body:JSON.stringify({
-  mandate_id:mid,dealer_name:name,city:document.getElementById("dcity").value.trim(),
-  payment:parseFloat(document.getElementById("pay"+i).value),due:parseFloat(document.getElementById("due"+i).value)||0,
-  term:parseInt(document.getElementById("term"+i).value)||36})})).json();
- document.getElementById("msg"+i).textContent=r.ok?("✅ Offer sent: $"+r.true_cost+"/mo real cost shown to buyer."):"Bid failed — check payment.";
+ var msg=document.getElementById("msg"+i);
+ try{
+  var r=await api("/bids",{method:"POST",body:JSON.stringify({
+   mandate_id:mid,dealer_name:name,city:document.getElementById("dcity").value.trim(),
+   payment:parseFloat(document.getElementById("pay"+i).value),due:parseFloat(document.getElementById("due"+i).value)||0,
+   term:parseInt(document.getElementById("term"+i).value)||36})});
+  if(r.status===401){loginPrompt(msg);return;}
+  msg.textContent=(r.ok&&r.data.ok)?("✅ Offer sent: $"+r.data.true_cost+"/mo real cost shown to buyer."):("Bid failed — "+(r.data.error||"check payment."));
+ }catch(e){msg.textContent="Bid failed — couldn't reach DealsNBids; check your connection and try again.";}
 }
 document.getElementById("claimBtn").onclick=async function(){
  var name=document.getElementById("dname").value.trim(),web=document.getElementById("dweb").value.trim();
  if(!name||!web){alert("Enter dealership name (above) and website.");return;}
- var r=await (await fetch(API+"/dealers/claim",{method:"POST",headers:authH(),body:JSON.stringify({dealer_name:name,website:web})})).json();
- document.getElementById("claimMsg").textContent=r.verified?"✅ Verified dealer — badge active on your bids.":"⚠️ "+(r.reason||"Not verified yet.");
+ var msg=document.getElementById("claimMsg");
+ try{
+  var r=await api("/dealers/claim",{method:"POST",body:JSON.stringify({dealer_name:name,website:web})});
+  if(r.status===401){loginPrompt(msg);return;}
+  if(!r.ok){msg.textContent="⚠️ "+(r.data.error||"Claim failed — please try again.");return;}
+  msg.textContent=r.data.verified?"✅ Verified dealer — badge active on your bids.":"⚠️ "+(r.data.reason||"Not verified yet.");
+ }catch(e){msg.textContent="⚠️ Couldn't reach DealsNBids — check your connection and try again.";}
 };
 load();setInterval(load,30000);
 </script></body></html>
