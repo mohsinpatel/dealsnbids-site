@@ -2334,19 +2334,39 @@ function kbLookup(text){
     Estimated monthly total = real monthly cost (only when exact) + insurance
     estimate + fuel/charging + maintenance/tires. Unknown payment => running
     costs only, clearly labeled. Assumptions editable, saved in browser. */
- var TCO_STATE={CA:{ins:205,gas:4.60,elec:0.32,tax:9.25,reg:450,title:15,evReg:121},TX:{ins:204,gas:2.90,elec:0.15,tax:6.25,reg:75,title:33,evReg:200},FL:{ins:234,gas:3.20,elec:0.16,tax:6.50,reg:55,title:75,evReg:0},NY:{ins:230,gas:3.30,elec:0.24,tax:8.00,reg:75,title:50,evReg:0},PA:{ins:161,gas:3.40,elec:0.18,tax:6.50,reg:48,title:72,evReg:0},US:{ins:190,gas:3.30,elec:0.20,tax:6.50,reg:120,title:50,evReg:0}};
+ /* Gas: AAA state averages 2026-12-14. Electricity: EIA Electric Power Monthly Sep 2026 YTD residential. */
+ var TCO_STATE={CA:{ins:205,gas:5.21,elec:0.32,tax:9.25,reg:450,title:15,evReg:121},TX:{ins:204,gas:2.94,elec:0.16,tax:6.25,reg:75,title:33,evReg:200},FL:{ins:234,gas:3.30,elec:0.15,tax:6.50,reg:55,title:75,evReg:0},NY:{ins:230,gas:3.72,elec:0.29,tax:8.00,reg:75,title:50,evReg:0},PA:{ins:161,gas:3.75,elec:0.21,tax:6.50,reg:48,title:72,evReg:0},US:{ins:190,gas:3.42,elec:0.18,tax:6.50,reg:120,title:50,evReg:0}};
+ var TCO_PRICE_DATE="gas AAA Dec 14, 2026; electricity EIA Sep 2026";
+ function tcoRegion(zip){var z=String(zip||"").replace(/\D/g,"");if(z.length<3)return{g:0,e:0,label:"state average"};
+  var n=parseInt(z.slice(0,3),10);
+  if(n>=940&&n<=951)return{g:0.35,e:0.08,label:"Bay Area estimate"};
+  if(n>=900&&n<=918)return{g:0.20,e:0.02,label:"Los Angeles area estimate"};
+  if(n>=919&&n<=921)return{g:0.25,e:0.10,label:"San Diego area estimate"};
+  if(n>=942&&n<=958)return{g:0.05,e:0.04,label:"Sacramento area estimate"};
+  if(n>=936&&n<=939)return{g:-0.10,e:0,label:"Central Valley estimate"};
+  if(n>=330&&n<=334)return{g:0.15,e:0.01,label:"Miami area estimate"};
+  if((n>=328&&n<=329)||(n>=336&&n<=337))return{g:0.05,e:0,label:"Orlando/Tampa area estimate"};
+  if(n>=100&&n<=114)return{g:0.35,e:0.06,label:"New York City estimate"};
+  if(n>=115&&n<=119)return{g:0.25,e:0.05,label:"Long Island estimate"};
+  if(n>=190&&n<=194)return{g:0.15,e:0.02,label:"Philadelphia area estimate"};
+  if(n>=150&&n<=162)return{g:-0.05,e:0,label:"Pittsburgh area estimate"};
+  if((n>=750&&n<=753)||(n>=770&&n<=772)||(n>=787&&n<=787))return{g:0.05,e:0,label:"Texas metro estimate"};
+  return{g:0,e:0,label:"state average"};}
  function tcoStateFromZip(z){z=String(z||"").replace(/\D/g,"");if(z.length<3)return null;var n=parseInt(z.slice(0,3),10);
    if(n>=900&&n<=961)return "CA"; if((n>=750&&n<=799)||n===885)return "TX";
    if(n>=320&&n<=349)return "FL"; if((n>=100&&n<=149)||n===501||n===544)return "NY";
    if(n>=150&&n<=196)return "PA"; return "US";}
  function tcoAssumptions(){
-   var a={zip:"",miles:12000,gas:null,elec:null,tax:null,reg:null};
+   var a={zip:"",miles:12000,gas:null,elec:null,tax:null,reg:null,apr:null,down:null};
    try{var s=JSON.parse(localStorage.getItem("dnb-tco-v1")||"{}");if(s&&typeof s==="object")for(var k in a)if(s[k]!==undefined)a[k]=s[k];}catch(e){}
    if(!a.zip){try{var zi=document.getElementById("zipInput");if(zi&&zi.value)a.zip=zi.value.trim();}catch(e){}}
    var st=tcoStateFromZip(a.zip)||"US",base=TCO_STATE[st]||TCO_STATE.US;
-   return {zip:a.zip,state:st,miles:Math.min(40000,Math.max(3000,Number(a.miles)||12000)),
-     gas:(a.gas!==null&&a.gas!==""&&Number(a.gas)>0)?Number(a.gas):base.gas,
-     elec:(a.elec!==null&&a.elec!==""&&Number(a.elec)>0)?Number(a.elec):base.elec,
+   var rg=tcoRegion(a.zip);
+   return {zip:a.zip,state:st,region:rg.label,miles:Math.min(40000,Math.max(3000,Number(a.miles)||12000)),
+     gas:(a.gas!==null&&a.gas!==""&&Number(a.gas)>0)?Number(a.gas):Math.max(1,base.gas+rg.g),
+     elec:(a.elec!==null&&a.elec!==""&&Number(a.elec)>0)?Number(a.elec):Math.max(0.05,base.elec+rg.e),
+     apr:(a.apr!==null&&a.apr!==""&&Number(a.apr)>=0)?Number(a.apr):6.5,
+     down:(a.down!==null&&a.down!==""&&Number(a.down)>=0)?Math.min(90,Number(a.down)):10,
      insBase:base.ins,title:base.title,evReg:base.evReg,tax:(a.tax!==null&&a.tax!==""&&Number(a.tax)>=0)?Number(a.tax):base.tax,reg:(a.reg!==null&&a.reg!==""&&Number(a.reg)>=0)?Number(a.reg):base.reg};
  }
  function tcoSave(a){try{localStorage.setItem("dnb-tco-v1",JSON.stringify(a));}catch(e){}}
@@ -2363,16 +2383,67 @@ function kbLookup(text){
    return {fuel:fuel,body:body,luxury:TCO_LUX.test(t),known:known};
  }
  function tcoRound5(n){return Math.round(n/5)*5;}
+
+ var TCO_MPG=[[/prius/,52],[/rav4.*hybrid|hybrid.*rav4/,40],[/cr-v.*hybrid|hybrid.*cr-v/,40],[/corolla.*hybrid/,50],[/camry.*hybrid/,48],[/accord.*hybrid/,44],[/tucson.*hybrid/,38],[/sportage.*hybrid/,38],[/maverick.*hybrid/,40],[/tacoma/,21],[/tundra/,18],[/f-150|f150/,20],[/silverado|sierra/,19],[/ram 1500/,19],[/frontier/,20],[/ranger/,22],[/colorado|canyon/,21],[/ridgeline/,21],[/maverick/,27],[/rav4/,30],[/cr-v/,29],[/pilot/,22],[/highlander/,24],[/forester/,28],[/outback/,28],[/crosstrek/,29],[/cx-5/,28],[/cx-50/,28],[/cx-90/,25],[/rogue/,30],[/tucson/,28],[/santa fe/,26],[/telluride|palisade/,21],[/explorer/,22],[/escape/,29],[/wrangler/,19],[/grand cherokee/,21],[/equinox/,27],[/traverse/,21],[/tahoe|suburban|yukon|escalade/,17],[/civic/,36],[/corolla/,35],[/camry/,32],[/accord/,32],[/altima/,34],[/sentra/,34],[/elantra/,37],[/forte|k4/,35],[/jetta/,34],[/malibu/,32],[/wrangler/,19],[/4runner/,19],[/bronco/,19]];
+ var TCO_KWH=[[/model 3/,0.25],[/model y/,0.28],[/model s/,0.29],[/model x/,0.34],[/cybertruck/,0.42],[/mach-e/,0.32],[/ioniq 5/,0.29],[/ioniq 6/,0.25],[/ev6/,0.29],[/ev9/,0.36],[/id\.4/,0.30],[/leaf/,0.28],[/bolt/,0.29],[/equinox ev/,0.30],[/blazer ev/,0.33],[/silverado ev/,0.42],[/f-150 lightning/,0.48],[/r1t|r1s|rivian/,0.44],[/lucid/,0.27],[/ariya/,0.32],[/prologue/,0.32],[/lyriq/,0.34],[/taycan/,0.33],[/e-tron/,0.36]];
+ function tcoEfficiency(s,c){var t=((s.brand||"")+" "+(s.vehicle||"")+" "+(s.vehModel||"")).toLowerCase();
+   if(c.fuel==="electric"){for(var i=0;i<TCO_KWH.length;i++)if(TCO_KWH[i][0].test(t))return{kwh:TCO_KWH[i][1],model:true};
+     return{kwh:c.body==="truck"?0.44:c.body==="suv"?0.33:0.29,model:false};}
+   for(var j=0;j<TCO_MPG.length;j++)if(TCO_MPG[j][0].test(t))return{mpg:TCO_MPG[j][1],model:true};
+   return{mpg:c.fuel==="hybrid"?44:c.body==="truck"?19:c.body==="suv"?26:32,model:false};}
+ /* Retained value anchors: iSeeCars 2026 5-yr depreciation (trucks 34.2%, hybrids 35.4%, SUVs 44.9%, EVs 57.2%, overall 41.8%); 3-yr modeled curve. */
+ function tcoRetained(s,c,months){var seg=c.fuel==="electric"?[0.54,0.428]:c.fuel==="hybrid"?[0.71,0.646]:c.body==="truck"?[0.72,0.658]:c.body==="suv"?[0.63,0.551]:c.luxury?[0.57,0.48]:[0.66,0.582];
+   var t=((s.brand||"")+" "+(s.vehicle||"")+" "+(s.vehModel||"")).toLowerCase(),adj=0;
+   if(/tacoma/.test(t))adj=0.08;else if(/tundra|4runner|wrangler/.test(t))adj=0.06;
+   else if(/civic|corolla|rav4|cr-v/.test(t))adj=0.04;
+   else if(/leaf|id\.4/.test(t))adj=-0.05;else if(/range rover|maserati|infiniti qx80/.test(t))adj=-0.06;
+   var y=months/12,r;
+   if(y<=3)r=1-(1-seg[0])*Math.pow(y/3,0.8);
+   else if(y<=5)r=seg[0]-(seg[0]-seg[1])*(y-3)/2;
+   else r=seg[1]*Math.pow(0.92,y-5);
+   return Math.max(0.15,Math.min(0.92,r+adj*Math.min(1,y/3)));}
+ function tcoLeaseVsBuy(s,pay,msrp,a,runMid,term,cls){cls=cls||tcoClass(s);
+   if(!pay||!msrp||s.type!=="lease")return null;
+   var H=term||36,price=msrp,taxRate=a.tax/100;
+   var leaseNet=(pay+runMid)*H; /* runMid includes tax/fees+running */
+   function buyNet(months,cash){
+     var resale=price*tcoRetained(s,cls,months);
+     var resaleLo=resale*0.92,resaleHi=resale*1.08;
+     var runTotal=runMid*months; /* approx common running; tax diff noted */
+     if(cash){var net=price+price*taxRate+runTotal-resale;return{net:net,resale:resale,equity:resale};}
+     var down=price*a.down/100,loan=price-down,r=a.apr/100/12,n=60;
+     var pmt=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
+     var bal=r>0?loan*Math.pow(1+r,months)-pmt*((Math.pow(1+r,months)-1)/r):Math.max(0,loan-pmt*months);
+     if(months>=n)bal=0;
+     var net2=down+pmt*Math.min(months,n)+price*taxRate+runTotal-(resale-bal);
+     return{net:net2,resale:resale,equity:resale-bal,pmt:pmt,balance:bal,down:down};
+   }
+   var fin=buyNet(H,false),cash=buyNet(H,true);
+   var be=null;
+   for(var m=12;m<=84;m+=3){var l=(pay+runMid)*m,b=buyNet(m,false).net;if(b<l){be=m;break;}}
+   return{horizon:H,leaseNet:leaseNet,fin:fin,cash:cash,breakEven:be,
+     resaleRange:[price*tcoRetained(s,cls,H)*0.92,price*tcoRetained(s,cls,H)*1.08],
+     retained:tcoRetained(s,cls,H)};
+ }
+ var _tcoCache={};
  function tcoEstimate(s,payment){
    if(!s||s.type==="service")return null;
+   var _ck=[s.dealer,s.vehicle,s.title,s.type,payment,s.msrp].join("|");
+   try{_ck+=localStorage.getItem("dnb-tco-v1")||"";var _zi=document.getElementById("zipInput");if(_zi)_ck+=_zi.value;}catch(e){}
+   if(_tcoCache[_ck])return _tcoCache[_ck];
+   var _r=tcoEstimateInner(s,payment);if(Object.keys(_tcoCache).length>400)_tcoCache={};_tcoCache[_ck]=_r;return _r;
+ }
+ function tcoEstimateInner(s,payment){
    var a=tcoAssumptions(),c=tcoClass(s),mi=a.miles/12;
    var msrp=Number(String(s.msrp||"").replace(/[^0-9.]/g,""))||null;
-   var insMid=a.insBase*(c.luxury?1.35:1)*(msrp&&msrp>60000?1.25:msrp&&msrp<28000?0.88:1)*(c.fuel==="electric"?1.12:1);
+   var _bt=((s.brand||"")+" "+(s.vehicle||"")).toLowerCase();
+   var brandF=/tesla/.test(_bt)?1.25:/rivian|lucid/.test(_bt)?1.20:/porsche|maserati|land rover/.test(_bt)?1.30:1;
+   var insMid=a.insBase*(c.luxury?1.35:1)*(c.body==="truck"?1.05:c.body==="car"?0.95:1)*brandF*(msrp&&msrp>60000?1.25:msrp&&msrp<28000?0.88:1)*(c.fuel==="electric"?1.12:1);
    var ins=[tcoRound5(insMid*0.7),tcoRound5(insMid*1.35)];
    var fuelMid,fuelLabel;
-   if(c.fuel==="electric"){fuelMid=mi*0.30*a.elec;fuelLabel="Charging (about 0.30 kWh a mile at $"+a.elec.toFixed(2)+"/kWh)";}
-   else{var mpg=c.fuel==="hybrid"?44:c.body==="truck"?19:c.body==="suv"?26:32;
-     fuelMid=mi/mpg*a.gas;fuelLabel="Gas (about "+mpg+" mpg at $"+a.gas.toFixed(2)+"/gal)";}
+   var eff=tcoEfficiency(s,c);
+   if(c.fuel==="electric"){fuelMid=mi*eff.kwh*a.elec;fuelLabel="Charging (about "+eff.kwh.toFixed(2)+" kWh a mile"+(eff.model?" for this model":" for this kind of car")+", electricity $"+a.elec.toFixed(2)+"/kWh, "+a.region+")";}
+   else{fuelMid=mi/eff.mpg*a.gas;fuelLabel="Gas (about "+eff.mpg+" mpg"+(eff.model?" for this model":" for this kind of car")+", $"+a.gas.toFixed(2)+"/gal, "+a.region+")";}
    var fuel=[tcoRound5(fuelMid*0.8),tcoRound5(fuelMid*1.25)];
    var cents=s.type==="lease"?(c.fuel==="electric"?5.5:7):(c.fuel==="electric"?8:11);
    var maintMid=mi*cents/100;
@@ -2393,7 +2464,7 @@ function kbLookup(text){
    var taxFees=[tcoRound5((taxMo||0)+feesMo*0.85),tcoRound5((taxMo||0)+feesMo*1.2)];
    var run=[ins[0]+fuel[0]+maint[0]+taxFees[0],ins[1]+fuel[1]+maint[1]+taxFees[1]];
    return {a:a,cls:c,ins:ins,fuel:fuel,fuelLabel:fuelLabel,maint:maint,run:run,pay:pay,taxMo:taxMo,taxNote:taxNote,feesMo:feesMo,taxFees:taxFees,term:term,
-     total:pay?[tcoRound5(pay+run[0]),tcoRound5(pay+run[1])]:null,msrp:msrp};
+     total:pay?[tcoRound5(pay+run[0]),tcoRound5(pay+run[1])]:null,msrp:msrp,eff:eff,lvb:tcoLeaseVsBuy(s,pay,msrp,a,(run[0]+run[1])/2,term,c)};
  }
  function tcoMoney(n){return "$"+Math.round(n).toLocaleString("en-US");}
  function tcoHtml(s,payment){
@@ -2410,11 +2481,80 @@ function kbLookup(text){
      +"<li>"+e.fuelLabel+": "+tcoMoney(e.fuel[0])+"–"+tcoMoney(e.fuel[1])+"/mo</li>"
      +"<li>Maintenance and tires estimate: "+tcoMoney(e.maint[0])+"–"+tcoMoney(e.maint[1])+"/mo</li>"
      +"<li>Sales tax + DMV/registration/title estimate: "+tcoMoney(e.taxFees[0])+"–"+tcoMoney(e.taxFees[1])+"/mo ("+(a.state==="US"?"national":a.state)+" tax about "+a.tax+"%, registration about "+tcoMoney(a.reg)+"/yr"+(e.cls.fuel==="electric"&&a.evReg?", plus "+tcoMoney(a.evReg)+"/yr electric-car fee":"")+", title spread over "+e.term+" months). "+esc(e.taxNote)+"</li></ul>"
-     +'<p class="tco-note">Estimate only, not a quote. Based on '+a.miles.toLocaleString("en-US")+" miles a year"
+     +(e.lvb?"<li><b>Lease vs buy over "+e.lvb.horizon+" months</b> (car price "+tcoMoney(e.msrp)+" in the ad): leasing costs about "+tcoMoney(e.lvb.leaseNet)+" all-in and you own nothing. Financing ("+a.down+"% down, "+a.apr+"% APR) costs about "+tcoMoney(e.lvb.fin.net)+" after counting the car you still own — estimated resale "+tcoMoney(e.lvb.resaleRange[0])+"–"+tcoMoney(e.lvb.resaleRange[1])+" (about "+Math.round(e.lvb.retained*100)+"% of price kept; depreciation is the biggest cost of buying). Paying cash: about "+tcoMoney(e.lvb.cash.net)+" after resale. "+(e.lvb.breakEven?"Buying pulls ahead of leasing at about month "+e.lvb.breakEven+" on these numbers.":"Buying does not pull ahead of leasing within 7 years on these numbers.")+" Resale is an estimate by kind of car, not a promise.</li>":"")
+     +'<p class="tco-note">Estimate only, not a quote. Fuel prices: '+TCO_PRICE_DATE+', adjusted for your ZIP area; change them in your numbers. Based on '+a.miles.toLocaleString("en-US")+" miles a year"
      +(a.zip?", ZIP "+esc(a.zip):", no ZIP set yet")
      +". Parking and tolls are not included. Local tax rates vary by exact address — change the tax rate in your numbers if yours differs. "
      +'<a href="/total-cost-to-own/">How we work this out, and change the numbers</a>.</p></details>';
  }
+
+ /* ---- Incentive stack checker: explicit fine print only, never assume ---- */
+ var INC_CATS=[
+  {id:"loyalty",label:"Loyalty (you own this brand now)",re:/loyalty|current (?:\w+ )?owners?|returning (?:customer|lessee)/i,q:"Do you own or lease this brand now?"},
+  {id:"conquest",label:"Conquest (you own a rival brand)",re:/conquest|competitive (?:owner|lessee)|owners? of (?:a )?(?:19|20)\d\d/i,q:"Do you own a rival brand the ad names?"},
+  {id:"military",label:"Military / veteran",re:/military|veteran|active duty|service ?member/i,q:"Are you military, veteran, or household?"},
+  {id:"firstResponder",label:"First responder",re:/first responder|firefighter|police|law enforcement|emt|paramedic/i,q:"Are you a first responder?"},
+  {id:"college",label:"College grad / student",re:/college (?:grad|graduate|student)|recent graduate/i,q:"Recent college grad or student?"},
+  {id:"evCredit",label:"EV tax credit / clean-car credit",re:/federal (?:ev |clean vehicle )?tax credit|clean vehicle credit|ev credit|\$7,?500 (?:federal|credit)/i,q:"Do you meet the EV credit income/car rules? (We never assume this.)"},
+  {id:"trade",label:"Trade-in bonus",re:/trade[- ]?in (?:bonus|allowance|assistance)|with (?:a )?trade/i,q:"Will you trade in a car?"},
+  {id:"employee",label:"Employee / supplier pricing",re:/employee (?:pricing|discount)|supplier (?:pricing|discount)|friends (?:and|&) family/i,q:"Employee or supplier pricing?"}];
+ function incProfile(){try{return JSON.parse(localStorage.getItem("dnb-incentives-v1")||"{}");}catch(e){return{};}}
+ function incSave(p){try{localStorage.setItem("dnb-incentives-v1",JSON.stringify(p));}catch(e){}}
+ var _incCache={};
+ function incParse(s){
+   var text=[s.title,s.vehicle,s.terms,s.price].filter(Boolean).join(" . ");
+   if(!/loyalty|conquest|military|veteran|first responder|college|tax credit|ev credit|trade|employee|supplier|graduate|firefighter|police/i.test(text))return [];
+   var _k=text.slice(0,300);if(_incCache[_k])return _incCache[_k];
+   var out=[];
+   INC_CATS.forEach(function(cat){
+     var m=text.match(cat.re);if(!m)return;
+     var i=text.search(cat.re);
+     var _s0=text.lastIndexOf(".",i)+1,_s1=text.indexOf(".",i);if(_s1<0)_s1=text.length;
+     var win=text.slice(_s0,_s1);
+     var am=win.match(/\$\s?([\d,]{3,6})/);
+     var amount=am?Number(am[1].replace(/,/g,"")):null;
+     if(amount&&(amount<100||amount>20000))amount=null;
+     var upTo=/up to/i.test(win);
+     var stack=/can(?:not|'t| not) be combined|not combinable|may not be combined|cannot stack/i.test(text)?"conflict"
+       :/can be combined|stackable|in addition to|plus an additional/i.test(text)?"stackable":"unknown";
+     out.push({id:cat.id,label:cat.label,amount:amount,upTo:upTo,stack:stack,quote:win.trim().slice(0,180)});
+   });
+   if(Object.keys(_incCache).length>400)_incCache={};_incCache[_k]=out;return out;
+ }
+ function incCheck(s,payment,profOverride){
+   if(!s||s.type==="service")return null;
+   var list=incParse(s);if(!list.length)return null;
+   var prof=profOverride||incProfile();
+   list.forEach(function(x){
+     var ans=prof[x.id];
+     x.status=ans==="yes"?"eligible":ans==="no"?"not eligible":"unknown — answer in your numbers";
+     if(x.stack==="conflict"&&x.status==="eligible")x.status="conflict — ad says cannot combine; dealer must choose";
+   });
+   var term=s.type==="lease"?(leaseTerm(s)||36):60;
+   var elig=list.filter(function(x){return (x.status==="eligible"||x.status.indexOf("conflict")===0)&&x.amount;});
+   var total=list.some(function(x){return x.stack==="conflict";})&&elig.length>1
+     ?Math.max.apply(null,elig.map(function(x){return x.amount;}))
+     :elig.reduce(function(a,x){return a+x.amount;},0);
+   var unknownAmt=list.filter(function(x){return x.status.indexOf("unknown")===0&&x.amount;})
+     .reduce(function(a,x){return a+x.amount;},0);
+   var adj=null;
+   if(payment&&total>0)adj=[Math.max(0,payment-total/term),payment-(elig.some(function(x){return x.upTo;})?0:total/term)];
+   return{list:list,total:total,unknownAmt:unknownAmt,adj:adj,term:term};
+ }
+ function incHtml(s,payment,profOverride){
+   var c=incCheck(s,payment,profOverride);if(!c)return "";
+   var items=c.list.map(function(x){
+     return "<li><b>"+esc(x.label)+"</b>: "+(x.amount?(x.upTo?"up to ":"")+tcoMoney(x.amount):"amount not stated in the ad")
+       +" — <b>"+esc(x.status)+"</b>"+(x.stack==="stackable"?" · ad says it can combine":x.stack==="conflict"?" · ad says cannot combine":" · stacking not stated")
+       +'<br><span class="tco-note">Ad says: “'+esc(x.quote)+'”</span></li>';}).join("");
+   var adj=c.adj?"<p>With the incentives you marked yes, payment could be about <b>"+tcoMoney(c.adj[0])+"–"+tcoMoney(c.adj[1])+"/mo</b> (explicit amounts spread over "+c.term+" months). "
+     :c.total>0?"":"";
+   var unk=c.unknownAmt>0?"Another "+tcoMoney(c.unknownAmt)+" is in the ad but we have not counted it — answer the questions in your numbers and we will. ":"";
+   return '<details class="tco inc"><summary>Incentive check: '+c.list.length+' in this ad'
+     +(c.total>0?" · "+tcoMoney(c.total)+" you may qualify for":" · none confirmed yet")+' — see the math</summary><ul>'+items+"</ul>"
+     +'<p class="tco-note">'+adj+unk+'We only count amounts the ad states and categories you marked yes. Unknown stays unknown — eligibility, proof, income and car rules are the dealer/manufacturer call. <a href="/total-cost-to-own/#incentives">How the incentive check works</a>.</p></details>';
+ }
+ try{window.__inc={check:incCheck,html:incHtml,parse:incParse,profile:incProfile,save:incSave};}catch(e){}
  try{window.__tco={estimate:tcoEstimate,html:tcoHtml,assumptions:tcoAssumptions,save:tcoSave,stateFromZip:tcoStateFromZip};}catch(e){}
 
  function say(html,actions){
@@ -2673,7 +2813,7 @@ function kbLookup(text){
    '<div class="truecost">'+amt+'</div>'+
    '<div class="deal-meta"><span>'+esc(d.dealer)+' · '+esc(cityState(d))+'</span>'+(d.msrp?'<span>Car price (MSRP): '+esc(d.msrp)+'</span>':"")+(d.exp?"<span>Ends "+esc(fmtExp(d.exp))+"</span>":'<span class="exp-none">⚠ No end date listed — check it is still available</span>')+'</div>'+
    '<div class="catch"><b>The catch, plainly:</b> '+(genericLanding(d)?'<span class="generic-label">Generic landing offer — no specific model/trim stated. </span>':'')+catchTxt+'</div>'+(d._similar&&d._similar.length?'<div class="similar-note">+'+d._similar.length+' identical offer'+(d._similar.length===1?'':'s')+(d._similar.some(function(x){return dealerKey11(x.dealer)!==dealerKey11(d.dealer)})?' at other dealers':' at this dealer')+' — see Browse for the full list.</div>':'')+'</div></div>'+
-   tcoHtml(d,tc)+
+   tcoHtml(d,tc)+incHtml(d,tc)+
    '<div class="deal-actions"><button type="button" class="btn btn-green btn-sm" data-neg="'+esc(d.vehicle||d.title)+'">Negotiate this <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'+
    '<button type="button" class="btn btn-ghost btn-sm" data-save="'+esc(d.dealer+"|"+(d.vehicle||d.title))+'">Save</button>'+
    '<button type="button" class="btn btn-ghost btn-sm'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0?" is-in-compare":"")+'" data-compare="'+esc(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)+'" aria-pressed="'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0)+'">'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0?"✓ In compare":"Compare")+'</button>'+
@@ -3140,7 +3280,7 @@ function kbLookup(text){
 
 
 <section class="tco-bar browse-only" aria-label="Total cost to own assumptions">
-<details id="tcoPanel"><summary>Total cost to own — your numbers (ZIP, miles, gas price)</summary>
+<details id="tcoPanel"><summary>Total cost to own + incentive check — your numbers</summary>
 <p class="tco-note">Every lease and finance card shows an estimated total: payment + insurance + gas or charging + maintenance and tires + sales tax and DMV/registration/title fees, as a range. Change these and the cards update. Estimates only, not quotes — <a href="/total-cost-to-own/">how we work it out</a>.</p>
 <div class="tco-fields">
 <label>ZIP code<input id="tcoZip" type="text" inputmode="numeric" maxlength="5" placeholder="95035" autocomplete="postal-code"></label>
@@ -3149,7 +3289,19 @@ function kbLookup(text){
 <label>Electricity $/kWh<input id="tcoElec" type="number" min="0.05" max="1" step="0.01" placeholder="auto"></label>
 <label>Sales tax %<input id="tcoTax" type="number" min="0" max="15" step="0.25" placeholder="auto"></label>
 <label>Registration $/yr<input id="tcoReg" type="number" min="0" max="2000" step="10" placeholder="auto"></label>
+<label>Buy APR %<input id="tcoApr" type="number" min="0" max="25" step="0.25" placeholder="6.5"></label>
+<label>Down payment %<input id="tcoDown" type="number" min="0" max="90" step="5" placeholder="10"></label>
 </div>
+<div class="tco-fields" aria-label="Incentive questions">
+<label>Own this brand now?<select id="incLoyalty"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Own a rival brand?<select id="incConquest"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Military / veteran?<select id="incMilitary"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>First responder?<select id="incFirstResponder"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>College grad/student?<select id="incCollege"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>EV credit rules met?<select id="incEvCredit"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Trading in?<select id="incTrade"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+</div>
+<p class="tco-note">Incentive check: answer only what is true. We count an incentive only when the ad states it and you marked yes; unknown stays unknown.</p>
 <p class="tco-note" id="tcoAssumpNote"></p>
 </details>
 </section>
@@ -4947,7 +5099,7 @@ function specialCard(s){
     +'<div class="dealerline">'+(vehMake8(s)?brandLogos([vehMake8(s)]):'<span class="dealer-brands-label">Dealer brands:</span>'+brandLogos(s.brands))
     +'<button type="button" class="dealer-btn" title="'+esc(s.dealer)+'" data-dealer="'+esc(s.dealer)+'" data-city="'+esc(s.city)+'">'+esc(s.dealer)+'</button>'
     +'<span class="where">'+where+"</span></div>"
-    +catchHtml(s)+similarHtml(s)+(window.__tco?window.__tco.html(s,tm!==null?tm:(s.type==="finance"&&s.priceKind==="dollar"?s.priceVal:null)):"")
+    +catchHtml(s)+similarHtml(s)+(window.__tco?window.__tco.html(s,tm!==null?tm:(s.type==="finance"&&s.priceKind==="dollar"?s.priceVal:null)):"")+(window.__inc?window.__inc.html(s,tm!==null?tm:(s.type==="finance"&&s.priceKind==="dollar"?s.priceVal:null)):"")
     +terms
     +'<div class="card-foot"><button type="button" class="btn'+(compareIds.indexOf(cmpKey(s))>=0?" is-in-compare":"")+'" data-compare="'+esc(cmpKey(s))+'" aria-pressed="'+(compareIds.indexOf(cmpKey(s))>=0)+'">'+(compareIds.indexOf(cmpKey(s))>=0?"✓ In compare":"＋ Compare")+'</button>'
     +'<button type="button" class="btn share-btn" data-share="1" data-share-title="'+esc((s.vehicle||s.title)+" — "+(tm!==null?fmtMo(tm)+"/mo real cost":s.type==="lease"&&s.priceVal!==null?fmtMo(s.priceVal)+"/mo advertised"+(dueEffB(s)?" + "+fmtMo(dueEffB(s))+" due (term not stated)":dueEffB(s)===0?" · $0 down":" (due not stated)"):s.price||""))+'" data-share-text="'+esc("The catch, in plain words: "+((catchHtml(s).replace(/<[^>]+>/g,"").replace("The catch, in plain words:","").trim())||"Confirm eligibility, fees, and expiration with the dealer.")+" "+s.dealer+" · "+cityStateB(s)+(s.exp?" · ends "+s.exp:"")+". Ranked by real monthly cost on DealsNBids.")+'" data-share-q="'+esc(s.vehicle||s.title)+'" data-share-type="'+esc(s.type)+'">Share</button>'
@@ -6189,18 +6341,22 @@ window.addEventListener("pageshow",function(){renderTray();});
     var a=window.__tco.assumptions();
     if($("tcoZip")&&document.activeElement!==$("tcoZip"))$("tcoZip").value=a.zip||"";
     if($("tcoMiles")&&document.activeElement!==$("tcoMiles"))$("tcoMiles").value=a.miles;
+    try{var prof=window.__inc?window.__inc.profile():{};
+      [["incLoyalty","loyalty"],["incConquest","conquest"],["incMilitary","military"],["incFirstResponder","firstResponder"],["incCollege","college"],["incEvCredit","evCredit"],["incTrade","trade"]]
+      .forEach(function(p){if($(p[0])&&document.activeElement!==$(p[0]))$(p[0]).value=prof[p[1]]||"";});}catch(e){}
     var n=$("tcoAssumpNote");
-    if(n)n.textContent="Using "+(a.state==="US"?"national":a.state)+" starting points: gas $"+a.gas.toFixed(2)+"/gal, electricity $"+a.elec.toFixed(2)+"/kWh, insurance from about $"+a.insBase+"/mo, sales tax about "+a.tax+"%, registration about $"+a.reg+"/yr. Leave a field blank to use the starting point for your ZIP.";
+    if(n)n.textContent="Using "+(a.state==="US"?"national":a.state)+" starting points ("+a.region+"; gas AAA Dec 14, 2026, electricity EIA Sep 2026): gas $"+a.gas.toFixed(2)+"/gal, electricity $"+a.elec.toFixed(2)+"/kWh, insurance from about $"+a.insBase+"/mo, sales tax about "+a.tax+"%, registration about $"+a.reg+"/yr. Leave a field blank to use the starting point for your ZIP.";
   }
   function save(){
     if(!window.__tco)return;
     window.__tco.save({zip:($("tcoZip")||{}).value||"",miles:Number(($("tcoMiles")||{}).value)||12000,
-      gas:($("tcoGas")||{}).value||null,elec:($("tcoElec")||{}).value||null,tax:($("tcoTax")||{}).value||null,reg:($("tcoReg")||{}).value||null});
+      gas:($("tcoGas")||{}).value||null,elec:($("tcoElec")||{}).value||null,tax:($("tcoTax")||{}).value||null,reg:($("tcoReg")||{}).value||null,apr:($("tcoApr")||{}).value||null,down:($("tcoDown")||{}).value||null});
+    try{if(window.__inc)window.__inc.save({loyalty:($("incLoyalty")||{}).value||"",conquest:($("incConquest")||{}).value||"",military:($("incMilitary")||{}).value||"",firstResponder:($("incFirstResponder")||{}).value||"",college:($("incCollege")||{}).value||"",evCredit:($("incEvCredit")||{}).value||"",trade:($("incTrade")||{}).value||""});}catch(e){}
     fill();
     try{if(typeof render==="function")render();}catch(e){}
     try{if(typeof renderTray==="function")renderTray();}catch(e){}
   }
-  ["tcoZip","tcoMiles","tcoGas","tcoElec","tcoTax","tcoReg"].forEach(function(id){
+  ["tcoZip","tcoMiles","tcoGas","tcoElec","tcoTax","tcoReg","tcoApr","tcoDown","incLoyalty","incConquest","incMilitary","incFirstResponder","incCollege","incEvCredit","incTrade"].forEach(function(id){
     var el=$(id);if(el)el.addEventListener("change",save);
   });
   fill();
