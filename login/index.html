@@ -128,7 +128,12 @@ var mode="login",role="buyer"; /* fix5 create-account mode persists */
 try{var _m=new URLSearchParams(location.search).get("mode")||sessionStorage.getItem("dnb-login-mode");if(_m==="register")mode="register";}catch(e){}
 var next=new URLSearchParams(location.search).get("next")||"../#view=bidding";
 if(!/^(\.\.\/|\.\/)/.test(next)||next.indexOf("//")===0)next="../#view=bidding"; /* relative only, no open redirect */
-function done(token,email,r){localStorage.setItem("dnb-token",token);localStorage.setItem("dnb-email",email);localStorage.setItem("dnb-role",r||"buyer");location.href=next;}
+function done(token,email,r){localStorage.setItem("dnb-token",token);localStorage.setItem("dnb-email",email);localStorage.setItem("dnb-role",r||"buyer");
+ /* Admin lands on /admin/ unless login was started for a specific page
+    (negotiate/dealer/dealers/admin); generic home/tab returns go to admin. */
+ var dest=next;
+ if(String(email||"").trim().toLowerCase()==="mohsin.patel@gmail.com"&&/^\.\.\/(#view=(bidding|concierge|browse))?$/.test(next))dest="../admin/";
+ location.href=dest;}
 function applyMode(){
  document.getElementById("title").textContent=mode==="login"?"Welcome back":"Create your account";
  document.getElementById("submit").textContent=mode==="login"?"Log in":"Create account";
