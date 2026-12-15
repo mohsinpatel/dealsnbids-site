@@ -136,16 +136,16 @@ document.getElementById("roleDealer").onclick=function(){role="dealer";this.clas
 document.getElementById("submit").onclick=async function(){
  var b={email:document.getElementById("email").value.trim(),password:document.getElementById("password").value,
    name:document.getElementById("name").value.trim(),role:role};
- var r=await fetch(API+"/auth/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
- var d=await r.json();
+ try{var r=await fetch(API+"/auth/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});}catch(e){document.getElementById("msg").textContent="Couldn't reach sign-in — check connection and try again, or use email code.";return;}
+ var d=await r.json().catch(function(){return{}});
  if(!r.ok){document.getElementById("msg").textContent=d.error||"Something went wrong.";return;}
  done(d.token,d.email,d.role);};
 var otpSent=false;
 async function otpRequest(){
  var email=document.getElementById("email").value.trim();
  if(!email){document.getElementById("msg").textContent="Enter your email first, then request a code.";return;}
- var r=await fetch(API+"/auth/otp/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email})});
- var d=await r.json();
+ try{var r=await fetch(API+"/auth/otp/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email})});}catch(e){document.getElementById("msg").textContent="Couldn't reach sign-in — check connection and try again.";return;}
+ var d=await r.json().catch(function(){return{}});
  if(!r.ok){document.getElementById("msg").style.color="#b91c1c";document.getElementById("msg").textContent=d.error||"Couldn't send code.";return;}
  otpSent=true;document.getElementById("otpBox").style.display="block";
  document.getElementById("msg").style.color="#15803d";
@@ -157,18 +157,18 @@ document.getElementById("otpResend").onclick=otpRequest;
 document.getElementById("otpVerify").onclick=async function(){
  var b={email:document.getElementById("email").value.trim(),code:document.getElementById("otpCode").value.trim(),
    name:document.getElementById("name").value.trim(),role:role};
- var r=await fetch(API+"/auth/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
- var d=await r.json();
+ try{var r=await fetch(API+"/auth/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});}catch(e){document.getElementById("msg").textContent="Couldn't reach sign-in — check connection and try again.";return;}
+ var d=await r.json().catch(function(){return{}});
  if(!r.ok){document.getElementById("msg").style.color="#b91c1c";document.getElementById("msg").textContent=d.error||"Code didn't work.";return;}
  done(d.token,d.email,d.role);};
 async function idpLogin(provider,credential){
- var r=await fetch(API+"/auth/idp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provider:provider,credential:credential,role:role})});
- var d=await r.json();
+ try{var r=await fetch(API+"/auth/idp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provider:provider,credential:credential,role:role})});}catch(e){document.getElementById("msg").textContent="Google sign-in couldn't reach our server — use email code below.";return;}
+ var d=await r.json().catch(function(){return{}});
  if(!r.ok){document.getElementById("msg").textContent=d.error||"Sign-in failed.";return;}
  done(d.token,d.email,d.role);}
 window.onload=function(){initGoogle(0)};
 function initGoogle(n){
- if(IDP.google&&window.google&&google.accounts){google.accounts.id.initialize({client_id:IDP.google,callback:function(resp){idpLogin("google",resp.credential)}});
+ if(IDP.google&&window.google&&google.accounts){google.accounts.id.initialize({client_id:IDP.google,callback:function(resp){idpLogin("google",resp.credential)},error_callback:function(){document.getElementById("msg").textContent="Google sign-in is blocked on this address right now — use email code below."}});
    google.accounts.id.renderButton(document.getElementById("googleBtn"),{theme:"outline",size:"large",width:Math.min(380,document.getElementById("googleBtn").clientWidth||320),text:"continue_with"});}
  else if(IDP.google&&n<20){setTimeout(function(){initGoogle(n+1)},300);return;}
  else{document.getElementById("googleBtn").innerHTML='<button class="idp" onclick="document.getElementById(\'msg\').textContent=\'Google sign-in activates once the OAuth client ID is configured.\'">G Continue with Google</button>';}
