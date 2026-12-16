@@ -128,15 +128,14 @@ var mode="login",role="buyer"; /* fix5 create-account mode persists */
 try{var _m=new URLSearchParams(location.search).get("mode")||sessionStorage.getItem("dnb-login-mode");if(_m==="register")mode="register";}catch(e){}
 var next=new URLSearchParams(location.search).get("next")||"../#view=bidding";
 if(!/^(\.\.\/|\.\/)/.test(next)||next.indexOf("//")===0)next="../#view=bidding"; /* relative only, no open redirect */
-function done(token,email,r){localStorage.setItem("dnb-token",token);localStorage.setItem("dnb-email",email);localStorage.setItem("dnb-role",r||"buyer");
- /* Admin lands on /admin/ unless login was started for a specific page
-    (negotiate/dealer/dealers/admin); generic home/tab returns go to admin. */
+function done(token,email,r,isAdmin){localStorage.setItem("dnb-token",token);localStorage.setItem("dnb-email",email);localStorage.setItem("dnb-role",r||"buyer");
+ /* Admin ALWAYS lands on /admin/ after any login (Google/email/code),
+    whatever page started login. Earlier task-page exception
+    (negotiate/dealers next) meant Google login from those pages never
+    redirected — Timmy reported it twice. Backend is_admin is authoritative;
+    email check is fallback for older API responses. */
  var dest=next;
- /* Robust admin redirect: Google return hashes often carry extra params
-    (#view=browse&module=...) which the old strict regex missed. Admin goes
-    to /admin/ unless login was explicitly for a task page. */
- var _n=String(next||"");try{_n=decodeURIComponent(_n);}catch(e){}
- if(String(email||"").trim().toLowerCase()==="mohsin.patel@gmail.com"&&!/negotiate|dealers/.test(_n))dest="../admin/";
+ if(isAdmin===true||String(email||"").trim().toLowerCase()==="mohsin.patel@gmail.com")dest="../admin/";
  location.replace(dest);}
 function applyMode(){
  document.getElementById("title").textContent=mode==="login"?"Welcome back":"Create your account";
@@ -152,8 +151,7 @@ function applyMode(){
 }
 document.getElementById("showPw").onclick=function(){var p=document.getElementById("password"),show=p.type==="password";p.type=show?"text":"password";this.textContent=show?"Hide":"Show";this.setAttribute("aria-pressed",show);};
 document.getElementById("switchLink").onclick=function(){
- mode=mode==="login"?"register":"login";applyMode();
-try{if(localStorage.getItem("dnb-token")&&(localStorage.getItem("dnb-email")||"").trim().toLowerCase()==="mohsin.patel@gmail.com"&&!/negotiate|dealers/.test(decodeURIComponent(next)))location.replace("../admin/");}catch(e){}return;
+ mode=mode==="login"?"register":"login";applyMode();return;
  document.getElementById("title").textContent=mode==="login"?"Welcome back":"Create your account";
  document.getElementById("submit").textContent=mode==="login"?"Log in":"Create account";
  document.getElementById("nameRow").style.display=mode==="register"?"block":"none";
@@ -161,6 +159,16 @@ try{if(localStorage.getItem("dnb-token")&&(localStorage.getItem("dnb-email")||""
  document.getElementById("switch").firstChild.textContent=mode==="login"?"New here? ":"Already have an account? ";
  this.textContent=mode==="login"?"Create account":"Log in";};
 applyMode();
+/* Already signed in as admin? Go straight to /admin/ — verify token with
+   server first so a stale token can't loop. ?stay=1 opts out (switch account). */
+(function(){try{
+ if(new URLSearchParams(location.search).get("stay")==="1")return;
+ var tok=localStorage.getItem("dnb-token");if(!tok)return;
+ if((localStorage.getItem("dnb-email")||"").trim().toLowerCase()!=="mohsin.patel@gmail.com")return;
+ fetch(API+"/auth/me",{headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.ok?r.json():null;})
+  .then(function(d){if(d&&d.user&&(d.user.is_admin===true||String(d.user.email||"").trim().toLowerCase()==="mohsin.patel@gmail.com"))location.replace("../admin/");})
+  .catch(function(){});
+}catch(e){}})();
 document.getElementById("roleBuyer").onclick=function(){role="buyer";this.classList.add("on");document.getElementById("roleDealer").classList.remove("on")};
 document.getElementById("roleDealer").onclick=function(){role="dealer";this.classList.add("on");document.getElementById("roleBuyer").classList.remove("on")};
 document.getElementById("submit").onclick=async function(){
@@ -169,7 +177,7 @@ document.getElementById("submit").onclick=async function(){
  try{var r=await fetch(API+"/auth/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});}catch(e){document.getElementById("msg").textContent="Couldn't reach sign-in — check connection and try again, or use email code.";return;}
  var d=await r.json().catch(function(){return{}});
  if(!r.ok){document.getElementById("msg").textContent=d.error||"Something went wrong.";return;}
- done(d.token,d.email,d.role);};
+ done(d.token,d.email,d.role,d.is_admin);};
 var otpSent=false;
 async function otpRequest(){
  var email=document.getElementById("email").value.trim();
@@ -190,12 +198,20 @@ document.getElementById("otpVerify").onclick=async function(){
  try{var r=await fetch(API+"/auth/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});}catch(e){document.getElementById("msg").textContent="Couldn't reach sign-in — check connection and try again.";return;}
  var d=await r.json().catch(function(){return{}});
  if(!r.ok){document.getElementById("msg").style.color="#b91c1c";document.getElementById("msg").textContent=d.error||"Code didn't work.";return;}
- done(d.token,d.email,d.role);};
+ done(d.token,d.email,d.role,d.is_admin);};
+function showMsg(text,ok){var m=document.getElementById("msg");m.style.color=ok?"#15803d":"#b91c1c";m.style.fontWeight="800";m.textContent=text;try{m.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}}
 async function idpLogin(provider,credential){
- try{var r=await fetch(API+"/auth/idp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provider:provider,credential:credential,role:role})});}catch(e){document.getElementById("msg").textContent="Google sign-in couldn't reach our server — use email code below.";return;}
- var d=await r.json().catch(function(){return{}});
- if(!r.ok){document.getElementById("msg").textContent=d.error||"Sign-in failed.";return;}
- done(d.token,d.email,d.role);}
+ if(!credential){showMsg("Google didn't return a sign-in — try again or use email code below.");return;}
+ showMsg("Google account confirmed — signing you in…",true);
+ for(var attempt=0;attempt<2;attempt++){
+  try{var r=await fetch(API+"/auth/idp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provider:provider,credential:credential,role:role})});}
+  catch(e){if(attempt===0)continue;showMsg("Google sign-in couldn't reach our server — use email code below.");return;}
+  var d=await r.json().catch(function(){return{}});
+  if(!r.ok){showMsg(d.error||"Sign-in failed — try email code below.");return;}
+  if(!d.token||!d.email){showMsg("Sign-in didn't complete — try email code below.");return;}
+  showMsg("Signed in — taking you to your page…",true);
+  done(d.token,d.email,d.role,d.is_admin);return;
+ }}
 window.onload=function(){initGoogle(0)};
 function initGoogle(n){
  if(IDP.google&&window.google&&google.accounts){google.accounts.id.initialize({client_id:IDP.google,callback:function(resp){idpLogin("google",resp.credential)},error_callback:function(){document.getElementById("msg").textContent="Google sign-in is blocked on this address right now — use email code below."}});
