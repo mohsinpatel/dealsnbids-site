@@ -6212,7 +6212,8 @@ window.addEventListener("pageshow",function(){renderTray();});
   function syncAuth(){try{var av=document.querySelector(".avatar"),tok2=localStorage.getItem("dnb-token"),
    em=localStorage.getItem("dnb-email")||"";
    if(av&&tok2){av.textContent=(em.trim()[0]||"T").toUpperCase();
-     av.href="negotiate/mine/";av.setAttribute("aria-label","My negotiations");av.title="My negotiations"+(em?" ("+em+")":"");}
+     av.href="negotiate/mine/";av.setAttribute("aria-label","My negotiations");av.title="My negotiations"+(em?" ("+em+")":"");
+     if(em.trim().toLowerCase()==="mohsin.patel@gmail.com"&&!document.getElementById("adminLink")){var al=document.createElement("a");al.id="adminLink";al.href="admin/";al.textContent="Admin";al.style.cssText="font-weight:900;color:#16324f;margin-right:10px;min-height:44px;display:inline-flex;align-items:center";av.parentNode.insertBefore(al,av);}}
    else if(av){av.textContent="Sign in";av.href="login/?next="+encodeURIComponent("../"+(location.hash||"#view=concierge"));av.title="Sign in";av.setAttribute("aria-label","Sign in");}}catch(e){}}
   syncAuth();window.addEventListener("pageshow",syncAuth);window.addEventListener("storage",syncAuth); /* mobile-fix3 auth after logout */
  /* account return keeps location + filters: save state, carry hash in next */
