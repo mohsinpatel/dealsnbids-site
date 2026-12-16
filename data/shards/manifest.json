@@ -4,12 +4,12 @@
    "region": "bay-area",
    "file": "bay-area.json",
    "dealers": 341,
-   "specials": 3222,
-   "bytes": 3364636,
+   "specials": 3015,
+   "bytes": 3443979,
    "types": {
-    "service": 902,
-    "lease": 715,
-    "finance": 1605
+    "lease": 1069,
+    "service": 794,
+    "finance": 1152
    }
   },
   {
@@ -158,5 +158,5 @@
   }
  ],
  "total_dealers": 5392,
- "total_specials": 8570
+ "total_specials": 8363
 }
