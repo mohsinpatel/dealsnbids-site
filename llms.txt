@@ -25,8 +25,7 @@ DealsNBids runs a Model Context Protocol server (streamable HTTP, JSON-RPC 2.0):
     Returns vehicle, dealer, city, advertised payment,
     due at signing, term, true cost (or an honest label when not computable),
     rating tag, expiry, and offer/dealer URLs.
-  - `get_dealer` — dealer profile: offers summary by type, top offers,
-    and dealer profile URL.
+  - `get_dealer` — dealer offers summary by type and top offers.
 - Rate limit: 60 requests/minute per IP. No auth required for read tools.
 
 Example:
@@ -57,13 +56,6 @@ Example:
 - Browse deals: https://dealsnbids.com/#view=browse
 - Total cost to own (payment + insurance + fuel/charging + maintenance/tires, estimated ranges, methodology): https://dealsnbids.com/total-cost-to-own/
 - Use with your AI agent (connect prompts): https://dealsnbids.com/agents/
-- Dealer comparison: https://dealsnbids.com/dealers/
 - Privacy: https://dealsnbids.com/privacy/
 - Terms: https://dealsnbids.com/terms/
-- Dealer terms: https://dealsnbids.com/dealer-terms/
 
-## For dealers
-
-See how your offers rank against same-model competitors within 50 miles at
-https://dealsnbids.com/dealers/ — rankings compare real monthly cost
-(advertised payment + money due when you sign, divided by term).

@@ -41,7 +41,7 @@
         "name": "search_deals"
       },
       {
-        "description": "Dealer profile: offers summary, top offers, verified-claim status, profile/claim URLs.",
+        "description": "Dealer offers summary by type and top offers.",
         "name": "get_dealer"
       }
     ],
@@ -49,7 +49,6 @@
   },
   "name": "DealsNBids",
   "urls": {
-    "dealer_terms": "https://dealsnbids.com/dealer-terms/",
     "privacy": "https://dealsnbids.com/privacy/",
     "terms": "https://dealsnbids.com/terms/"
   }
