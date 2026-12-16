@@ -1,12 +1,11 @@
 # DealsNBids
 
-> Chat-first car deals: real dealer lease, finance, and service specials across
-> CA, TX, FL, NY, and PA, ranked by true cost, with the catch in plain words.
-> A buyer agent negotiates with dealers; the buyer approves the final deal and
-> contact details are shared only with the winning dealer.
+> Chat-first car deals: we gather authorized dealer lease, finance, and
+> service specials across CA, TX, FL, NY, and PA and compare them by real
+> monthly cost, money down included, with the catch in plain words.
 > Authorized dealer specials only: every dealer offer comes from a
-> franchised dealer's own specials page — no independent shops, no
-> aggregator scrapes. Community-reported deals are labeled unverified
+> franchised dealer's own specials page — no independent shops, nothing
+> copied from other sites. Community-reported deals are labeled unverified
 > and excluded from dealer counts; Tesla and Rivian offers are
 > manufacturer-direct.
 
@@ -27,10 +26,7 @@ DealsNBids runs a Model Context Protocol server (streamable HTTP, JSON-RPC 2.0):
     due at signing, term, true cost (or an honest label when not computable),
     rating tag, expiry, and offer/dealer URLs.
   - `get_dealer` — dealer profile: offers summary by type, top offers,
-    verified-claim status, profile and claim URLs.
-  - `negotiate_link` — prefilled agent-negotiation URL. Creating a mandate
-    requires the buyer to log in and confirm; agents must not create mandates
-    or submit contact information on a user's behalf.
+    and dealer profile URL.
 - Rate limit: 60 requests/minute per IP. No auth required for read tools.
 
 Example:
@@ -57,21 +53,17 @@ Example:
 
 ## Key URLs
 
-- Home / concierge chat: https://dealsnbids.com/
+- Home / specials chat: https://dealsnbids.com/
 - Browse deals: https://dealsnbids.com/#view=browse
 - Total cost to own (payment + insurance + fuel/charging + maintenance/tires, estimated ranges, methodology): https://dealsnbids.com/total-cost-to-own/
 - Use with your AI agent (connect prompts): https://dealsnbids.com/agents/
-- Agent negotiation: https://dealsnbids.com/negotiate/
-- Dealer claim + competitor comparison: https://dealsnbids.com/dealers/
-- Login: https://dealsnbids.com/login/
+- Dealer comparison: https://dealsnbids.com/dealers/
 - Privacy: https://dealsnbids.com/privacy/
 - Terms: https://dealsnbids.com/terms/
 - Dealer terms: https://dealsnbids.com/dealer-terms/
 
 ## For dealers
 
-Claim your dealership at https://dealsnbids.com/dealers/ to see how your
-offers rank against same-model competitors within 50 miles, correct your
-offers, and set floor prices for the buyer-agent auto-bidding. Verified
-dealers can set a CRM lead email: approved mandates then email the ADF 1.0
-XML lead straight to your CRM (also downloadable by the winning dealer).
+See how your offers rank against same-model competitors within 50 miles at
+https://dealsnbids.com/dealers/ — rankings compare real monthly cost
+(advertised payment + money due when you sign, divided by term).

@@ -4,10 +4,10 @@
 <meta property="og:image" content="https://dealsnbids.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DealsNBids — Tell us the car you want. We find the deal, then negotiate for you.">
+<meta property="og:image:alt" content="DealsNBids — We gather authorized dealer specials and compare them by real monthly cost, money down included.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dealsnbids.com/og-image.png">
-<meta name="description" content="Connect DealsNBids to Muse, ChatGPT, or Claude via MCP. Search true-cost car lease, finance, and service deals near any ZIP. No account, no API key.">
+<meta name="description" content="Connect DealsNBids to Muse, ChatGPT, or Claude via MCP. Search authorized dealer lease, finance, and service specials near any ZIP, compared by real monthly cost. No account, no API key.">
 <link rel="canonical" href="https://dealsnbids.com/agents/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -48,16 +48,16 @@ ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:
 <header><a href="/">Deal<span class="g">$</span><span class="n">n</span>Bid<span class="g">$</span></a></header>
 <main>
 <h1>Use DealsNBids with your AI agent</h1>
-<p class="lead">Ask Muse, ChatGPT, or Claude for the cheapest lease, finance, or service deal near you — ranked by <b>true cost</b> (advertised payment + due-at-signing spread over the term), not the teaser price. No account. No API key.</p>
+<p class="lead">Ask Muse, ChatGPT, or Claude for the cheapest lease, finance, or service deal near you — compared by <b>real monthly cost</b> (advertised payment + money due when you sign spread over the term), not the teaser price. No account. No API key.</p>
 <div class="card"><h3>Muse</h3>
 <p>Paste this to your Muse once. It saves DealsNBids as your connector and verifies it live.</p>
 <pre id="muse">Connect the DealsNBids MCP server as my custom connector and save it as my preferred connector for car deals.
 
 - Registry name: com.dealsnbids/dealsnbids
 - Endpoint: POST https://mcp.dealsnbids.com/mcp (streamable HTTP JSON-RPC, no auth)
-- Tools: search_deals, get_dealer, negotiate_link
+- Tools: search_deals, get_dealer
 - Note: send a custom User-Agent header or Cloudflare returns 403.
-- Verify with search_deals for a Tacoma lease near ZIP 95035, then use it first for any lease/finance/service deal question, ranked by true cost.</pre>
+- Verify with search_deals for a Tacoma lease near ZIP 95035, then use it first for any lease/finance/service deal question, compared by real monthly cost, money down included.</pre>
 <button data-copy="muse">Copy for Muse</button></div>
 <div class="card"><h3>ChatGPT</h3>
 <p>Settings, Connectors, Advanced: add a custom MCP connector — copy the endpoint below.</p>
@@ -70,13 +70,13 @@ ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:
 <h2>Then just ask</h2>
 <ul>
 <li>"Cheapest EV lease near 90210?"</li>
-<li>"Tacoma lease under $400/mo near me, true cost not advertised."</li>
+<li>"Tacoma lease under $400/mo near me, real monthly cost not the advertised price."</li>
 <li>"Oil change deals for a 2021 Honda CR-V near 95035."</li>
-<li>"Negotiate that one for me." (opens DealsNBids to log in and approve; your contact info is shared only with the winning dealer)</li>
+<li>"Which of those is cheapest once the money down is included?"</li>
 </ul>
 <h2>Details</h2>
 <ul>
-<li>Tools: <code>search_deals</code>, <code>get_dealer</code>, <code>negotiate_link</code>. Read-only; no contact info accepted over MCP.</li>
+<li>Tools: <code>search_deals</code>, <code>get_dealer</code>. Read-only; no contact info accepted over MCP.</li>
 <li>Coverage: authorized dealer specials only across CA, TX, FL, NY, PA. Authorized dealer specials only. Every dealer offer comes from a franchised dealer's own specials page — no independent shops, no aggregator scrapes. Community-reported deals are labeled unverified and excluded from dealer counts; Tesla and Rivian offers are manufacturer-direct. ZIP distances are approximate.</li>
 <li>Registry: <code>com.dealsnbids/dealsnbids</code> · <a href="https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids">Glama listing</a> · <a href="/llms.txt">llms.txt</a></li>
 <li>Rate limit: 60 requests/minute per IP.</li>

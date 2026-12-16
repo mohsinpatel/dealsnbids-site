@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://dealsnbids.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DealsNBids — Tell us the car you want. We find the deal, then negotiate for you.">
+<meta property="og:image:alt" content="DealsNBids — Tell us the car you want. We find the best dealer special.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dealsnbids.com/og-image.png">
 <meta property="og:description" content="Dealer lease, $0-down lease, 0% APR finance and service specials searchable by distance — thousands of specials tracked, with thousands of dealerships tracked in California, Texas, Florida, New York and Pennsylvania live now, expanding nationwide.">
@@ -692,7 +692,7 @@ body[data-view="bidding"] .locbar,body[data-view="bidding"] .modules-section,bod
 .bid-cta{display:inline-block;background:#15803d;color:#fff;font-weight:800;border-radius:999px;padding:12px 20px;text-decoration:none;margin:6px 8px 0 0}
 .bid-cta.alt{background:#16324f}
 @media(max-width:640px){.view-tabs button{font-size:13px;padding:9px 4px}.chat-bubble{max-width:96%}}
-</style><script>window.__initialHash=location.hash;try{history.scrollRestoration="manual"}catch(e){}try{var _iv0=new URLSearchParams(location.hash.replace(/^#/,"")).get("view");window.__initialView=(_iv0==="browse"||_iv0==="bidding"||_iv0==="concierge")?_iv0:(location.hash.indexOf("module=")>=0?"browse":"concierge");window.__currentView=window.__initialView;window.__initialTopPending=true;["wheel","touchmove","keydown"].forEach(function(ev){window.addEventListener(ev,function(){window.__initialTopPending=false},{passive:true,once:true})});window.scrollTo(0,0);}catch(e){window.__initialView="concierge";window.__currentView="concierge"}</script><style>.chat-answer{padding-bottom:90px}.hero-chat .chat-box{bottom:8px}</style><style id="mock-align">
+</style><script>window.__initialHash=location.hash;try{history.scrollRestoration="manual"}catch(e){}try{var _iv0=new URLSearchParams(location.hash.replace(/^#/,"")).get("view");window.__initialView=(_iv0==="browse"||_iv0==="concierge")?_iv0:(location.hash.indexOf("module=")>=0?"browse":"concierge");window.__currentView=window.__initialView;window.__initialTopPending=true;["wheel","touchmove","keydown"].forEach(function(ev){window.addEventListener(ev,function(){window.__initialTopPending=false},{passive:true,once:true})});window.scrollTo(0,0);}catch(e){window.__initialView="concierge";window.__currentView="concierge"}</script><style>.chat-answer{padding-bottom:90px}.hero-chat .chat-box{bottom:8px}</style><style id="mock-align">
 :root{--navy:#0B1F3A;--navy2:#13294B;--green:#1FA84F;--greenb:#2ECC71;--bg:#EEF1F5;--ink:#12233F;--ink2:#3D4F6B;--muted:#7486A0;--line:#DCE3EC;--line2:#CBD5E3;--shadow:0 1px 2px rgba(11,31,58,.06),0 8px 24px -12px rgba(11,31,58,.18);--shadowlg:0 2px 4px rgba(11,31,58,.06),0 20px 44px -16px rgba(11,31,58,.28)}
 body{background:var(--bg)!important;color:var(--ink);font-family:Nunito,system-ui,sans-serif}
 .toolbar{background:var(--navy)!important;position:sticky;top:0;z-index:41;box-shadow:none;border:0}
@@ -929,7 +929,7 @@ body[data-view="concierge"] .seg,body[data-view="bidding"] .seg{display:none}
   .cat .cat-meta{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:3px}
   .cat .dot{width:10px;height:10px;border-radius:3px;flex:none}
 
-  /* ---------- Dealers compete ---------- */
+  /* specials */
   .room-head{
     background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-lg);
     display:flex;gap:18px;flex-wrap:wrap;align-items:center;
@@ -2026,24 +2026,22 @@ table.results thead th:first-child{z-index:7}
 <button class="loc-pill" id="locPill" type="button" aria-label="Change location"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="locText">Finding your location…</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
 <button class="saved-btn" id="savedBtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="lbl">Saved</span><span class="saved-count" id="savedCount">0</span></button>
 <button class="saved-btn share-btn" id="siteShareBtn" type="button" aria-label="Share DealsNBids"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Share</span></button>
-<a class="avatar" href="login/" aria-label="Sign in" style="text-decoration:none">Sign in</a>
 </div>
 <nav class="tabs" role="tablist" aria-label="Main views">
 <button class="tab" role="tab" data-view-btn="concierge" aria-selected="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Ask us</button>
 <button class="tab" role="tab" data-view-btn="browse" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Browse deals</button>
-<button class="tab" role="tab" data-view-btn="bidding" aria-selected="false"><span class="live-dot" aria-hidden="true"></span>Dealers compete<span class="bid-count" id="bidCount" hidden></span></button>
 </nav></div></header>
 <main class="wrap">
 <section class="view active" id="view-chat" aria-label="Tell us the deal you want"><div class="dnb-hero-left">
 <span class="dnb-eyebrow"><span class="dnb-dot"></span> <span data-count="specials">8,570</span> live specials · updated daily</span>
-<h2>Tell us the car you want. We find the deal — <span class="g">then negotiate for you.</span></h2>
-<p class="dnb-lede">We gather lease, finance and service specials from dealer websites — <span data-count="specials">8,570</span> specials tracked, with <span data-count="dealers">5,392</span> dealerships tracked in CA, TX, FL, NY and PA, expanding nationwide — and organize and compare them fairly by the real monthly cost, money down included. Then dealers compete to beat each other's price. You approve the final deal.</p>
+<h2>Tell us the car you want. We find the best dealer special — <span class="g">ranked by real monthly cost.</span></h2>
+<p class="dnb-lede">We gather lease, finance and service specials from dealer websites — <span data-count="specials">8,570</span> specials tracked, with <span data-count="dealers">5,392</span> dealerships tracked in CA, TX, FL, NY and PA, expanding nationwide — and organize and compare them fairly by the real monthly cost, money down included.</p>
 <p class="dnb-trust"><b>Authorized dealer specials only.</b> Every offer comes from a dealer's own specials page — no independent shops, nothing copied from other sites. Deals people report online are labeled as not checked by us. Tesla and Rivian prices come direct from Tesla and Rivian.</p>
 <div class="dnb-hero-slot" id="dnbHeroSlot"></div>
 <div class="dnb-hero-stats">
 <div><b><span data-count="dealers">5,392</span></b><span>dealerships tracked</span></div>
 <div><b>5 states</b><span>CA · TX · FL · NY · PA</span></div>
-<div><b>None</b><span>contact shared until you approve</span></div>
+<div><b>Specials only</b><span>authorized dealer offers</span></div>
 </div>
 </div><div class="chat-shell"><div class="dnb-desk dnb-thread-head"><b>Ask us</b><span class="dnb-live"><span class="dnb-dot"></span> LIVE</span></div>
 <p class="dnb-trust-m"><b>Authorized dealer specials only</b> · from dealers' own pages · online-reported deals labeled not checked</p>
@@ -2053,7 +2051,6 @@ table.results thead th:first-child{z-index:7}
 <button class="chip" type="button" data-chat="truck lease under $400">Trucks under $400/mo</button>
 <button class="chip" type="button" data-chat="oil change under $60">Service for my car</button>
 <button class="chip" type="button" data-chat="0% APR finance">Finance instead</button>
-<button class="chip robot" type="button" data-chat="negotiate">Negotiate for me</button>
 </div>
 <div class="composer"><form class="composer-in" id="chatForm">
 <input id="chatInput" type="text" placeholder="Ask for a car or budget…" autocomplete="off" enterkeyhint="go" aria-label="Tell us what you want">
@@ -2081,52 +2078,20 @@ table.results thead th:first-child{z-index:7}
 <div class="dnb-formula"><div class="f"><span class="dim">price in the ad</span> $369/mo<br><span class="dim">+ money down spread out</span> $369 ÷ 39 months = $9<br><span class="dim">=</span> <span class="g">$378/mo real cost</span></div>
 <p>Same deal, honestly labeled: $369/mo in the ad plus $369 due when you sign, over 39 months, is $378/mo for real. That's the number we rank by.</p></div>
 </div></section>
-<section class="dnb-sec"><div class="dnb-split">
-<div class="dnb-ladder"><h3>Dealers competing — example</h3>
-<div class="sub">Example: you said $365/mo max · $500 down max · within 50 miles</div>
-<div class="dnb-bid win"><span class="rank">1</span><div class="who"><b>Leading dealer</b><span>automatic offer</span></div><div class="amt">$361<small>/mo real cost · lowered</small></div></div>
-<div class="dnb-bid"><span class="rank">2</span><div class="who"><b>Second dealer</b><span>dealer's offer</span></div><div class="amt">$389<small>/mo real cost</small></div></div>
-<div class="dnb-bid"><span class="rank">3</span><div class="who"><b>Third dealer</b><span>automatic offer</span></div><div class="amt">$402<small>/mo real cost</small></div></div>
-<div class="dnb-bid"><span class="rank">…</span><div class="who"><b>More dealers asked to beat it</b><span>we use the best price to push others lower</span></div><div class="amt">—</div></div>
-</div>
-<div><span class="dnb-kicker">We negotiate for you</span>
-<h2>Dealers compete. You just approve.</h2>
-<p class="dnb-sec-lede">Tell us the car, the most you'll pay each month, how much you can put down, and how far you'll travel. We ask every matching dealer to beat the best price. Only the winning dealer gets your contact details, and only after you approve.</p>
-<div class="dnb-cards3" style="grid-template-columns:1fr 1fr;margin-top:26px">
-<div class="dnb-card"><h3>Lease · Finance · Service · Cash</h3><p>Lease, finance, service or cash — tell us your price once.</p><button type="button" data-desk-view="bidding">See dealers compete →</button></div>
-<div class="dnb-card"><h3>We don't sell your info</h3><p>Dealers don't get your phone number unless you say yes.</p><a href="negotiate/">Tell us your price →</a></div>
-</div></div>
-</div></section>
+<section class="dnb-sec"><div class="dnb-split"><div><span class="dnb-kicker">Specials only</span><h2>Every special, compared fairly.</h2><p class="dnb-sec-lede">We gather lease, finance and service specials from authorized dealers' own pages and rank them by the real monthly cost, money down included — with the catch in plain words on every deal.</p></div><div class="dnb-cards3" style="grid-template-columns:1fr 1fr"><div class="dnb-card"><h3>Lease · Finance · Service</h3><p>Search specials near you by car, budget or service.</p><button type="button" data-desk-view="browse">Browse specials →</button></div><div class="dnb-card"><h3>Total cost to own</h3><p>See insurance, fuel, tax and fees added to the payment.</p><a href="/total-cost-to-own/">See the math →</a></div></div></div></section>
 <section class="dnb-sec" id="dnbAgents">
 <span class="dnb-kicker">Built for both sides</span>
 <h2>For buyers and dealers.</h2>
 <div class="dnb-cards3">
-<div class="dnb-card"><h3>For buyers</h3><p>Search <span data-count="specials">8,570</span> specials by chatting, see the real monthly cost, save and compare deals — and we'll negotiate for you.</p><button type="button" data-desk-focus="1">Start chatting →</button></div>
-<div class="dnb-card"><h3>For dealers</h3><p>Claim your dealership, see how your offers compare with nearby competitors, set the lowest price you'll accept, and win buyers automatically. When a buyer approves, we email you the deal.</p><a href="/dealers/">Claim your dealership →</a></div>
+<div class="dnb-card"><h3>For buyers</h3><p>Search <span data-count="specials">8,570</span> specials by chatting, see the real monthly cost, save and compare deals.</p><button type="button" data-desk-focus="1">Start chatting →</button></div>
+<div class="dnb-card"><h3>For dealers</h3><p>See how your published specials compare with nearby competitors.</p><a href="/dealers/">See dealer comparison →</a></div>
 <div class="dnb-card"><h3>Use with AI</h3><p>Prefer asking your AI assistant? Connect DealsNBids and it can search our deals for you.</p><a href="https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids">Use with AI →</a></div>
 </div></section>
-<section class="dnb-sec"><div class="dnb-split">
-<div><span class="dnb-kicker">No haggling, no phone tag</span>
-<h2>Tell us your price. Dealers compete.</h2>
-<p class="dnb-sec-lede">We gather specials from dealer websites across the US (live in CA, TX, FL, NY and PA, expanding nationwide) and compare them fairly, so you don't call ten dealers or sit through sales pitches. Tell us what you want and what you'll pay, and we do the back-and-forth for you.</p>
-<ul class="dnb-checks">
-<li><span class="ck">✓</span> Specials gathered from dealer websites across CA, TX, FL, NY and PA — expanding nationwide — then organized and compared fairly</li>
-<li><span class="ck">✓</span> Deals near you, with distance shown</li>
-<li><span class="ck">✓</span> Your contact details stay hidden until you approve</li>
-</ul></div>
-<div class="dnb-code"><span class="c">You: “Tacoma lease under $400/mo near me”</span>
-Us: “Best real cost is $378/mo. Want us to push dealers lower?”
+<section class="dnb-sec"><div class="dnb-split"><div><span class="dnb-kicker">No haggling, no phone tag</span><h2>Tell us the car. We find the special.</h2><p class="dnb-sec-lede">We gather specials from dealer websites across the US (live in CA, TX, FL, NY and PA, expanding nationwide) and compare them fairly, so you don't call ten dealers or sit through sales pitches.</p><ul class="dnb-checks"><li><span class="ck">✓</span> Specials gathered from dealer websites, organized and compared fairly</li><li><span class="ck">✓</span> Deals near you, with distance shown</li><li><span class="ck">✓</span> Expiry dates and catches shown on every deal</li></ul></div><div class="dnb-code"><span class="c">You: “Tacoma lease under $400/mo near me”</span>
+Us: “Best real cost is $378/mo, money down included.”
 
-Dealers compete → price drops
-You approve the final deal
-Only then does the dealer get your info
-
-
-
-<span class="c">→ real monthly cost · catch in plain words</span></div>
-</div></section>
-<div class="dnb-cta"><div><h2>Your next car deal, negotiated for you.</h2>
-<p>Free for buyers. Only the winning dealer gets your contact details, and only if you approve.</p></div>
+<span class="c">→ real monthly cost · catch in plain words</span></div></div></section>
+<div class="dnb-cta"><div><h2>Find your next dealer special.</h2><p>Free. Ranked by real monthly cost, money down included.</p></div>
 <button type="button" data-desk-focus="1">Start chatting →</button></div>
 </div>
 <div class="browse-only">
@@ -2882,7 +2847,7 @@ function kbLookup(text){
    '<div class="deal-meta"><span>'+esc(d.dealer)+' · '+esc(cityState(d))+'</span>'+(d.msrp?'<span>Car price (MSRP): '+esc(d.msrp)+'</span>':"")+(d.exp?"<span>Ends "+esc(fmtExp(d.exp))+"</span>":'<span class="exp-none">⚠ No end date listed — check it is still available</span>')+'</div>'+
    '<div class="catch"><b>The catch, plainly:</b> '+(genericLanding(d)?'<span class="generic-label">Generic landing offer — no specific model/trim stated. </span>':'')+catchTxt+'</div>'+(d._similar&&d._similar.length?'<div class="similar-note">+'+d._similar.length+' identical offer'+(d._similar.length===1?'':'s')+(d._similar.some(function(x){return dealerKey11(x.dealer)!==dealerKey11(d.dealer)})?' at other dealers':' at this dealer')+' — see Browse for the full list.</div>':'')+'</div></div>'+
    tcoHtml(d,tc)+incHtml(d,tc)+
-   '<div class="deal-actions"><button type="button" class="btn btn-green btn-sm" data-neg="'+esc(d.vehicle||d.title)+'">Negotiate this <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'+
+   '<div class="deal-actions">'+
    '<button type="button" class="btn btn-ghost btn-sm" data-save="'+esc(d.dealer+"|"+(d.vehicle||d.title))+'">Save</button>'+
    '<button type="button" class="btn btn-ghost btn-sm'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0?" is-in-compare":"")+'" data-compare="'+esc(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)+'" aria-pressed="'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0)+'">'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0?"✓ In compare":"Compare")+'</button>'+
    '<button type="button" class="btn btn-ghost btn-sm share-btn" data-share="1" data-share-title="'+esc((d.vehicle||d.title)+" — "+costLabel(d))+'" data-share-text="'+esc("The catch, plainly: "+catchTxt+" "+d.dealer+" · "+cityState(d)+(d.exp?" · ends "+fmtExp(d.exp):"")+". Ranked by real monthly cost on DealsNBids.")+'" data-share-q="'+esc(d.vehicle||d.title)+'" data-share-type="'+esc(d.type)+'">Share</button>'+
@@ -2935,12 +2900,12 @@ function kbLookup(text){
    }
    ctx._bonusCount11=0;var deals=findDeals();
    if(!deals.length){
-     if(ctx.trueCap!==null&&ctx.trueCap!==undefined){say("Nothing is <b>cheaper by real cost</b> than <b>"+money(ctx.trueCap)+"/mo</b> with those filters — widen the search or drop a filter.",[["widen","Widen search"],["negotiate","Negotiate anyway"]]);return;}
+     if(ctx.trueCap!==null&&ctx.trueCap!==undefined){say("Nothing is <b>cheaper by real cost</b> than <b>"+money(ctx.trueCap)+"/mo</b> with those filters — widen the search or drop a filter.",[["widen","Widen search"],["show","See results below ↓"]]);return;}
      var killer=diagnoseNoMatch();
      say("Nothing matches that exactly yet"+(ctx.budget?" under <b>"+money(ctx.budget)+"</b>":"")+
        (killer?". The <b>"+killer+"</b> constraint is what killed it — relax that one and deals appear.":".")+
-       " Want me to widen the search"+(ctx.zeroDown?", drop the $0-down requirement":"")+", or negotiate — dealers often beat their published specials?",
-       [["relax","Relax "+(killer||"search")],["widen",ctx.budget?"Widen budget":"Widen search"]].concat(ctx.zeroDown?[["dropzero","Drop $0-down"]]:[]).concat([["negotiate","🤖 Negotiate anyway"]]));
+       " Want me to widen the search"+(ctx.zeroDown?", drop the $0-down requirement":"")+", or see all published specials below?",
+       [["relax","Relax "+(killer||"search")],["widen",ctx.budget?"Widen budget":"Widen search"]].concat(ctx.zeroDown?[["dropzero","Drop $0-down"]]:[]).concat([["show","See results below ↓"]]));
      return;
    }
    var cleanDeals=deals.filter(function(d){return !offerConflict(d);});
@@ -2963,7 +2928,7 @@ function kbLookup(text){
    var cards=top3.map(function(d){return dealCard(d)}).join("");
    say((ctx.brand?"Your <b>"+ctx.brand+" "+(ctx.model?caseName(ctx.model):"")+"</b> — got it. ":"")+"Found&nbsp;<b>"+cleanDeals.length+"</b>&nbsp;matching ranked deal"+(cleanDeals.length===1?"":"s")+". <span class='excluded-note'>Left out of the ranking: "+_bonusN11+" bonus or missing-details offers and "+_confN13+" where the dealer's details don't match (Browse shows the full count).</span> Best: <b>"+tc+"</b> — "+
      (b.vehicle||displayTitle(b))+" at <b>"+b.dealer+"</b> ("+cityState(b)+")"+due+(b.exp?" · ends "+fmtExp(b.exp):" · <b>no end date listed — check it's still available</b>")+"."+gap+(ctx.budget&&b.type==="lease"?" "+cleanDeals.filter(function(d){var _t=trueCost(d);return _t!==null&&_t<ctx.budget;}).length+" of these are also under "+money(ctx.budget)+"/mo by real monthly cost.":"")+(!cleanDeals.length?" In every matching offer the dealer details do not match, so none is ranked by real monthly cost, money down included — verify before relying on any of these.":"")+(cleanDeals.length&&cleanDeals.length<deals.length?" "+(deals.length-cleanDeals.length)+" offer where the dealer's details don't match"+(deals.length-cleanDeals.length===1?" was":"s were")+" excluded from the ranking.":"")+
-     (ctx.budget&&b.type==="lease"?" "+cleanDeals.filter(function(d){var _t=trueCost(d);return _t!==null&&_t<ctx.budget;}).length+" of these are also under "+money(ctx.budget)+"/mo by real monthly cost.":"")+constraintSummary()+"Tap <b>Negotiate this</b> on any card and I'll work it lower."+cards,
+     (ctx.budget&&b.type==="lease"?" "+cleanDeals.filter(function(d){var _t=trueCost(d);return _t!==null&&_t<ctx.budget;}).length+" of these are also under "+money(ctx.budget)+"/mo by real monthly cost.":"")+constraintSummary()+"Tap any card to see the dealer's own offer."+cards,
      [["show","See results in Browse ↓"],["cheaper","Cheaper options"]]);
    try{applyToPage();}catch(e){}
    aiFollowup(top3);
@@ -3034,8 +2999,8 @@ function kbLookup(text){
      if(tc===null){
        say("I can't honestly call anything <b>cheaper by real cost</b> than that one — its "+
          (dueEff(lb)?"term":"money due when you sign")+" isn't stated, so we can't work out the real monthly cost. "+
-         "Widen the search, or let my negotiator get live bids with the full numbers.",
-         [["widen","Widen search"],["negotiate","🤖 Negotiate anyway"],["show","See results below ↓"]]);
+         "Widen the search to see more published specials.",
+         [["widen","Widen search"],["show","See results below ↓"]]);
        return;
      }
      ctx.compare=[];if(ctx.intent==="compare")ctx.intent=ctx.type||"lease";
@@ -3043,8 +3008,8 @@ function kbLookup(text){
      if(!findDeals().length){
        say("Nothing is <b>cheaper by real cost</b> than <b>"+money(tc)+"/mo</b> ("+esc(lb.vehicle||lb.title)+
          " at "+esc(lb.dealer)+") in the current search — that was already the lowest real cost. "+
-         "Widen the search area, or let my negotiator push dealers below their published specials.",
-         [["widen","Widen search"],["negotiate","🤖 Negotiate anyway"],["show","See results below ↓"]]);
+         "Widen the search area to see more published specials.",
+         [["widen","Widen search"],["show","See results below ↓"]]);
        return;
      }
      answer();return;
@@ -3056,7 +3021,7 @@ function kbLookup(text){
    if(a==="negotiate"){
      try{localStorage.setItem("dnb-prefill",JSON.stringify({car:ctx.car||(ctx.lastBest?ctx.lastBest.vehicle:""),
        type:ctx.type||"lease",budget:ctx.budget,zip:ctx.zip}))}catch(e){}
-     location.href="negotiate/";return;
+     actInner("show");return;
    }
    if(a==="show"){applyToPage();if(window.__setView)window.__setView("browse");
      var r=document.querySelector(".results-head");if(r)r.scrollIntoView({behavior:"smooth"});return;}
@@ -3090,7 +3055,7 @@ function kbLookup(text){
  }
  function run(text){
    if(busy)return;
-   if(/^negotiate/i.test(text.trim())&&!ctx.car){location.href="negotiate/";return;}
+   if(/^negotiate/i.test(text.trim())&&!ctx.car){actInner("show");return;}
    userSay(text);
    var i=el("chatInput");i.value="";i.placeholder="Try \"cheaper\" or \"only $0 down\"…";
    reply(function(){parse(text);answer()});
@@ -3270,30 +3235,30 @@ function kbLookup(text){
      var lb2=ctx.lastBest;
      say("I can't honestly call anything <b>cheaper by real cost</b> than that one"+(lb2?" ("+esc(lb2.vehicle||lb2.title)+" at "+esc(lb2.dealer)+")":"")+
        " — its "+(lb2&&dueEff(lb2)?"term":"money due when you sign")+" isn't stated, so we can't work out the real monthly cost. "+
-       "Widen the search, or let my negotiator get live bids with the full numbers.",
-       [["widen","Widen search"],["negotiate","🤖 Negotiate anyway"],["show","See results below ↓"]]);
+       "Widen the search to see more published specials.",
+       [["widen","Widen search"],["show","See results below ↓"]]);
      return;}
    if(ctx._cheaperTyped&&ctx.trueCap!==null&&ctx.trueCap!==undefined&&!findDeals().length){
      ctx._cheaperTyped=false;
      say("Nothing is <b>cheaper by real cost</b> than <b>"+money(ctx.trueCap)+"/mo</b> in the current search — that was already the lowest real cost. "+
-       "Widen the search area, or let my negotiator push dealers below their published specials.",
-       [["widen","Widen search"],["negotiate","🤖 Negotiate anyway"],["show","See results below ↓"]]);
+       "Widen the search area to see more published specials.",
+       [["widen","Widen search"],["show","See results below ↓"]]);
      return;}
    ctx._cheaperTyped=false;
    if(ctx.intent==="info"&&/total cost|own|insurance/.test(String(ctx._lastText||"").toLowerCase())){
      say("The <b>total cost to own</b> is the payment plus insurance, gas or charging, and maintenance and tires. A $300/mo lease is often $600+/mo all-in. Every deal card here shows that as an honest <b>range</b> — tap <b>see the math</b> on any card, and change your ZIP, miles a year and gas price in Browse or at <a href=\"/total-cost-to-own/\">total cost to own</a>. If an ad does not state enough to work out the payment, we show running costs only and say so. What car or budget are you looking for?",
-       [["ev","EV lease under $300/mo advertised"],["zero","$0-down leases"],["negotiate","Negotiate for me"]]);return;}
+       [["ev","EV lease under $300/mo advertised"],["zero","$0-down leases"],["show","Browse specials ↓"]]);return;}
    if(ctx.intent==="info"){
      say("Simple version: the <b>real monthly cost</b> is the price in the ad plus the money down spread over the lease. So a $199/mo lease with $4,999 due when you sign really costs about $338/mo. I rank deals that way, show the catch on every card, and I can push dealers below their published specials. What car or budget are you looking for?",
-       [["ev","🚗 EV lease under $300/mo advertised"],["zero","💰 $0-down leases"],["negotiate","🤖 Negotiate for me"]]);return;}
+       [["ev","🚗 EV lease under $300/mo advertised"],["zero","💰 $0-down leases"],["show","Browse specials ↓"]]);return;}
    if(ctx.intent==="compare"&&ctx.compare&&ctx.compare.length>=2){
      try{applyToPage();}catch(e){}
      var deals=findDeals();
-     if(deals.length<2){say("I couldn't find published specials for both sides near you yet — widen the search or let my negotiator get live bids on both.",
-       [["widen","Widen search"],["negotiate","🤖 Negotiate both"]]);return;}
+     if(deals.length<2){say("I couldn't find published specials for both sides near you yet — widen the search to see more published specials.",
+       [["widen","Widen search"],["show","See results below ↓"]]);return;}
      var cards=deals.map(function(d){return dealCard(d)}).join("");
      var w=deals[0];ctx.lastBest=w;
-     say("Head-to-head: <b>"+esc(w.vehicle||w.title)+"</b> wins at <b>"+costLabel(w)+"</b> ("+esc(w.dealer)+", "+esc(cityState(w))+")."+(trueCost(w)===null?" Its term isn't stated, so that's advertised + due, not a real monthly cost — confirm the term before signing.":"")+constraintSummary()+"Want me to negotiate the winner down?"+cards,
+     say("Head-to-head: <b>"+esc(w.vehicle||w.title)+"</b> wins at <b>"+costLabel(w)+"</b> ("+esc(w.dealer)+", "+esc(cityState(w))+")."+(trueCost(w)===null?" Its term isn't stated, so that's advertised + due, not a real monthly cost — confirm the term before signing.":"")+constraintSummary()+""+cards,
        [["show","See results in Browse ↓"],["cheaper","Cheaper options"]]);
      aiFollowup(deals);return;}
    answerBase();
@@ -6150,39 +6115,6 @@ if(compareIds.length){renderTray();[1000,3000,6000].forEach(function(ms){setTime
 try{new MutationObserver(function(){renderTray();}).observe(document.body,{attributes:true,attributeFilter:["data-view"]});}catch(e){} /* mobile-fix4 tray consistent returning to Ask us */
 window.addEventListener("pageshow",function(){renderTray();});
 </script>
-<section id="biddingRoom" class="wrap" aria-label="Dealers compete">
-<div class="room-head"><div class="rh-car"><h2>Let dealers fight for your business</h2>
-<div class="rh-sub">Set your top price once · your details stay hidden until you approve the winning dealer</div></div>
-<div class="rh-stat"><div class="k">Your top price</div><div class="v" id="rhWalk">—</div></div>
-<div class="rh-stat"><div class="k">Best offer so far</div><div class="v green" id="rhBest">—</div></div>
-<div class="rh-stat"><div class="k">Status</div><div class="v" id="rhStatus">Ready</div></div></div>
-<div class="room-grid">
-<div class="room-col">
-<div class="panel"><div class="panel-h"><h3>Dealer offers so far</h3><span class="sub">Ranked by real monthly cost</span></div>
-<div id="bidStatus" style="padding:4px 18px 16px;color:var(--ink-2);line-height:1.6">Checking your negotiations…</div>
-<div style="padding:0 18px 18px;color:#5b6b82;font-size:13.5px;line-height:1.6;border-top:1px solid #e2e8f2;padding-top:14px;margin:0 0 2px">
-<b style="color:#0B1F3A">How to read this:</b> every offer is ranked by real monthly cost, money down included — price in the ad plus money due when you sign spread over the term. We ask each dealer to beat the best price so far; dealers never see your name or contact until you approve the winner.
-</div></div>
-<div class="panel dnb-desk dnb-room-how"><h3>How it works</h3><ol>
-<li><span class="n">1</span><span><b>Set your top price once.</b> Your details stay hidden until you approve a winner.</span></li>
-<li><span class="n">2</span><span><b>We ask every dealer all at once</b>, ranked by real monthly cost, money down included — dealers see only the car, your limits, and the best price to beat.</span></li>
-<li><span class="n">3</span><span><b>You just approve.</b> Approving shares your contact with the winning dealer only. Nobody else in this room ever sees it.</span></li>
-</ol></div>
-</div>
-<div class="room-col">
-<div class="panel"><div class="panel-h"><h3>Your request</h3></div>
-<div class="mandate"><dl><dt>Your top price</dt><dd>Set by you</dd><dt>Contact</dt><dd>Shared with winner only</dd><dt>We</dt><dd>Ask every dealer to beat the best price</dd></dl></div>
-<div class="room-actions"><a class="btn btn-green btn-block" href="negotiate/" style="text-decoration:none">Negotiate for me</a>
-<a class="btn btn-ghost btn-block" href="negotiate/mine/" style="text-decoration:none">My negotiations</a>
-<div class="approve-note">Approving shares your contact with the winning dealer only. Nobody else in this room ever sees it.</div></div></div>
-<div class="panel"><div class="panel-h"><h3>What dealers see</h3></div><div class="dealer-peek"><div class="peek-box">
-<b>What they see:</b> the car, your limits, and the current best bid to beat.
-<div class="rankline"><span>Dealer view</span><span>You're #2 — beat the leader</span></div>
-<div style="margin-top:9px;opacity:.85">No name, no phone, no email until you approve a winner. That's why dealers bid real numbers here.</div>
-</div></div></div>
-</div></div>
-<p class="foot-note">Updates also show to the chat.</p>
-</section>
 <script>
 (function(){
  var _scrollByView={};
@@ -6192,13 +6124,13 @@ window.addEventListener("pageshow",function(){renderTray();});
    document.querySelectorAll("[data-view-btn]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.viewBtn===v?"true":"false")});
    try{var hp=new URLSearchParams(location.hash.replace(/^#/,""));hp.set("view",v);
      history.replaceState(null,"","#"+hp.toString());}catch(e){}
-   if(v==="bidding")loadBids();
+   if(v==="bidding")v="concierge";
    if(v==="concierge"&&window.__chatRefresh)window.__chatRefresh();
   }
  window.__setView=setView;
  document.querySelectorAll("[data-view-btn]").forEach(function(b){b.onclick=function(){setView(b.dataset.viewBtn)}});
  var _iv=new URLSearchParams((window.__initialHash||"").replace(/^#/,"")).get("view");
- if(_iv==="bidding"||_iv==="browse"||_iv==="concierge")setView(_iv);
+ if(_iv==="browse"||_iv==="concierge")setView(_iv);
  else if(window.__initialHash&&(window.__initialHash.indexOf("module=")>=0))setView("browse");
  else setView("concierge");
  var pill=document.getElementById("locPill");
@@ -6208,53 +6140,17 @@ window.addEventListener("pageshow",function(){renderTray();});
    if(sc){try{var a=JSON.parse(localStorage.getItem("dnb-saved")||"[]");
      sc.textContent=Array.isArray(a)?a.length:Object.keys(a).filter(function(k){return a[k]}).length}catch(e){}}}
  window.__syncLocPill=syncPill;syncPill();try{new MutationObserver(syncPill).observe(document.getElementById("locTitle"),{childList:true,characterData:true,subtree:true});}catch(e){} setInterval(syncPill,1500); /* mobile-fix3 immediate */
- /* avatar reflects login state; logged-in goes to My negotiations */
-  function syncAuth(){try{var av=document.querySelector(".avatar"),tok2=localStorage.getItem("dnb-token"),
-   em=localStorage.getItem("dnb-email")||"";
-   if(av&&tok2){av.textContent=(em.trim()[0]||"T").toUpperCase();
-     av.href="negotiate/mine/";av.setAttribute("aria-label","My negotiations");av.title="My negotiations"+(em?" ("+em+")":"");
-     if(em.trim().toLowerCase()==="mohsin.patel@gmail.com"&&!document.getElementById("adminLink")){var al=document.createElement("a");al.id="adminLink";al.href="admin/";al.textContent="Admin";al.style.cssText="font-weight:900;color:#16324f;margin-right:10px;min-height:44px;display:inline-flex;align-items:center";av.parentNode.insertBefore(al,av);}}
-   else if(av){av.textContent="Sign in";av.href="login/?next="+encodeURIComponent("../"+(location.hash||"#view=concierge"));av.title="Sign in";av.setAttribute("aria-label","Sign in");}}catch(e){}}
-  syncAuth();window.addEventListener("pageshow",syncAuth);window.addEventListener("storage",syncAuth); /* mobile-fix3 auth after logout */
- /* account return keeps location + filters: save state, carry hash in next */
- document.addEventListener("click",function(e){
-   var a=e.target.closest('a[href^="login/"],a[href^="negotiate/"]');
-   if(!a)return;
-   try{sessionStorage.setItem("dnb-return-v1",JSON.stringify({hash:location.hash,scrollY:window.scrollY,at:Date.now()}));}catch(x){}
-   if(a.getAttribute("href").indexOf("login/")===0)
-     a.href="login/?next="+encodeURIComponent("../"+(location.hash||"#view=concierge"));
- },true);
  if(pill)pill.onclick=function(){setView("browse");var l=document.querySelector(".locbar");if(l)l.scrollIntoView({behavior:"smooth"})};
  function esc(x){return String(x==null?"":x).replace(/</g,"&lt;")}
- function loadBids(){var box=document.getElementById("bidStatus");var tok=null;
-   try{tok=localStorage.getItem("dnb-token")}catch(e){}
-   if(!tok){box.innerHTML='No account needed to start. Tell us your price — we only ask for your email when you send your request, so dealer offers reach you. <a href="negotiate/" style="font-weight:800;color:#16324f">Tell us your price →</a>';return;}
-   fetch("https://api.dealsnbids.com/mandates/mine",{headers:{"Authorization":"Bearer "+tok}})
-   .then(function(r){return r.json()}).then(function(d){
-     var ms=d.mandates||d||[];
-     if(!ms.length){box.textContent="No negotiations yet. Start one and we'll get to work right away.";return;}
-     var _bw=ms.map(function(m){return m.walk_away}).filter(Boolean)[0];
-     var _bb=ms.map(function(m){return m.best_true}).filter(Boolean).sort(function(a,b){return a-b})[0];
-     var _rw=document.getElementById("rhWalk"),_rb=document.getElementById("rhBest");
-     if(_bw&&_rw){_rw.textContent="$"+Math.round(_bw)+"/mo";_rw.style.color="#fff";}
-     if(_bb&&_rb){_rb.textContent="$"+Math.round(_bb)+"/mo";_rb.style.color="";}
-     box.innerHTML=ms.slice(0,5).map(function(m){
-       return '<div style="border-top:1px solid #e2e8f0;padding:10px 0"><b>'+esc(m.car||m.vehicle||"Negotiation")+'</b> · '+esc(m.status||"open")+
-       (m.walk_away?' · top price $'+Math.round(m.walk_away)+'/mo real cost':'')+
-       (m.best_true?' · best bid $'+Math.round(m.best_true)+'/mo real cost':'')+
-       (m.approved_dealer?' · ✅ '+esc(m.approved_dealer):'')+'</div>'}).join("")+
-       '<p style="color:#64748b;font-size:13.5px">Approve, keep negotiating, or walk away from <a href="negotiate/mine/" style="font-weight:800;color:#16324f">My negotiations</a>.</p>';
-   }).catch(function(){box.textContent="Couldn't load your negotiations right now — open My negotiations to check."});}
  // concierge greeting: no default deals (Timmy 2026-12-12)
- if(window.__conciergeSay&&!window.__chatRestored)window.__conciergeSay("Hey — tell me what you're after: a car, a budget, or a service. I'll find the best real monthly cost near you, money down included, and I can negotiate it down for you.",null);
+ if(window.__conciergeSay&&!window.__chatRestored)window.__conciergeSay("Hey — tell me what you're after: a car, a budget, or a service. I'll find the best real monthly cost near you, money down included.",null);
  var dl=document.getElementById("dayline");
  if(dl)dl.textContent="Today · "+new Date().toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
  var bc=document.getElementById("browseToChat");if(bc)bc.onclick=function(){setView("concierge");var ci=document.getElementById("chatInput");if(ci)ci.focus()};
  var sb=document.getElementById("savedBtn");if(sb)sb.onclick=function(){setView("browse")};
  document.addEventListener("click",function(e){
    var n=e.target.closest("[data-neg]"),sv=e.target.closest("[data-save]"),cp=e.target.closest("[data-compare]");
-   if(n){try{localStorage.setItem("dnb-prefill",JSON.stringify({car:n.dataset.neg,type:"lease"}))}catch(x){}location.href="negotiate/";}
-   if(sv&&!sv.classList.contains("heart")&&!sv.classList.contains("t-save")){try{var a=JSON.parse(localStorage.getItem("dnb-saved")||"[]");if(a.indexOf(sv.dataset.save)<0)a.push(sv.dataset.save);localStorage.setItem("dnb-saved",JSON.stringify(a))}catch(x){}sv.textContent="Saved ✓";sv.classList.add("is-saved");syncPill();}
+      if(sv&&!sv.classList.contains("heart")&&!sv.classList.contains("t-save")){try{var a=JSON.parse(localStorage.getItem("dnb-saved")||"[]");if(a.indexOf(sv.dataset.save)<0)a.push(sv.dataset.save);localStorage.setItem("dnb-saved",JSON.stringify(a))}catch(x){}sv.textContent="Saved ✓";sv.classList.add("is-saved");syncPill();}
    /* compare stays in place (mobile-fix2): tray handler above owns it */
  });
 })();
@@ -6328,16 +6224,15 @@ window.addEventListener("pageshow",function(){renderTray();});
 <div class="dnb-desk-footer">
 <div class="dnb-fgrid">
 <div><span class="wordmark" style="font-size:24px">Deal<span class="dollar">$</span><span class="n-pill">n</span>Bid<span class="dollar">$</span></span>
-<p style="color:#5b6b82;font-size:13.5px;margin-top:10px;max-width:300px;line-height:1.55">Car deals ranked by the real monthly cost. We negotiate for you.</p>
+<p style="color:#5b6b82;font-size:13.5px;margin-top:10px;max-width:300px;line-height:1.55">Authorized dealer specials ranked by the real monthly cost.</p>
 <p style="color:#5b6b82;font-size:13px;margin-top:8px;max-width:320px;line-height:1.55">Authorized dealer specials only, from each dealer's own specials page. No independent shops, nothing copied from other sites. Deals people report online are labeled not checked by us. Tesla and Rivian prices come direct from Tesla and Rivian.</p></div>
 <div><h4>Product</h4><ul>
 <li><button type="button" data-desk-view="concierge" style="background:none;border:0;font:inherit;color:#5b6b82;cursor:pointer;padding:0">Ask us</button></li>
 <li><button type="button" data-desk-view="browse" style="background:none;border:0;font:inherit;color:#5b6b82;cursor:pointer;padding:0">Browse deals</button></li>
-<li><button type="button" data-desk-view="bidding" style="background:none;border:0;font:inherit;color:#5b6b82;cursor:pointer;padding:0">Dealers compete</button></li>
-<li><a href="negotiate/mine/">My negotiations</a></li><li><a href="/total-cost-to-own/">Total cost to own</a></li></ul></div>
+<li><a href="/total-cost-to-own/">Total cost to own</a></li></ul></div>
 <div><h4>Dealers</h4><ul>
 <li><a href="/dealers/">For dealers</a></li>
-<li><a href="negotiate/dealer/">Dealers compete</a></li>
+<li><a href="/dealers/">Dealers</a></li>
 <li><a href="/agents/">Use with AI</a></li>
 <li><a href="https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids">AI tools</a></li>
 </ul></div>

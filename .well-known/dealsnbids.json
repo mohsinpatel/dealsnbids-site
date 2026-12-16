@@ -1,10 +1,7 @@
 {
   "capabilities": [
     "search_deals",
-    "dealer_profiles",
-    "agent_negotiation_handoff",
-    "adf_lead_export_for_winning_dealer",
-    "adf_lead_email_delivery_to_verified_dealer_crm"
+    "dealer_profiles"
   ],
   "data_honesty": {
     "budget_basis": "advertised payment",
@@ -23,11 +20,11 @@
     ],
     "true_cost": "advertised + due/term, only when due known and ($0 due or term stated); otherwise labeled, never estimated"
   },
-  "description": "Chat-first car deals: real dealer lease, finance, and service specials ranked by true cost, with buyer-agent negotiation. Buyer approves the final deal; contact shared only with the winning dealer.",
+  "description": "Authorized dealer lease, finance, and service specials ranked by real monthly cost.",
   "homepage": "https://dealsnbids.com/",
   "llms_txt": "https://dealsnbids.com/llms.txt",
   "mcp": {
-    "auth": "none for read tools; mandate creation requires buyer login on the website",
+    "auth": "none for read tools",
     "endpoint": "https://mcp.dealsnbids.com/mcp",
     "glama_connector": "https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids",
     "protocol_versions": [
@@ -46,20 +43,13 @@
       {
         "description": "Dealer profile: offers summary, top offers, verified-claim status, profile/claim URLs.",
         "name": "get_dealer"
-      },
-      {
-        "description": "Prefilled agent-negotiation URL; buyer must log in and confirm to create a mandate.",
-        "name": "negotiate_link"
       }
     ],
     "transport": "streamable-http"
   },
   "name": "DealsNBids",
   "urls": {
-    "dealer_claim": "https://dealsnbids.com/dealers/",
     "dealer_terms": "https://dealsnbids.com/dealer-terms/",
-    "login": "https://dealsnbids.com/login/",
-    "negotiate": "https://dealsnbids.com/negotiate/",
     "privacy": "https://dealsnbids.com/privacy/",
     "terms": "https://dealsnbids.com/terms/"
   }

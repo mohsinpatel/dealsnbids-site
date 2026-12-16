@@ -1,7 +1,7 @@
 {
   "name": "DealsNBids \u2014 Car Lease, Finance & Service Deals",
   "short_name": "DealsNBids",
-  "description": "Compare lease, finance, cash and service specials from new-car dealers, and we negotiate for you.",
+  "description": "We gather authorized dealer lease, finance, cash and service specials and compare them by real monthly cost, money down included.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
