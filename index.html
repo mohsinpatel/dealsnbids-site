@@ -6228,7 +6228,7 @@ window.addEventListener("pageshow",function(){renderTray();});
  function esc(x){return String(x==null?"":x).replace(/</g,"&lt;")}
  function loadBids(){var box=document.getElementById("bidStatus");var tok=null;
    try{tok=localStorage.getItem("dnb-token")}catch(e){}
-   if(!tok){box.innerHTML='Log in to start a negotiation, so offers and approvals are yours alone. <a href="login/?next="+encodeURIComponent("../"+(location.hash||"#view=bidding"))+"" style="font-weight:800;color:#16324f">Log in / sign up →</a>';return;}
+   if(!tok){box.innerHTML='No account needed to start. Tell us your price — we only ask for your email when you send your request, so dealer offers reach you. <a href="negotiate/" style="font-weight:800;color:#16324f">Tell us your price →</a>';return;}
    fetch("https://api.dealsnbids.com/mandates/mine",{headers:{"Authorization":"Bearer "+tok}})
    .then(function(r){return r.json()}).then(function(d){
      var ms=d.mandates||d||[];

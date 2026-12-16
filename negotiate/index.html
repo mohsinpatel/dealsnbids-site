@@ -121,7 +121,7 @@ body{font-family:Nunito,system-ui,-apple-system,sans-serif;background:#EEF1F5;co
 <label>Car (brand + model)</label>
 <input id="car" value="Toyota Tacoma" autocomplete="off">
 <div class="row">
-<div><label id="targetLabel">Most you'll pay per month (real cost)</label><input id="target" type="number" value="400" min="50"></div>
+<div><label id="targetLabel">Most you'll pay per month (money down included)</label><input id="target" type="number" value="400" min="50"></div>
 <div><label id="downLabel">Max down $</label><input id="down" type="number" value="2000" min="0"></div>
 </div>
 <div class="row">
@@ -132,6 +132,19 @@ body{font-family:Nunito,system-ui,-apple-system,sans-serif;background:#EEF1F5;co
 <label>Negotiation style</label>
 <div class="chips" id="style"><button class="chip on" type="button">Push hard</button><button class="chip" type="button">Balanced</button><button class="chip" type="button">Fastest deal</button></div>
 <button class="cta" id="go">Start negotiating →</button>
+<div id="emailStep" hidden style="margin-top:16px;border-top:1px solid #dbe4ef;padding-top:6px">
+<label for="buyerEmail">Your email — where dealer offers go</label>
+<input id="buyerEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<p class="privacy" style="text-align:left;margin:8px 0 0">No password needed. We'll email you a 6-digit code to confirm it's you, then send your request. Dealers never see your email unless you approve a deal.</p>
+<button class="cta" id="sendCode" type="button" style="margin-top:12px">Email me a code →</button>
+<div id="codeRow" hidden>
+<label for="buyerCode">6-digit code from your email</label>
+<input id="buyerCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+<button class="cta" id="verifyCode" type="button" style="margin-top:12px">Confirm and send my request →</button>
+</div>
+<p class="privacy" id="emailMsg" role="status" style="text-align:left;margin:10px 0 0"></p>
+<p class="privacy" style="text-align:left;margin:8px 0 0">Already have an account? <a href="../login/?next=../negotiate/" style="font-weight:800">Log in instead</a></p>
+</div>
 <p class="privacy">🔒 We never accept above your limit or share your contact info. You always approve the final deal.</p>
 </div>
 <div id="thread" aria-live="polite"></div>
@@ -150,21 +163,11 @@ if(_prefill.car)document.getElementById("car").value=String(_prefill.car).slice(
 if(_prefill.budget)document.getElementById("target").value=Math.max(0,parseInt(_prefill.budget)||0);
 if(_prefill.zip)document.getElementById("zip").value=String(_prefill.zip).slice(0,5);
 if(_prefill.type)document.querySelectorAll("#mtype .chip").forEach(function(c){if(c.dataset.t===_prefill.type)c.click()});
-if(!localStorage.getItem("dnb-token")){
-  var _car=document.getElementById("car").value.trim();
-  var _b=document.createElement("div");_b.id="loginDealBanner";
-  _b.style.cssText="background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;padding:14px 16px;margin:0 0 14px;font-weight:700;line-height:1.5";
-  _b.innerHTML="Log in to negotiate for <b></b> — we'll keep this deal ready for you. "+
-    '<a style="font-weight:900" href="../login/?next='+encodeURIComponent("../negotiate/"+location.search)+'">Log in / sign up \u2192</a>';
-  _b.querySelector("b").textContent=_car||"this car";
-  var _card=document.getElementById("mandate");_card.parentNode.insertBefore(_b,_card);
-  document.getElementById("go").textContent="Log in to start negotiating \u2192";
-}
 function authH(){return{"Content-Type":"application/json","Authorization":"Bearer "+localStorage.getItem("dnb-token")}}
 var style="Push hard";var mtype="lease";
 document.querySelectorAll("#mtype .chip").forEach(function(c){c.onclick=function(){document.querySelectorAll("#mtype .chip").forEach(function(x){x.classList.remove("on")});c.classList.add("on");mtype=c.dataset.t;
    document.querySelector('label[for="target"], #mandate label:nth-of-type(3)');
-   var tl=document.getElementById("targetLabel");if(tl)tl.textContent=mtype==="cash"?"Max out-the-door price $":mtype==="service"?"Max price $":"Most you'll pay per month (real cost)";
+   var tl=document.getElementById("targetLabel");if(tl)tl.textContent=mtype==="cash"?"Max out-the-door price $":mtype==="service"?"Max price $":"Most you'll pay per month (money down included)";
    var dl=document.getElementById("downLabel");if(dl)dl.textContent=mtype==="cash"?"Trade-in value $":"Max down $";
   };});
 document.querySelectorAll("#style .chip").forEach(function(c){c.onclick=function(){
@@ -191,9 +194,52 @@ async function loadSpecials(){
   }
   return all;
 }
-document.getElementById("go").onclick=async function(){
-  if(!localStorage.getItem("dnb-token")){try{localStorage.setItem("dnb-prefill",JSON.stringify({car:document.getElementById("car").value.trim(),type:mtype,budget:document.getElementById("target").value,zip:document.getElementById("zip").value}))}catch(e){}
-    location.href="../login/?next="+encodeURIComponent("../negotiate/"+location.search);return;}
+/* No sign-in gate: build the request first, ask email only at submit.
+   Email code confirms the buyer, creates/links their account, and is
+   where dealer offers are sent. Request is preserved across the step. */
+function saveRequest(){try{localStorage.setItem("dnb-pending-request",JSON.stringify({car:document.getElementById("car").value.trim(),type:mtype,target:document.getElementById("target").value,down:document.getElementById("down").value,zip:document.getElementById("zip").value,radius:document.getElementById("radius").value,deadline:document.getElementById("deadline").value,style:style,email:document.getElementById("buyerEmail").value.trim()}))}catch(e){}}
+try{var _pend=JSON.parse(localStorage.getItem("dnb-pending-request")||"null");
+ if(_pend&&!_q0.get("car")){if(_pend.car)document.getElementById("car").value=String(_pend.car).slice(0,120);
+  if(_pend.target)document.getElementById("target").value=_pend.target;
+  if(_pend.down!=null)document.getElementById("down").value=_pend.down;
+  if(_pend.zip)document.getElementById("zip").value=String(_pend.zip).slice(0,5);
+  if(_pend.email)document.getElementById("buyerEmail").value=String(_pend.email).slice(0,120);
+  if(_pend.type)document.querySelectorAll("#mtype .chip").forEach(function(c){if(c.dataset.t===_pend.type)c.click()});}}catch(e){}
+function emailMsg(t){document.getElementById("emailMsg").textContent=t||""}
+document.getElementById("go").onclick=function(){
+  saveRequest();
+  if(localStorage.getItem("dnb-token")){startNegotiation();return;}
+  var step=document.getElementById("emailStep");step.hidden=false;
+  emailMsg("One last step — your email, so dealer offers reach you and nobody else can approve your deal.");
+  step.scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("buyerEmail").focus();
+};
+document.getElementById("sendCode").onclick=async function(){
+  var em=document.getElementById("buyerEmail").value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){emailMsg("Please enter a valid email address.");return;}
+  saveRequest();this.disabled=true;emailMsg("Sending your code…");
+  try{var r=await fetch("https://api.dealsnbids.com/auth/otp/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em})});
+    var d=await r.json().catch(function(){return{}});
+    if(!r.ok){emailMsg(d.error||"Couldn't send the code — try again in a minute.");this.disabled=false;return;}
+    document.getElementById("codeRow").hidden=false;
+    emailMsg("Code sent to "+em+". It expires in 10 minutes.");
+    document.getElementById("buyerCode").focus();
+  }catch(e){emailMsg("Couldn't reach our server — check your connection and try again.");this.disabled=false;}
+};
+document.getElementById("verifyCode").onclick=async function(){
+  var em=document.getElementById("buyerEmail").value.trim().toLowerCase();
+  var code=document.getElementById("buyerCode").value.trim();
+  if(!/^\d{6}$/.test(code)){emailMsg("Enter the 6-digit code from your email.");return;}
+  this.disabled=true;emailMsg("Confirming…");
+  try{var r=await fetch("https://api.dealsnbids.com/auth/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,code:code,role:"buyer"})});
+    var d=await r.json().catch(function(){return{}});
+    if(!r.ok||!d.token){emailMsg(d.error||"That code didn't work — try again.");this.disabled=false;return;}
+    localStorage.setItem("dnb-token",d.token);localStorage.setItem("dnb-email",d.email||em);localStorage.setItem("dnb-role",d.role||"buyer");
+    document.getElementById("emailStep").hidden=true;emailMsg("");
+    startNegotiation();
+  }catch(e){emailMsg("Couldn't reach our server — try again.");this.disabled=false;}
+};
+async function startNegotiation(){
   var car=document.getElementById("car").value.trim();
   var target=parseFloat(document.getElementById("target").value)||400;
   var down=parseFloat(document.getElementById("down").value)||0;
@@ -232,7 +278,7 @@ document.getElementById("go").onclick=async function(){
   window._mandateId=null;
   try{var mr=await (await fetch("https://api.dealsnbids.com/mandates",{method:"POST",headers:authH(),
     body:JSON.stringify({car:car,target_true:target,max_down:down,zip:zip,lat:center&&center.lat,lng:center&&center.lng,radius_mi:radius,style:style,deadline:document.getElementById("deadline").value})})).json();
-    window._mandateId=mr.id;
+    window._mandateId=mr.id;try{localStorage.removeItem("dnb-pending-request")}catch(e){}
     if(mr.auto_bids)sys("⚡ "+mr.auto_bids+" dealer(s) offered their lowest price right away");
   }catch(e){}
   if(!dealers.length){
@@ -262,7 +308,7 @@ document.getElementById("go").onclick=async function(){
     var d=dealers[di];
     var dEff=d.eff!==null?d.eff:d.est;
     var dFloor=Math.round(dEff*(style==="Push hard"?0.93:style==="Balanced"?0.96:0.98));
-    msg(d.r.dealer_name+(d.dist!=null?" · "+d.dist+" mi":""),"Published: $"+fmt(d.pay)+"/mo advertised"+(d.due!==null?", $"+fmt(d.due)+" due":", due not stated")+(d.term?", "+d.term+" months":" (term not stated)")+(d.eff!==null?" (<b>$"+fmt(d.eff)+" true</b>)":"")+".",true);
+    msg(d.r.dealer_name+(d.dist!=null?" · "+d.dist+" mi":""),"Published: $"+fmt(d.pay)+"/mo advertised"+(d.due!==null?", $"+fmt(d.due)+" due":", due not stated")+(d.term?", "+d.term+" months":" (term not stated)")+(d.eff!==null?" (<b>$"+fmt(d.eff)+"/mo real cost</b>)":"")+".",true);
     await wait(500);
     msg("DealsNBids","Another dealer is at <b>$"+fmt(finalEff)+"/mo real cost</b>. Beat it and my buyer signs with you instead.");
     await wait(600);
@@ -270,7 +316,7 @@ document.getElementById("go").onclick=async function(){
       msg(d.r.dealer_name,"We can do <b>$"+fmt(dFloor)+"/mo real cost</b>.",true);
       best=d;finalEff=dFloor;finalDue=Math.min(d.due||0,down||d.due||0);finalPay=Math.max(50,Math.round(finalEff-finalDue/(d.term||36)));finalEff=Math.round(finalPay+finalDue/(d.term||36));
     } else {
-      msg(d.r.dealer_name,"Best we can do is $"+fmt(dFloor)+" true — can't beat that.",true);
+      msg(d.r.dealer_name,"Best we can do is $"+fmt(dFloor)+"/mo real cost — can't beat that.",true);
     }
     await wait(400);
   }
@@ -282,7 +328,7 @@ document.getElementById("go").onclick=async function(){
     +'<button id="approve">Approve &amp; lock it in</button></div>');
   document.getElementById("approve").onclick=function(){
     this.outerHTML='<div style="margin-top:12px"><label style="margin-top:0">Your name</label><input id="cname" autocomplete="name">'
-    +'<label>Email</label><input id="cemail" type="email" autocomplete="email">'
+    +'<label>Email</label><input id="cemail" type="email" autocomplete="email" value="'+esc(localStorage.getItem("dnb-email")||"")+'">'
     +'<label>Phone</label><input id="cphone" type="tel" autocomplete="tel">'
     +'<button id="sendContact" style="background:#15803d;color:#fff;border:0;border-radius:11px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px;width:100%">Share with '+esc(best.r.dealer_name)+' only</button></div>';
     document.getElementById("sendContact").onclick=async function(){
