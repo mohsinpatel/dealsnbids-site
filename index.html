@@ -2007,6 +2007,13 @@ table.results thead th:first-child{z-index:7}
 }
 </style>
 
+<style id="logo-final">/* final logo 2026-12-16: lowercase specialsonly. same size/baseline, thin green dollar stem through first s, only. green, $ favicon kept */
+.wordmark,header a:has(.wm-s){line-height:1}
+.wm-s{position:relative;display:inline-block}
+.wm-s::after{content:"";position:absolute;left:50%;top:.24em;bottom:.14em;width:.075em;min-width:1.5px;background:var(--wm-green,#2ecc71);transform:translateX(-50%);border-radius:2px}
+.wm-only{color:var(--wm-green,#2ecc71)}
+@media(min-width:1024px){.topbar .wordmark,.dnb-desk-footer .wordmark{--wm-green:#1a9e54}}
+</style>
 </head>
 <body data-view="concierge">
 <h1 class="vh">SpecialsOnly — car lease deals, finance specials and service coupons from new-car dealers near you</h1>
@@ -2014,7 +2021,7 @@ table.results thead th:first-child{z-index:7}
 
 <header class="topbar"><div class="topbar-in">
 <div class="top-row">
-<a class="wordmark" href="./" style="text-decoration:none" aria-label="SpecialsOnly home">Specials<span class="n-pill">Only</span></a>
+<a class="wordmark" href="./" style="text-decoration:none" aria-label="SpecialsOnly home"><span class="wm-s">s</span>pecials<span class="wm-only">only.</span></a>
 <nav class="dnb-desk-nav" aria-label="Desktop">
 <button type="button" data-desk-type="lease">Lease</button>
 <button type="button" data-desk-type="finance">Finance</button>
@@ -6221,7 +6228,7 @@ window.addEventListener("pageshow",function(){renderTray();});
 </script>
 <div class="dnb-desk-footer">
 <div class="dnb-fgrid">
-<div><span class="wordmark" style="font-size:24px">Specials<span class="n-pill">Only</span></span>
+<div><span class="wordmark" style="font-size:24px"><span class="wm-s">s</span>pecials<span class="wm-only">only.</span></span>
 <p style="color:#5b6b82;font-size:13.5px;margin-top:10px;max-width:300px;line-height:1.55">Authorized dealer specials ranked by the real monthly cost.</p>
 <p style="color:#5b6b82;font-size:13px;margin-top:8px;max-width:320px;line-height:1.55">Authorized dealer specials only, from each dealer's own specials page. No independent shops, nothing copied from other sites. Deals people report online are labeled not checked by us. Tesla and Rivian prices come direct from Tesla and Rivian.</p></div>
 <div><h4>Product</h4><ul>
