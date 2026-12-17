@@ -21,8 +21,8 @@
     "true_cost": "advertised + due/term, only when due known and ($0 due or term stated); otherwise labeled, never estimated"
   },
   "description": "Authorized dealer lease, finance, and service specials ranked by real monthly cost.",
-  "homepage": "https://dealsnbids.com/",
-  "llms_txt": "https://dealsnbids.com/llms.txt",
+  "homepage": "https://specialsonly.com/",
+  "llms_txt": "https://specialsonly.com/llms.txt",
   "mcp": {
     "auth": "none for read tools",
     "endpoint": "https://mcp.dealsnbids.com/mcp",
@@ -49,7 +49,7 @@
   },
   "name": "SpecialsOnly",
   "urls": {
-    "privacy": "https://dealsnbids.com/privacy/",
-    "terms": "https://dealsnbids.com/terms/"
+    "privacy": "https://specialsonly.com/privacy/",
+    "terms": "https://specialsonly.com/terms/"
   }
 }

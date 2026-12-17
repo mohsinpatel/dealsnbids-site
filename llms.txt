@@ -17,7 +17,7 @@ SpecialsOnly runs a Model Context Protocol server (streamable HTTP, JSON-RPC 2.0
 - Official MCP Registry: `com.dealsnbids/dealsnbids`
   (https://registry.modelcontextprotocol.io/v0.1/servers?search=com.dealsnbids%2Fdealsnbids)
 - Glama connector: https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids
-- Machine-readable profile: https://dealsnbids.com/.well-known/dealsnbids.json
+- Machine-readable profile: https://specialsonly.com/.well-known/dealsnbids.json
 - Tools:
   - `search_deals` — search live dealer specials by query, type
     (lease/finance/service), brand, max advertised monthly payment, and
@@ -52,10 +52,10 @@ Example:
 
 ## Key URLs
 
-- Home / specials chat: https://dealsnbids.com/
-- Browse deals: https://dealsnbids.com/#view=browse
-- Total cost to own (payment + insurance + fuel/charging + maintenance/tires, estimated ranges, methodology): https://dealsnbids.com/total-cost-to-own/
-- Use with your AI agent (connect prompts): https://dealsnbids.com/agents/
-- Privacy: https://dealsnbids.com/privacy/
-- Terms: https://dealsnbids.com/terms/
+- Home / specials chat: https://specialsonly.com/
+- Browse deals: https://specialsonly.com/#view=browse
+- Total cost to own (payment + insurance + fuel/charging + maintenance/tires, estimated ranges, methodology): https://specialsonly.com/total-cost-to-own/
+- Use with your AI agent (connect prompts): https://specialsonly.com/agents/
+- Privacy: https://specialsonly.com/privacy/
+- Terms: https://specialsonly.com/terms/
 

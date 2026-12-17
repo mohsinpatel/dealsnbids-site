@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dealsnbids.com/sitemap.xml
+Sitemap: https://specialsonly.com/sitemap.xml
