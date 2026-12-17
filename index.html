@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2316324f%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2747%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%234ade80%27%20text-anchor%3D%27middle%27%3E%24%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>SpecialsOnly — Car Lease, Finance &amp; Service Specials Near You</title>
-<meta name="description" content="Compare new-car dealer specials across America in one place: lease deals under $300/mo, $0-down leases, 0% APR finance offers and service coupons. Thousands of specials tracked, with thousands of dealerships tracked in California, Texas, Florida, New York and Pennsylvania live now, expanding nationwide. Search by distance, city, brand and price.">
+<meta name="description" content="Compare new-car dealer specials across America in one place: lease deals under $300/mo, $0-down leases, 0% APR finance offers and service coupons. Thousands of specials tracked, with thousands of dealers in California, Texas, Florida, New York and Pennsylvania live now, expanding nationwide. Search by distance, city, brand and price.">
 <link rel="canonical" href="https://specialsonly.com/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="SpecialsOnly">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="SpecialsOnly — Tell us the car you want. We find the best dealer special.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://specialsonly.com/og-image.png">
-<meta property="og:description" content="Dealer lease, $0-down lease, 0% APR finance and service specials searchable by distance — thousands of specials tracked, with thousands of dealerships tracked in California, Texas, Florida, New York and Pennsylvania live now, expanding nationwide.">
+<meta property="og:description" content="Dealer lease, $0-down lease, 0% APR finance and service specials searchable by distance — thousands of specials tracked, with thousands of dealers in California, Texas, Florida, New York and Pennsylvania live now, expanding nationwide.">
 <meta property="og:url" content="https://specialsonly.com/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="SpecialsOnly — Car Lease, Finance &amp; Service Specials Near You">
@@ -2097,7 +2097,83 @@ body[data-view="concierge"] #view-chat{display:block}
 }
 @media(min-width:1024px) and (max-width:1180px){.dnb-hero-left h2{font-size:19px}}
 </style>
-</head>
+<style id="shop-polish">/* 2026-12-17 Timmy: CarMax-inspired polish (inspiration only, no copied assets/copy).
+   Borrowed principles: calm white space, one primary action, scannable tiles with
+   price first, category entry points, active-filter pills, one-line trust promise,
+   consistent radius/shadow/focus. Brand/intent/share/chat preserved. */
+body{background:#f6f7f9}
+.topbar{box-shadow:0 1px 0 rgba(11,31,58,.06),0 10px 30px rgba(11,31,58,.06)}
+.tabs .tab{border-radius:999px}
+.loc-pill,.saved-btn{border-radius:999px}
+body[data-view="concierge"] .chat-shell{background:#fff;border:1px solid #e3e8f0;border-radius:24px;padding:16px 18px 8px;box-shadow:0 20px 50px rgba(11,31,58,.08)}
+.bubble{border-radius:18px;box-shadow:0 1px 2px rgba(11,31,58,.05)}
+.chat-shell .chip{background:#fff;border:1.5px solid #d7e0ec;color:#16324f;font-weight:800;border-radius:999px;box-shadow:0 1px 2px rgba(11,31,58,.04);transition:border-color .15s,transform .15s,box-shadow .15s}
+.chat-shell .chip:hover{border-color:#1a9e54;transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,31,58,.08)}
+.composer-in{border:1.5px solid #d7e0ec;border-radius:999px;box-shadow:0 10px 28px rgba(11,31,58,.10);background:#fff}
+.composer-in:focus-within{border-color:#1a9e54;box-shadow:0 0 0 4px rgba(26,158,84,.14),0 10px 28px rgba(11,31,58,.10)}
+.send-btn{box-shadow:0 6px 16px rgba(26,158,84,.28)}
+.trust-strip{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:860px;margin:12px auto 0;padding:0 4px}
+.trust-strip span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e3e8f0;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;color:#41546e}
+.trust-strip b{color:#147a40}
+.dnb-snapshot{border-radius:20px;box-shadow:0 12px 32px rgba(11,31,58,.06)}
+.dnb-card{border-radius:20px;box-shadow:0 8px 24px rgba(11,31,58,.05);transition:transform .15s,box-shadow .15s}
+.dnb-card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(11,31,58,.09)}
+.dnb-sec h2{letter-spacing:-.025em}
+.modules-section{border-radius:20px;box-shadow:0 12px 32px rgba(11,31,58,.06)}
+.module{border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(11,31,58,.04)}
+.module:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,31,58,.10)}
+.primary-filters{border-radius:20px;border:1px solid #e3e8f0;box-shadow:0 8px 24px rgba(11,31,58,.05);margin-top:14px}
+.field select,.field input[type="text"],.field input[type="number"]{border-radius:12px;min-height:48px}
+.tool-btn{border-radius:999px;min-height:48px;font-weight:800}
+.results-head h2{letter-spacing:-.02em}
+#chips .chip{background:#16324f;border-color:#16324f;color:#fff;font-weight:800;padding-left:13px}
+#chips .chip button{background:rgba(255,255,255,.16);color:#fff}
+#chips .chip button:hover{background:#1a9e54;color:#fff}
+.layout-seg{border-radius:999px;padding:3px}
+.layout-seg button{border-radius:999px;min-height:38px}
+.ghost-btn{border-radius:999px;font-weight:800}
+.grid{gap:14px}
+.card{border-radius:18px;padding:16px;gap:7px;border-color:#e3e8f0;box-shadow:0 2px 8px rgba(11,31,58,.05)}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(11,31,58,.11);border-color:#c9d6e6}
+.card .price{font-size:28px;letter-spacing:-.03em}
+.card h3{font-size:16px;font-weight:800;color:#0B1F3A}
+.badge{font-weight:900;letter-spacing:.02em;padding:3px 9px}
+.pill{border-radius:999px;padding:3px 9px;background:#f6f8fb}
+.card-foot{padding-top:11px}
+.card-foot .btn,.card-foot .source{min-height:42px;border-radius:999px;padding:8px 14px;font-weight:800}
+.deal-card,.chat-deal{border-radius:18px;box-shadow:0 8px 24px rgba(11,31,58,.06)}
+.truecost .amt{letter-spacing:-.03em}
+.catch{border-radius:12px}
+.empty{border-radius:20px}
+.more-btn{border-radius:999px;min-height:48px;padding:12px 26px;font-weight:900;box-shadow:0 10px 24px rgba(11,31,58,.12)}
+:focus-visible{outline:3px solid rgba(26,158,84,.45);outline-offset:2px}
+@media(max-width:1023px){
+ body[data-view="concierge"] .chat-shell{border-radius:20px;padding:12px 12px 4px;margin:0 -2px}
+ .trust-strip{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ .trust-strip::-webkit-scrollbar{display:none}
+ .trust-strip span{flex:none}
+ .card{padding:14px}
+ .grid{gap:12px}
+}
+@media(max-width:600px){
+ .dnb-thread-head b{font-size:16px}
+ .chat-shell .chip{min-height:40px}
+ .module{padding:12px}
+ .primary-filters{border-radius:16px}
+}
+</style>
+<style id="declutter">/* ruthless simplification: long copy behind details, whitespace first */
+.more-about{max-width:860px;margin:28px auto 8px;background:#fff;border:1px solid #e3e8f0;border-radius:20px;padding:6px 20px;box-shadow:0 8px 24px rgba(11,31,58,.05)}
+.more-about>summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:900;color:#0B1F3A;font-size:16px}
+.more-about>summary::-webkit-details-marker{display:none}
+.more-about>summary::after{content:"＋";color:#147a40;font-size:20px}
+.more-about[open]>summary::after{content:"−"}
+.dnb-snapshot{margin-top:28px}
+.dnb-sec{padding:36px 0}
+.seo{max-width:860px}
+.seo p,.seo li{color:#5b6b82}
+@media(max-width:1023px){.more-about{margin:20px 0 4px;padding:4px 14px}.dnb-desk-home{display:none}}
+</style></head>
 <body data-view="concierge">
 <h1 class="vh">SpecialsOnly — car lease deals, finance specials and service coupons from new-car dealers near you</h1>
 
@@ -2123,17 +2199,17 @@ body[data-view="concierge"] #view-chat{display:block}
 <main class="wrap">
 <section class="view active" id="view-chat" aria-label="Tell us the deal you want"><div class="dnb-hero-left">
 <span class="dnb-eyebrow"><span class="dnb-dot"></span> <span data-count="specials">8,363</span> live specials · updated daily</span>
-<h2>Tell us the car you want. We find the best dealer special — <span class="g">ranked by real monthly cost.</span></h2>
-<p class="dnb-lede">We gather lease, finance and service specials from dealer websites — <span data-count="specials">8,363</span> specials tracked, with <span data-count="dealers">5,392</span> dealerships tracked in CA, TX, FL, NY and PA, expanding nationwide — and organize and compare them fairly by the real monthly cost, money down included.</p>
+<h2>Tell us the car. <span class="g">Ranked by real monthly cost.</span></h2>
+<p class="dnb-lede">We gather lease, finance and service specials from dealer websites — <span data-count="specials">8,363</span> specials tracked, with <span data-count="dealers">5,392</span> dealers in CA, TX, FL, NY and PA, expanding nationwide — and organize and compare them fairly by the real monthly cost, money down included.</p>
 <p class="dnb-trust"><b>Authorized dealer specials only.</b> Every offer comes from a dealer's own specials page — no independent shops, nothing copied from other sites. Deals people report online are labeled as not checked by us. Tesla and Rivian prices come direct from Tesla and Rivian.</p>
 <div class="dnb-hero-slot" id="dnbHeroSlot"></div>
 <div class="dnb-hero-stats">
-<div><b><span data-count="dealers">5,392</span></b><span>dealerships tracked</span></div>
+<div><b><span data-count="dealers">5,392</span></b><span>dealers</span></div>
 <div><b>5 states</b><span>CA · TX · FL · NY · PA</span></div>
 <div><b>Specials only</b><span>authorized dealer offers</span></div>
 </div>
 </div><div class="chat-shell"><div class="dnb-thread-head"><b>Ask us</b><span class="chat-head-actions" id="chatHeadActions"><span class="dnb-live"><span class="dnb-dot"></span> LIVE</span><button class="new-chat-btn" id="newChatBtn" type="button" aria-label="Start a new chat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button></span><span class="new-chat-confirm" id="newChatConfirm" hidden role="group" aria-label="Confirm clearing this chat"><span>Clear this chat?</span><button class="new-chat-yes" id="newChatYes" type="button">Clear</button><button class="new-chat-no" id="newChatNo" type="button">Keep</button></span></div>
-<p class="dnb-trust-m"><b>Authorized dealer specials only</b> · from dealers' own pages · online-reported deals labeled not checked</p>
+
 <div class="thread" id="thread"><div class="dayline" id="dayline">Today</div></div>
 <div class="chips" id="chipRow">
 <button class="chip" type="button" data-chat="find cheapest ev deals">Cheapest EV leases</button>
@@ -2145,16 +2221,16 @@ body[data-view="concierge"] #view-chat{display:block}
 <input id="chatInput" type="text" placeholder="Ask for a car or budget…" autocomplete="off" enterkeyhint="go" aria-label="Tell us what you want">
 <button class="send-btn" type="submit" aria-label="Send message"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>
 </form><div class="composer-note">We rank by the real monthly cost, money down included, and show the catch on every deal.</div></div>
-</div></section>
+</div><div class="trust-strip" aria-label="Why SpecialsOnly"><span><b>✓</b> Authorized dealer specials only</span><span><b>✓</b> Real monthly cost, money down included</span><span><b>✓</b> The catch in plain words</span></div></section>
 <div class="dnb-desk-home" aria-label="About SpecialsOnly">
 <div class="dnb-snapshot">
-<div><b><span data-count="specials">8,363</span></b><span>live specials tracked</span></div>
-<div><b><span data-count="dealers">5,392</span></b><span>dealerships tracked</span></div>
-<div><b>Real cost</b><span>monthly price + money down, spread out</span></div>
-<div><b><span data-count="community">155</span></b><span>community deals, past 30 days</span></div>
+<div><b><span data-count="specials">8,363</span></b><span>specials</span></div>
+<div><b><span data-count="dealers">5,392</span></b><span>dealers</span></div>
+<div><b>Real cost</b><span>money down included</span></div>
+<div><b><span data-count="community">155</span></b><span>community deals</span></div>
 <div><b>5 states</b><span>CA · TX · FL · NY · PA</span></div>
 </div>
-<section class="dnb-sec"><div class="dnb-split">
+<details class="more-about"><summary>How SpecialsOnly works</summary><section class="dnb-sec"><div class="dnb-split">
 <div><span class="dnb-kicker">The real monthly cost</span>
 <h2>The price in the ad is the teaser. We rank by what you'd really pay.</h2>
 <p class="dnb-sec-lede">A $199/mo lease with $2,199 due when you sign is not cheaper than $260/mo with nothing down. We show the real monthly cost — that's the monthly price plus the money down spread over the lease. If the ad also asks for either number, we say so instead of guessing.</p>
@@ -2180,10 +2256,10 @@ Us: “Best real cost is $378/mo, money down included.”
 
 <span class="c">→ real monthly cost · catch in plain words</span></div></div></section>
 <div class="dnb-cta"><div><h2>Find your next dealer special.</h2><p>Free. Ranked by real monthly cost, money down included.</p></div>
-<button type="button" data-desk-focus="1">Start chatting →</button></div>
+<button type="button" data-desk-focus="1">Start chatting →</button></div></details>
 </div>
 <div class="browse-only">
-<div class="browse-head"><div><h2>Browse all deals</h2><p id="browseSub">All 5 states (CA, TX, FL, NY, PA) · sorted by lowest real cost</p></div>
+<div class="browse-head"><div><h2>Browse all deals</h2><p id="browseSub">CA · TX · FL · NY · PA · lowest real cost first</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="seg" role="group" aria-label="Special type">
 <button type="button" data-type="lease" aria-pressed="true">Lease</button><button type="button" data-type="finance" aria-pressed="false">Finance</button><button type="button" data-type="service" aria-pressed="false">Service</button></div>
 <button class="btn btn-primary" type="button" id="browseToChat">Ask us instead</button></div></div>
@@ -3553,7 +3629,7 @@ function kbLookup(text){
    if(inp){inp.value="";inp.placeholder="Ask for a car or budget\u2026";}
    var chips=el("chipRow");if(chips)chips.scrollLeft=0;
    document.querySelectorAll(".chat-shell .chip,#chipRow .chip").forEach(function(b){b.disabled=false});
-   say("Hey \u2014 tell me what you're after: a car, a budget, or a service. I'll find the best real monthly cost near you, money down included.",null);
+   say("Hey \u2014 tell me what you're after: a car, budget, or service.",null);
    try{if(window.__trackUsage)window.__trackUsage("chat_new",{});}catch(e){}
    try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){}
    if(inp&&window.matchMedia&&window.matchMedia("(pointer:fine)").matches)
@@ -3936,7 +4012,7 @@ function kbLookup(text){
 
 <section class="seo wrap browse-only" aria-label="About SpecialsOnly">
   <h2>Car lease, finance and service specials near you — all in one place</h2>
-  <p>SpecialsOnly compares <strong>new-car dealer specials in CA, TX, FL, NY and PA</strong> so you don't have to visit dozens of dealer websites. Search lease deals, finance offers and service coupons near you, ranked by real monthly cost, money down included and distance. California, Texas, Florida, New York and Pennsylvania are live now with <span data-count="specials">8,363</span> specials tracked and <span data-count="dealers">5,392</span> dealerships tracked, with more states rolling out.</p>
+  <p>SpecialsOnly compares <strong>new-car dealer specials in CA, TX, FL, NY and PA</strong> so you don't have to visit dozens of dealer websites. Search lease deals, finance offers and service coupons near you, ranked by real monthly cost, money down included and distance. California, Texas, Florida, New York and Pennsylvania are live now with <span data-count="specials">8,363</span> specials tracked and <span data-count="dealers">5,392</span> dealers, with more states rolling out.</p>
   <h3>Popular ways to save</h3>
   <ul>
     <li><a href="#type=lease&amp;module=lease-under-300">Lease deals under $300/month</a> near you</li>
@@ -5571,7 +5647,7 @@ function renderBest(){
 }
 function render(){
   var bs=$("browseSub");
-  if(bs)bs.textContent=(radiusActive()?"Specials near you":"All 5 states (CA, TX, FL, NY, PA)")+" · sorted by "+({ "true-asc":"lowest real cost (offers with an end date first)","price-asc":"lowest price in the ad","price-desc":"highest price in the ad",nearest:"nearest first",featured:"expiring soonest","exp-asc":"ending soonest","dealer-az":"dealer A–Z","city-az":"city A–Z"}[els.sort.value]||"lowest real cost");
+  if(bs)bs.textContent=(radiusActive()?"Specials near you":"CA · TX · FL · NY · PA")+" · sorted by "+({ "true-asc":"lowest real cost","price-asc":"lowest price in the ad","price-desc":"highest price in the ad",nearest:"nearest first",featured:"expiring soonest","exp-asc":"ending soonest","dealer-az":"dealer A–Z","city-az":"city A–Z"}[els.sort.value]||"lowest real cost");
   var toks=tokens();
   var list=sortSpecials(specials.filter(function(s){return specialMatches(s,toks,false);}));
   var totalSpecials=list.length;
@@ -6067,8 +6143,8 @@ function updateSiteCounts(failedCount){
   document.querySelectorAll('[data-count="dealers"]').forEach(function(el){ el.textContent=fmtNum(dealerCount); });
   function fillCounts(txt){
     return String(txt||"")
-      .replace(/thousands of specials tracked, with thousands of dealerships tracked/i,fmtNum(live)+" specials tracked, with "+fmtNum(dealerCount)+" dealerships tracked")
-      .replace(/[\d,]+ specials tracked, with [\d,]+ dealerships tracked/,fmtNum(live)+" specials tracked, with "+fmtNum(dealerCount)+" dealerships tracked");
+      .replace(/thousands of specials tracked, with thousands of dealers/i,fmtNum(live)+" specials tracked, with "+fmtNum(dealerCount)+" dealers")
+      .replace(/[\d,]+ specials tracked, with [\d,]+ dealers/,fmtNum(live)+" specials tracked, with "+fmtNum(dealerCount)+" dealers");
   }
   document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')
     .forEach(function(m){ m.setAttribute("content",fillCounts(m.getAttribute("content"))); });
@@ -6485,7 +6561,7 @@ window.addEventListener("pageshow",function(){renderTray();});
  if(pill)pill.onclick=function(){setView("browse");var l=document.querySelector(".locbar");if(l)l.scrollIntoView({behavior:"smooth"})};
  function esc(x){return String(x==null?"":x).replace(/</g,"&lt;")}
  // concierge greeting: no default deals (Timmy 2026-12-12)
- if(window.__conciergeSay&&!window.__chatRestored)window.__conciergeSay("Hey — tell me what you're after: a car, a budget, or a service. I'll find the best real monthly cost near you, money down included.",null);
+ if(window.__conciergeSay&&!window.__chatRestored)window.__conciergeSay("Hey — tell me what you're after: a car, budget, or service.",null);
  var dl=document.getElementById("dayline");
  if(dl)dl.textContent="Today · "+new Date().toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
  var bc=document.getElementById("browseToChat");if(bc)bc.onclick=function(){setView("concierge");var ci=document.getElementById("chatInput");if(ci)ci.focus()};
