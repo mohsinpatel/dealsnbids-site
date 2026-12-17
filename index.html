@@ -2149,9 +2149,8 @@ body[data-view="concierge"] .chat-shell{background:#fff;border:1px solid #e3e8f0
 :focus-visible{outline:3px solid rgba(26,158,84,.45);outline-offset:2px}
 @media(max-width:1023px){
  body[data-view="concierge"] .chat-shell{border-radius:20px;padding:12px 12px 4px;margin:0 -2px}
- .trust-strip{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
- .trust-strip::-webkit-scrollbar{display:none}
- .trust-strip span{flex:none}
+ .trust-strip{justify-content:center;flex-wrap:wrap;overflow:visible;gap:2px 12px;padding-bottom:0}
+ .trust-strip span{flex:0 1 auto;background:none;border:0;padding:2px 0;font-size:12px;text-align:center}
  .card{padding:14px}
  .grid{gap:12px}
 }
@@ -2168,7 +2167,7 @@ body[data-view="concierge"] .chat-shell{background:#fff;border:1px solid #e3e8f0
 .more-about>summary::-webkit-details-marker{display:none}
 .more-about>summary::after{content:"＋";color:#147a40;font-size:20px}
 .more-about[open]>summary::after{content:"−"}
-.dnb-snapshot{margin-top:28px}
+body[data-view="concierge"] .dnb-snapshot{display:none!important}/* snapshot stats duplicate trust strip/eyebrow — removed */
 .dnb-sec{padding:36px 0}
 .seo{max-width:860px}
 .seo p,.seo li{color:#5b6b82}
@@ -2223,13 +2222,6 @@ body[data-view="concierge"] .chat-shell{background:#fff;border:1px solid #e3e8f0
 </form><div class="composer-note">We rank by the real monthly cost, money down included, and show the catch on every deal.</div></div>
 </div><div class="trust-strip" aria-label="Why SpecialsOnly"><span><b>✓</b> Authorized dealer specials only</span><span><b>✓</b> Real monthly cost, money down included</span><span><b>✓</b> The catch in plain words</span></div></section>
 <div class="dnb-desk-home" aria-label="About SpecialsOnly">
-<div class="dnb-snapshot">
-<div><b><span data-count="specials">8,363</span></b><span>specials</span></div>
-<div><b><span data-count="dealers">5,392</span></b><span>dealers</span></div>
-<div><b>Real cost</b><span>money down included</span></div>
-<div><b><span data-count="community">155</span></b><span>community deals</span></div>
-<div><b>5 states</b><span>CA · TX · FL · NY · PA</span></div>
-</div>
 <details class="more-about"><summary>How SpecialsOnly works</summary><section class="dnb-sec"><div class="dnb-split">
 <div><span class="dnb-kicker">The real monthly cost</span>
 <h2>The price in the ad is the teaser. We rank by what you'd really pay.</h2>
