@@ -2689,7 +2689,7 @@ function kbLookup(text){
    var t=text.toLowerCase();
    ctx.cheapest=/\bcheapest\b|\blowest\b|best deals?\b/.test(t);
    var newType=/oil|brake|tire|battery|alignment|service|inspection/.test(t)?"service":
-     /0%|apr|finance|loan/.test(t)?"finance":/lease/.test(t)?"lease":/cash|out.the.door/.test(t)?"cash":null;
+     /0%|zero\s+(?:percent|per\s*cent|apr)|no[-\s]?interest|apr|finance|financing|loan/.test(t)?"finance":/lease/.test(t)?"lease":/cash|out.the.door/.test(t)?"cash":null;
    var hit0=kbLookup(t);
    var newCar=hit0&&ctx.modelKey&&hit0.key!==ctx.modelKey;
    var explicitBudget=/(?:under|below|max|less than|budget)|\$[\d,]+\s*(?:\/mo|per month|a month)/.test(t);
@@ -2704,16 +2704,16 @@ function kbLookup(text){
    if(/\bev\b|electric/.test(t)){ctx.ev=true;if(!ctx.type||ctx.type==="service")ctx.type="lease";ctx.svc=null;ctx.car="";ctx.model=null;ctx.modelKey=null;ctx.brand=null;if(!/\$0 down|zero down/.test(t))ctx.zeroDown=false;if(!explicitBudget&&!/cheaper|lower/.test(t))ctx.budget=null;ctx._asked=false;}
    if(/cheaper|lower|less/.test(t)&&ctx.budget)ctx.budget=Math.round(ctx.budget*0.85);
    if(/\$0 down|zero down|no down/.test(t))ctx.zeroDown=true;
-   if(/0%|zero apr|0 apr/.test(t))ctx.zeroApr=true;
+   if(/\b0(?:\.0+)?\s*%|\bzero\s+(?:percent|per\s*cent)(?:\s+apr)?\b|\bzero\s+apr\b|\b0\s+apr\b|\bno[-\s]?interest\b/.test(t))ctx.zeroApr=true; /* Timmy 2026-12-16: "zero percent apr" spelled out must mean 0% APR finance, not lease */
    else if(newType&&newType!=="finance")ctx.zeroApr=false;
    var zm=t.match(/\b(\d{5})\b/);if(zm)ctx.zip=zm[1];
    var bm=t.match(/(?:under|below|max|less than|budget(?: is)?)\s*\$?([\d,]+)/)||t.match(/\$([\d,]+)\s*(?:\/mo|per month|a month)/);
    if(bm)ctx.budget=parseInt(bm[1].replace(/,/g,""),10);
    if(/oil|brake|tire|battery|alignment|service|inspection/.test(t))ctx.type="service";
-   else if(/0%|apr|finance|loan/.test(t))ctx.type="finance";
+   else if(/0%|zero\s+(?:percent|per\s*cent|apr)|no[-\s]?interest|apr|finance|financing|loan/.test(t))ctx.type="finance";
    else if(/lease/.test(t))ctx.type="lease";
    else if(/cash|out.the.door/.test(t))ctx.type="cash";
-   var stop="i want need a an the my lease finance cash purchase buy under below max less than near me per month mo down if possible please find deal deals with for in at of on apr change cheaper cheapest lowest best lower show all what about how much is it get got looking ev electric vehicle vehicles car cars only just options option truck trucks suv suvs sports family college student something cheap seats seat third row rows kids kid dog dogs tow towing trailer boat hauling snow commute daily first seats enough awd".split(" ");
+   var stop="i want need a an the my lease finance cash purchase buy under below max less than near me per month mo down if possible please find deal deals with for in at of on apr change cheaper cheapest lowest best lower show all what about how much is it get got looking ev electric vehicle vehicles car cars only just options option truck trucks suv suvs sports family college student something cheap seats seat third row rows kids kid dog dogs tow towing trailer boat hauling snow commute daily first seats enough awd zero percent interest financing".split(" ");
    /* generic intent ("cheapest lease deals near me", "show me truck deals"):
       no model named -> stale model/brand/budget/$0-down/EV from a prior
       hunt must not poison it (live failure 2026-12-12) */
@@ -2774,6 +2774,7 @@ function kbLookup(text){
        if(!ok)return false;
      } else if(term&&!ctx.ev&&s.search.indexOf(term.split(" ")[0])<0)return false;
      if(ctx.zeroDown&&s.type==="lease"&&dueEff(s)!==0)return false;
+     if(ctx.zeroApr&&!(s.type==="finance"&&s.aprVal===0))return false;
      if(ctx.brandOnly&&ctx.brand&&s.brand.toLowerCase().indexOf(ctx.brand.toLowerCase())<0)return false;
      if(ctx.budget&&s.type==="lease"&&s.priceVal>=ctx.budget)return false; /* under $X = strictly under (OCD6) */ /* budget basis = price in the ad, same as Browse Leases Under $300 module; real monthly cost ranks + is labeled on cards */
      if(ctx.budget&&s.type==="service"&&s.priceVal>=ctx.budget)return false;
@@ -2783,7 +2784,7 @@ function kbLookup(text){
        if(!d||d.dist===null||d.dist>radiusMi)return false;}
      if(s.type==="service"&&/off|discount|save|gift card|complimentary|free/i.test(s.price)&&!/^\$[\d,.]+\s*$/.test(s.price.trim()))return false;
      if(isBonusLease(s)){if(!offerConflict(s)&&s.priceVal!==null&&s.priceVal>0)ctx._bonusCount11=(ctx._bonusCount11||0)+1;return false;} /* OCD11 composer bonus count disclose: counted in same pass, never ranked */
-     return s.priceVal!==null&&s.priceVal>0;
+     return s.priceVal!==null&&(s.priceVal>0||(s.type==="finance"&&s.aprVal===0)); /* 0% APR priceVal is 0 — must not be filtered out */
    });
    pool.sort(function(a,b){
      if(ctx.brand&&ctx.type==="service"){
@@ -3101,7 +3102,7 @@ function kbLookup(text){
    if(ctx.type)c.push(ctx.type);
    if(ctx.trueCap!==null&&ctx.trueCap!==undefined)c.push("real cost under "+money(ctx.trueCap)+"/mo");
    else if(ctx.budget)c.push("under "+money(ctx.budget)+(ctx.type==="service"?"":"/mo price in the ad, ranked by real monthly cost, money down included"));
-   if(ctx.zeroDown)c.push("$0 down");else if(ctx.downMax)c.push("max "+money(ctx.downMax)+" down");
+   if(ctx.zeroApr)c.push("0% APR"); if(ctx.zeroDown)c.push("$0 down");else if(ctx.downMax)c.push("max "+money(ctx.downMax)+" down");
    if(ctx.term)c.push(ctx.term+"-mo term");
    if(ctx.milesYr)c.push(ctx.milesYr.toLocaleString()+" mi/yr");
    if(ctx.brandOnly&&ctx.brand)c.push(ctx.brand+" dealers only");
@@ -3116,9 +3117,82 @@ function kbLookup(text){
      ["model",function(){var a=ctx.model,b=ctx.modelKey,c=ctx.car;ctx.model=ctx.modelKey=null;ctx.car="";var n=findDeals().length;ctx.model=a;ctx.modelKey=b;ctx.car=c;return n}]];
    for(var i=0;i<probes.length;i++){try{if(probes[i][1]()>0)return probes[i][0];}catch(e){}}
    return null;}
+ /* ===== Intent & Context Engine v2 (2026-12-16, Timmy) =====
+    Architecture: normalize -> classify -> slot-fill -> context stack ->
+    confidence/clarify -> retrieve -> Browse sync (chatIntent).
+    Normalization is canonical: spelled numbers, percent/APR synonyms and
+    finance/lease/service vocabulary become ONE form before any slot regex
+    runs, so "zero percent apr", "0% APR" and "no interest financing" are
+    the same intent by construction, not by patching each regex. */
+ var NUMWORDS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+  eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,
+  nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+ function spelledNumbers(t){
+   /* "three hundred fifty"->350, "twelve thousand"->12000, "zero"->0 */
+   var words=t.split(/(\s+)/),out=[],i=0;
+   function isNum(w){return NUMWORDS.hasOwnProperty(w)||w==="hundred"||w==="thousand";}
+   while(i<words.length){
+     if(!isNum(words[i])){out.push(words[i]);i++;continue;}
+     var total=0,cur=0,seen=false;
+     while(i<words.length&&(isNum(words[i])||/^\s+$/.test(words[i])||words[i]==="and")){
+       var w=words[i];
+       if(/^\s+$/.test(w)||w==="and"){i++;continue;}
+       if(w==="hundred"){cur=(cur||1)*100;}
+       else if(w==="thousand"){total+=(cur||1)*1000;cur=0;}
+       else cur+=NUMWORDS[w];
+       seen=true;i++;
+     }
+     out.push(String(total+cur));
+     if(i<words.length&&!/^\s+$/.test(words[i]))out.push(" ");
+   }
+   return out.join("");
+ }
+ function normalizeIntent(raw){
+   var t=" "+String(raw||"").toLowerCase().replace(/[’']/g,"")+" ";
+   t=t.replace(/\bannual percentage rate\b/g,"apr")
+      .replace(/\bper\s*cent\b/g,"percent")
+      .replace(/\b(no|zero)[-\s]?interest\b/g,"0% apr")
+      .replace(/\binterest[-\s]?free\b/g,"0% apr")
+      .replace(/\b(zero|no)\s+down(\s+payment)?\b/g,"$0 down")
+      .replace(/\bnothing down\b/g,"$0 down")
+      .replace(/\bfinancing\b/g,"finance")
+      .replace(/\bmonthly payment\b/g,"per month");
+   t=spelledNumbers(t);
+   t=t.replace(/(\d+(?:\.\d+)?)\s*percent/g,"$1%")
+      .replace(/\b0\s*%(?:\s*apr)?\b/g,"0% apr ")
+      .replace(/\bthat 1\b/g,"that one").replace(/\s+/g," ").trim();
+   return t;
+ }
+ var SLOT_KEYS=["type","intent","brand","model","modelKey","trim","year","segment","ev","budget",
+  "zeroDown","zeroApr","downMax","term","milesYr","zip","svc","car","brandSlot","brandOnly",
+  "cheapest","exclusions","compare","awd","trueCap"];
+ function snapshotSlots(){var o={};SLOT_KEYS.forEach(function(k){o[k]=Array.isArray(ctx[k])?ctx[k].slice():ctx[k];});return o;}
+ function restoreSlots(o){SLOT_KEYS.forEach(function(k){ctx[k]=Array.isArray(o[k])?o[k].slice():o[k];});ctx._asked=true;}
+ function classifyIntent(t){
+   /* explicit-signal precedence: APR/interest/finance and service words
+      outrank a stale lease context; lease only wins when stated. */
+   var sig={finance:/\bapr\b|\binterest\b|\bfinance\b|\bloan\b/.test(t),
+     lease:/\blease\b|\bleasing\b/.test(t),
+     service:/\boil\b|\bbrake|\btire|\bbattery\b|\balignment\b|\binspection\b|\bservice\b/.test(t),
+     cash:/\bcash\b|out[-\s]the[-\s]door/.test(t),
+     compare:/\bvs\.?\b|\bversus\b|\bcompare\b/.test(t),
+     correction:/\b(actually|instead|change (it|that)? ?to|make it|switch to|no wait)\b/.test(t),
+     followup:/\bsame but\b|\bthat one\b|^(cheaper|lower|only|just|under|below|max|near|within)\b/.test(t.trim())};
+   sig.type=sig.service?"service":sig.finance?"finance":sig.lease?"lease":sig.cash?"cash":null;
+   sig.explicit=[sig.finance,sig.lease,sig.service,sig.cash].filter(Boolean).length;
+   return sig;
+ }
  function parse(text){
    initSlots();
-   var raw=text,t=text.toLowerCase();ctx._lastText=raw;
+   var raw=text,t=normalizeIntent(text);ctx._lastText=raw;ctx._normalized=t;
+   var _sig=classifyIntent(t);ctx._signals=_sig;
+   if(/\b(go back|previous search|earlier search|back to that)\b/.test(t)&&ctx._stack&&ctx._stack.length){
+     restoreSlots(ctx._stack.pop());ctx.intent=ctx.type||"lease";return;}
+   /* context stack: a substantive new hunt pushes the prior hunt so
+      corrections/follow-ups keep it and "go back" can restore it */
+   var _newHunt=_sig.type&&ctx.type&&_sig.type!==ctx.type&&!_sig.correction;
+   if(_newHunt){ctx._stack=ctx._stack||[];ctx._stack.push(snapshotSlots());
+     if(ctx._stack.length>5)ctx._stack.shift();}
    var prev={budget:ctx.budget,model:ctx.model,modelKey:ctx.modelKey,brand:ctx.brand,car:ctx.car,zip:ctx.zip,type:ctx.type,segment:ctx.segment,ev:ctx.ev};
    var correction=/\b(actually|instead|change (it|that)? ?to|make it|switch to|no wait)\b/.test(t);
    /* --- negation / exclusions: extract, then strip so base parser
@@ -3208,8 +3282,9 @@ function kbLookup(text){
    if(ctx.cheapest)ctx._asked=true;
    /* confidence: slots filled vs ambiguity that changes results */
    var filled=[ctx.type,ctx.model||ctx.segment||ctx.ev,ctx.budget,ctx.zip].filter(Boolean).length;
-   ctx.confidence=Math.min(1,0.35+0.16*filled+(ctx.fuzzy?-0.15:0));
-   ctx.ambiguous=(!ctx.model&&!ctx.segment&&!ctx.ev&&!ctx.svc&&!ctx.budget&&!cmp);
+   ctx.confidence=Math.min(1,0.3+0.14*filled+(_sig.explicit?0.2:0)+(ctx.zeroApr||ctx.zeroDown?0.1:0)+(ctx.fuzzy?-0.15:0));
+   ctx.ambiguous=(!ctx.model&&!ctx.segment&&!ctx.ev&&!ctx.svc&&!ctx.budget&&!cmp&&!ctx.zeroApr);
+   ctx.clarify=ctx.ambiguous&&!ctx.type?"type":(!ctx.zip&&ctx.model&&!ctx.budget?"budget-zip":null);
  }
  function findDeals(){
    initSlots();
@@ -5124,7 +5199,7 @@ function specialCard(s){
   var terms=(s.terms&&!offerConflictB(s))?'<details><summary>Terms &amp; fine print</summary><div>'+esc(s.terms)+"</div></details>":"";
   var _mismatch=s.vehModel&&s.vehicle&&norm(displayTitleB(s)).indexOf(norm(s.vehModel))<0;
   var heading=_mismatch?s.vehicle:displayTitleB(s);
-  var _core11=function(x){return norm(x).replace(/\b(lease|new|offer|20[12]\d)\b/g," ").replace(/\s+/g," ").trim();};
+  var _core11=function(x){return norm(x).replace(/\b(lease|new|offer|20[12]\d)\b/g," ").replace(/\bthat 1\b/g,"that one").replace(/\s+/g," ").trim();};
   var vehicle=_mismatch?'<p class="vehicle">'+esc(displayTitleB(s))+"</p>"
      :(s.vehicle&&_core11(s.vehicle)!==_core11(heading)&&_core11(heading).indexOf(_core11(s.vehicle))<0)?'<p class="vehicle">'+esc(normCaseB(sanitizeTitleB(s,s.vehicle)))+"</p>":""; /* OCD11 dedupe subtitle */
   var saved=!!savedIds[saveKey(s)];
@@ -5164,7 +5239,7 @@ function specialRow(s){
     :'<span class="t-amt">'+esc(s.price||"—")+"</span>";
   var _head=s.vehModel&&s.vehicle&&norm(displayTitleB(s)).indexOf(norm(s.vehModel))<0?s.vehicle:displayTitleB(s);
   var _sub=s.vehModel&&norm(displayTitleB(s)).indexOf(norm(s.vehModel))<0?displayTitleB(s):s.vehicle;
-  var _core11r=function(x){return norm(x).replace(/\b(lease|new|offer|20[12]\d)\b/g," ").replace(/\s+/g," ").trim();};var _dup=_sub&&(_core11r(_head).indexOf(_core11r(_sub))>=0||_core11r(_sub).indexOf(_core11r(_head))>=0); /* OCD11 dedupe subtitle */
+  var _core11r=function(x){return norm(x).replace(/\b(lease|new|offer|20[12]\d)\b/g," ").replace(/\bthat 1\b/g,"that one").replace(/\s+/g," ").trim();};var _dup=_sub&&(_core11r(_head).indexOf(_core11r(_sub))>=0||_core11r(_sub).indexOf(_core11r(_head))>=0); /* OCD11 dedupe subtitle */
   return "<tr>"
     +'<td class="t-price '+s.type+'">'+_priceCell+'<div class="t-sub">'+s.type.charAt(0).toUpperCase()+s.type.slice(1)+"</div>"+ratingHtml(s)+"</td>"
     +'<td><span class="t-title">'+esc(normCaseB(_head))+"</span>"
