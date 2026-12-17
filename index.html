@@ -2049,6 +2049,20 @@ body[data-view="concierge"] #view-chat{display:block}
 .chat-shell .chip{min-height:36px;padding:7px 12px;font-size:13px}
 .composer{margin-top:10px;padding:10px 0 calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .composer-note{display:none}
+/* New chat (Timmy 2026-12-17): always-visible reset in the Ask us head,
+   inline two-step confirm so a stray tap cannot wipe a conversation. */
+.dnb-thread-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid #e2e8f2}
+.dnb-thread-head b{color:var(--navy);font-size:15px}
+.chat-head-actions,.new-chat-confirm{display:inline-flex;align-items:center;gap:8px}
+.new-chat-btn,.new-chat-confirm button{min-height:40px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;white-space:nowrap}
+.new-chat-btn{background:#fff;border:1.5px solid #cfd9e6;color:var(--navy)}
+.new-chat-btn:hover{border-color:#1a9e54;color:#147a40}
+.new-chat-btn:focus-visible,.new-chat-confirm button:focus-visible{outline:3px solid #bfe6cf;outline-offset:2px}
+.new-chat-confirm{font-size:13.5px;font-weight:800;color:var(--navy)}
+.new-chat-confirm[hidden],.chat-head-actions[hidden]{display:none!important}
+.new-chat-yes{background:var(--navy);border:1.5px solid var(--navy);color:#fff}
+.new-chat-no{background:#fff;border:1.5px solid #cfd9e6;color:var(--navy)}
+@media(max-width:600px){.dnb-live{display:none}.new-chat-btn,.new-chat-confirm button{min-height:44px}.new-chat-confirm{gap:6px}.new-chat-confirm span{font-size:13px}}
 .deal-stack{gap:8px}
 .deal-art{width:92px;padding:10px 6px}
 .deal-body{padding:10px 13px 9px}
@@ -2118,7 +2132,7 @@ body[data-view="concierge"] #view-chat{display:block}
 <div><b>5 states</b><span>CA · TX · FL · NY · PA</span></div>
 <div><b>Specials only</b><span>authorized dealer offers</span></div>
 </div>
-</div><div class="chat-shell"><div class="dnb-desk dnb-thread-head"><b>Ask us</b><span class="dnb-live"><span class="dnb-dot"></span> LIVE</span></div>
+</div><div class="chat-shell"><div class="dnb-thread-head"><b>Ask us</b><span class="chat-head-actions" id="chatHeadActions"><span class="dnb-live"><span class="dnb-dot"></span> LIVE</span><button class="new-chat-btn" id="newChatBtn" type="button" aria-label="Start a new chat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button></span><span class="new-chat-confirm" id="newChatConfirm" hidden role="group" aria-label="Confirm clearing this chat"><span>Clear this chat?</span><button class="new-chat-yes" id="newChatYes" type="button">Clear</button><button class="new-chat-no" id="newChatNo" type="button">Keep</button></span></div>
 <p class="dnb-trust-m"><b>Authorized dealer specials only</b> · from dealers' own pages · online-reported deals labeled not checked</p>
 <div class="thread" id="thread"><div class="dayline" id="dayline">Today</div></div>
 <div class="chips" id="chipRow">
@@ -2219,7 +2233,7 @@ function kbLookup(text){
 
  var history=[];
  var ctx={car:"",type:null,budget:null,zip:null,zeroDown:false,lastBest:null,exclusions:[],compare:[],intent:null,confidence:0};
- var thread=null,busy=false,typingEl=null,userUp=false;
+ var thread=null,busy=false,typingEl=null,userUp=false,chatEpoch=0; /* bumped by New chat: stale replies/AI must never land in the fresh thread */
  function nearBottom(){try{return (document.documentElement.scrollHeight-window.scrollY-window.innerHeight)<340}catch(e){return true}}
  try{window.addEventListener("scroll",function(){userUp=!nearBottom()},{passive:true})}catch(e){}
  function scrollLatest(force){
@@ -2250,7 +2264,8 @@ function kbLookup(text){
  function hideTyping(){if(typingEl){try{typingEl.remove()}catch(e){}typingEl=null}}
  function reply(fn){ /* typing beat, then answer; blocks double-submit */
    if(busy)return;setBusy(true);showTyping();
-   setTimeout(function(){hideTyping();try{fn()}finally{setBusy(false);scrollLatest(false);
+   var epoch=chatEpoch;
+   setTimeout(function(){if(epoch!==chatEpoch)return;hideTyping();try{fn()}finally{if(epoch===chatEpoch){setBusy(false);scrollLatest(false);}
      var i=el("chatInput");if(i&&i.focus)try{i.focus({preventScroll:true})}catch(e){}}},1100);
  }
  function el(id){return document.getElementById(id)}
@@ -2925,7 +2940,7 @@ function kbLookup(text){
  function answerBase(){
    if(typeof specials==="undefined"||!specials.length){
      ctx._dataTries=(ctx._dataTries||0)+1;
-     if(ctx._dataTries<=10){showTyping();setTimeout(function(){hideTyping();answer()},600);return;}
+     if(ctx._dataTries<=10){showTyping();var _e1=chatEpoch;setTimeout(function(){if(_e1!==chatEpoch)return;hideTyping();answer()},600);return;}
      ctx._dataTries=0;
      say("Deals are still loading — give it a few seconds and tap <b>try again</b>.",
        [["retry","Try again"]]);return;
@@ -2933,7 +2948,7 @@ function kbLookup(text){
    ctx._dataTries=0;
    try{applyToPage();}catch(e){}
    if(ctx.zip&&ctx._zipWaited!==ctx.zip){ctx._zipWaited=ctx.zip;
-     showTyping();setTimeout(function(){hideTyping();answer()},900);return;}
+     showTyping();var _e2=chatEpoch;setTimeout(function(){if(_e2!==chatEpoch)return;hideTyping();answer()},900);return;}
    if(ctx.car&&ctx.type!=="service"&&!ctx._asked&&!ctx.cheapest&&!ctx.budget){ /* explicit budget (Tacoma under $400): answer with cards, never gate on ZIP/down */
      ctx._asked=true;
      var qs=[];
@@ -3002,6 +3017,7 @@ function kbLookup(text){
    aiFollowup(top3);
  }
  function aiFollowup(top){
+   var epoch=chatEpoch;
    var comm=(window.__communityDeals?window.__communityDeals():[]).filter(function(r){
      return ctx.model&&(r.model||"").toLowerCase()===ctx.model.toLowerCase();}).slice(0,3);
    var dealsTxt=top.map(function(d){return d.type+" "+(d.vehicle||d.title)+" at "+d.dealer+" ("+d.city+") "+d.price+
@@ -3011,7 +3027,7 @@ function kbLookup(text){
      body:JSON.stringify({messages:history,deals:dealsTxt+(comm.length?"\nCOMMUNITY-REPORTED (unverified, cite source+date):\n"+
        comm.map(function(r){return r.source+" "+(r.date_posted_posted||"")+" "+[r.year,r.make,r.model,r.trim].filter(Boolean).join(" ")+" $"+r.payment+"/mo due $"+r.due_down}).join("\n"):"")})})
    .then(function(r){return r.json()}).then(function(j){
-     if(!j.reply)return;
+     if(epoch!==chatEpoch||!j.reply)return;
      var allowed={};top.forEach(function(d){[d.priceVal,trueCost(d),dueEff(d)].forEach(function(n){if(n)allowed[Math.round(n)]=1})});
      comm.forEach(function(r){if(r.payment)allowed[Math.round(r.payment)]=1;if(r.due_down)allowed[Math.round(r.due_down)]=1});
      if(ctx.budget)allowed[ctx.budget]=1;
@@ -3477,6 +3493,54 @@ function kbLookup(text){
  /* Heal chat controls on return to Concierge tab: if no reply is in
     flight, labels/send must never stay disabled (tab-switch bug). */
  window.__chatRefresh=function(){if(!busy)setBusy(false);};
+ /* New chat / clear chat (Timmy 2026-12-17): resets thread, history,
+    intent context + stack, composer and the Browse chat-sync, then
+    restores greeting + starter chips. Location, radius, saved deals
+    and compare are deliberately preserved. Two-step inline confirm
+    whenever there is a conversation or draft to lose. */
+ function chatHasContent(){
+   var inp=el("chatInput");
+   return busy||history.some(function(h){return h.role==="user"})||
+     !!(inp&&inp.value.trim())||!!(ctx.type||ctx.model||ctx.budget||ctx.car||ctx.segment||ctx.ev||ctx.svc);
+ }
+ function newChat(){
+   chatEpoch++; /* cancel pending reply / data retry / AI follow-up */
+   hideTyping();setBusy(false);userUp=false;
+   history.length=0;
+   Object.keys(ctx).forEach(function(k){delete ctx[k]});
+   Object.assign(ctx,{car:"",type:null,budget:null,zip:null,zeroDown:false,lastBest:null,exclusions:[],compare:[],intent:null,confidence:0});
+   try{sessionStorage.removeItem(CHAT_KEY);}catch(e){}
+   try{window.__chatRestored=false;window.__chatIntent=null;}catch(e){}
+   try{if(window.__clearChatIntent)window.__clearChatIntent();}catch(e){}
+   try{window.history.replaceState(null,"",location.pathname+"#view=concierge");window.__currentView="concierge";}catch(e){}
+   if(!thread)thread=el("thread");
+   if(thread)thread.innerHTML='<div class="dayline" id="dayline">Today</div>';
+   var dl=el("dayline");
+   if(dl)dl.textContent="Today \u00b7 "+new Date().toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
+   var inp=el("chatInput");
+   if(inp){inp.value="";inp.placeholder="Ask for a car or budget\u2026";}
+   var chips=el("chipRow");if(chips)chips.scrollLeft=0;
+   document.querySelectorAll(".chat-shell .chip,#chipRow .chip").forEach(function(b){b.disabled=false});
+   say("Hey \u2014 tell me what you're after: a car, a budget, or a service. I'll find the best real monthly cost near you, money down included.",null);
+   try{if(window.__trackUsage)window.__trackUsage("chat_new",{});}catch(e){}
+   try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){}
+   if(inp&&window.matchMedia&&window.matchMedia("(pointer:fine)").matches)
+     setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},80);
+ }
+ window.__newChat=newChat;
+ (function(){
+   var btn=el("newChatBtn"),confirmBox=el("newChatConfirm"),actions=el("chatHeadActions");
+   if(!btn||!confirmBox||!actions)return;
+   function showConfirm(on){
+     confirmBox.hidden=!on;actions.hidden=on;
+     if(on){var keep=el("newChatNo");if(keep)keep.focus();}
+     else btn.focus();
+   }
+   btn.onclick=function(){if(chatHasContent())showConfirm(true);else newChat();};
+   el("newChatYes").onclick=function(){showConfirm(false);newChat();};
+   el("newChatNo").onclick=function(){showConfirm(false);};
+   confirmBox.addEventListener("keydown",function(e){if(e.key==="Escape")showConfirm(false);});
+ })();
  restoreChat(); /* chat preserved across login return / reload */
  try{var _ci=el("chatInput");if(_ci)_ci.addEventListener("input",saveChat);}catch(e){}
  el("chatForm").addEventListener("submit",function(e){e.preventDefault();
@@ -5047,6 +5111,16 @@ function applyChatIntent(spec){
   resetAndRender();
 }
 window.__applyChatIntent=applyChatIntent;
+function clearChatIntent(){
+  /* New chat: drop the chat hunt from Browse so a stale search chip /
+     module / query cannot outlive the cleared conversation. Location,
+     radius and saved deals are untouched. */
+  state.chat=null;try{window.__chatIntent=null;}catch(e){}
+  state.module="";state.cat="";els.q.value="";
+  syncCats();setType("lease");els.sort.value="true-asc";
+  resetAndRender();
+}
+window.__clearChatIntent=clearChatIntent;
 
 /* ---- filtering ---- */
 function tokens(){ return norm(els.q.value).split(/\s+/).filter(Boolean); }
