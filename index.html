@@ -2034,6 +2034,55 @@ table.results thead th:first-child{z-index:7}
  .top-row .loc-pill .chev{display:none}
 }
 </style>
+<style id="chat-redesign">/* 2026-12-17 Timmy: web chat text took primary real estate, chat window fixed-height nested scroll.
+   Chat-first dynamic layout: compact intro strip, thread grows with content (page scroll only,
+   no panel scroll trap), composer sticky at viewport bottom inside the thread column,
+   results primary. Desktop + mobile. Intent/share/header untouched. */
+body[data-view="concierge"] #view-chat{display:block}
+.dnb-hero-left{display:none}
+.chat-shell{max-width:860px;margin:0 auto;max-height:none!important;overflow:visible!important}
+.thread{gap:10px}
+.bubble{font-size:14.5px;line-height:1.45;padding:10px 13px}
+.msg .agent-av{width:28px;height:28px;font-size:12px}
+.dayline{font-size:11.5px;margin:0}
+.chat-shell .chips{margin:2px 0 0 38px;gap:6px}
+.chat-shell .chip{min-height:36px;padding:7px 12px;font-size:13px}
+.composer{margin-top:10px;padding:10px 0 calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.composer-note{display:none}
+.deal-stack{gap:8px}
+.deal-art{width:92px;padding:10px 6px}
+.deal-body{padding:10px 13px 9px}
+.deal-name{font-size:15.5px;line-height:1.3}
+.truecost{margin-top:5px}
+.truecost .amt{font-size:23px}
+.deal-meta{margin-top:4px;font-size:12.5px;gap:10px}
+.catch{margin-top:6px;padding:6px 9px;font-size:12.5px;line-height:1.4}
+.deal-actions{padding:0 13px 10px;gap:6px}
+@media(min-width:1024px){
+ main.wrap{padding-top:0}
+ body[data-view="concierge"] #view-chat{padding:14px 0 8px}
+ .dnb-hero-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:860px;margin:0 auto;padding:2px 0 10px}
+ .dnb-hero-left .dnb-eyebrow{display:none}
+ .dnb-hero-left h2{order:2;font-size:22px;white-space:nowrap;font-weight:900;letter-spacing:-.02em;line-height:1.2;color:var(--navy);margin:0}
+ .dnb-hero-left .dnb-lede,.dnb-hero-left .dnb-trust,.dnb-hero-left .dnb-hero-stats,.dnb-hero-slot{display:none}
+ body[data-view="concierge"] .chat-shell{background:#EEF1F5;border:1px solid var(--line);border-radius:20px;padding:14px 18px 6px;box-shadow:0 18px 44px rgba(11,31,58,.10)}
+ .dnb-thread-head{position:static;background:transparent;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid #e2e8f2}
+ #view-chat .deal-actions{justify-content:flex-start}
+ #view-chat .deal-actions .btn{flex:0 1 auto;padding:8px 16px}
+ .composer{background:linear-gradient(180deg,rgba(238,241,245,0),#EEF1F5 35%);bottom:0}
+}
+@media(max-width:1023px){
+ .dnb-trust-m{margin:4px 2px 8px;font-size:12px;text-align:left}
+ .deal-art{width:auto;flex-direction:row;justify-content:flex-start;gap:8px;padding:7px 12px}
+ .deal-art svg{width:26px;height:16px}
+ .deal-main{flex-direction:column}
+ .bubble{font-size:14.5px}
+ .chat-shell .chips,#chipRow{margin-left:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:none}
+ .chat-shell .chips::-webkit-scrollbar,#chipRow::-webkit-scrollbar{display:none}
+ .chat-shell .chip{flex:none}
+}
+@media(min-width:1024px) and (max-width:1180px){.dnb-hero-left h2{font-size:19px}}
+</style>
 </head>
 <body data-view="concierge">
 <h1 class="vh">SpecialsOnly — car lease deals, finance specials and service coupons from new-car dealers near you</h1>
@@ -2176,16 +2225,9 @@ function kbLookup(text){
  function scrollLatest(force){
    /* Desktop Pro: thread lives in hero panel — scroll panel, never page
       (page is long now; window scroll landed on footer/CTA). Mobile unchanged. */
-   try{if(window.matchMedia&&window.matchMedia("(min-width:1024px)").matches){
-     /* any view: greeting say() on a #view=browse/bidding deep link used to
-        fall through to window scroll-to-bottom, landing on About/FAQ. */
-     var sh=document.querySelector(".chat-shell");if(!sh)return;
-     if(force||window.__aiSay){if(force)sh.scrollTop=sh.scrollHeight;return;}
-     var msgs=sh.querySelectorAll(".msg:not(.user):not(.typing-msg)");
-     var last=msgs[msgs.length-1];
-     if(last){var land=function(){sh.scrollTop+=last.getBoundingClientRect().top-sh.getBoundingClientRect().top-64;};land();requestAnimationFrame(land);setTimeout(land,80);}
-     else sh.scrollTop=sh.scrollHeight;
-     return;}}catch(e){}
+   /* chat-redesign 2026-12-17: no nested panel scroll — page scroll only.
+      Browse/bidding deep-link greeting must not yank page: only scroll in chat view. */
+   try{if(window.__currentView&&window.__currentView!=="concierge")return;}catch(e){}
    if(userUp&&!force)return;
    try{requestAnimationFrame(function(){
      if(force){var c=document.querySelector(".composer");
@@ -5508,8 +5550,13 @@ function render(){
     document.querySelectorAll("[data-deal-keys]").forEach(function(el){if(!_sdEl&&el.getAttribute("data-deal-keys").split("\u0001").indexOf(window.__sharedDeal)>=0)_sdEl=el;});
     if(!_sdEl){var _sdi=units.findIndex(function(u){return cmpKey(u)===window.__sharedDeal||(u._similar||[]).some(function(x){return cmpKey(x)===window.__sharedDeal;});});
       if(_sdi>=shown){state.shown=_sdi+1;render();return;}}
-    else if(!window.__sharedScrolled){window.__sharedScrolled=true;window.__initialTopPending=false;
-      setTimeout(function(){try{_sdEl.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){_sdEl.scrollIntoView();}},350);}
+    else{var _sdr=_sdEl.getBoundingClientRect();
+      if(!window.__sharedFirst)window.__sharedFirst=Date.now();
+      /* shard re-renders replace the tile mid smooth-scroll; keep landing
+         on it while it is out of view during initial load */
+      if((_sdr.top<0||_sdr.top>window.innerHeight)&&Date.now()-window.__sharedFirst<10000){
+        window.__sharedScrolled=true;window.__initialTopPending=false;
+        setTimeout(function(){try{var _e=document.querySelector(".shared-highlight");if(_e)_e.scrollIntoView({block:"center"});}catch(e){}},350);}}
   }
   renderBest();
   if(typeof refreshBrandOptions==="function")refreshBrandOptions(); /* OCD13 brand counts respect active module/filters combo */
@@ -6451,11 +6498,9 @@ window.addEventListener("pageshow",function(){renderTray();});
   var home={composer:{p:composer.parentNode,n:composer.nextSibling},
             chips:{p:chips.parentNode,n:chips.nextSibling}};
   function place(){
-    if(mq.matches){slot.appendChild(composer);slot.appendChild(chips);}
-    else{
-      home.chips.p.insertBefore(chips,home.chips.n);
-      home.composer.p.insertBefore(composer,home.composer.n);
-    }
+    /* chat-redesign: composer+chips always live in the thread column */
+    home.chips.p.insertBefore(chips,home.chips.n);
+    home.composer.p.insertBefore(composer,home.composer.n);
   }
   place();
   if(mq.addEventListener)mq.addEventListener("change",place);
