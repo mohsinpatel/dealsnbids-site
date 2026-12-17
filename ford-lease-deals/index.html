@@ -58,8 +58,15 @@ footer{max-width:960px;margin:0 auto;padding:0 16px 40px;color:#5a6b80;font-size
  @media(prefers-reduced-motion:reduce){.skel{animation:none}}
 }
 </style>
+<style id="logo-final">/* final logo 2026-12-16: lowercase specialsonly. same size/baseline, thin green dollar stem through first s, only. green, $ favicon kept */
+.wordmark,header a:has(.wm-s){line-height:1}
+.wm-s{position:relative;display:inline-block}
+.wm-s::after{content:"";position:absolute;left:50%;top:.24em;bottom:.14em;width:.075em;min-width:1.5px;background:var(--wm-green,#2ecc71);transform:translateX(-50%);border-radius:2px}
+.wm-only{color:var(--wm-green,#2ecc71)}
+@media(min-width:1024px){.topbar .wordmark,.dnb-desk-footer .wordmark{--wm-green:#1a9e54}}
+</style>
 </head><body>
-<header><a class="wordmark" href="/" aria-label="SpecialsOnly home">Specials<span class="n-pill">Only</span></a>
+<header><a class="wordmark" href="/" aria-label="SpecialsOnly home"><span class="wm-s">s</span>pecials<span class="wm-only">only.</span></a>
 <nav><a href="/#view=concierge">Ask us</a><a href="/#view=browse">Browse deals</a></nav></header>
 <main>
 <h1>Ford lease deals, ranked by real monthly cost, money down included</h1>

@@ -44,8 +44,15 @@ ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:
  @media(prefers-reduced-motion:reduce){.skel{animation:none}}
 }
 </style>
+<style id="logo-final">/* final logo 2026-12-16: lowercase specialsonly. same size/baseline, thin green dollar stem through first s, only. green, $ favicon kept */
+.wordmark,header a:has(.wm-s){line-height:1}
+.wm-s{position:relative;display:inline-block}
+.wm-s::after{content:"";position:absolute;left:50%;top:.24em;bottom:.14em;width:.075em;min-width:1.5px;background:var(--wm-green,#2ecc71);transform:translateX(-50%);border-radius:2px}
+.wm-only{color:var(--wm-green,#2ecc71)}
+@media(min-width:1024px){.topbar .wordmark,.dnb-desk-footer .wordmark{--wm-green:#1a9e54}}
+</style>
 </head><body>
-<header><a href="/">Deal<span class="g">$</span><span class="n">n</span>Bid<span class="g">$</span></a></header>
+<header><a href="/"><span class="wm-s">s</span>pecials<span class="wm-only">only.</span></a></header>
 <main>
 <h1>Use SpecialsOnly with your AI agent</h1>
 <p class="lead">Ask Muse, ChatGPT, or Claude for the cheapest lease, finance, or service deal near you — compared by <b>real monthly cost</b> (advertised payment + money due when you sign spread over the term), not the teaser price. No account. No API key.</p>
