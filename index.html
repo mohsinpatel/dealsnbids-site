@@ -2447,7 +2447,7 @@ function kbLookup(text){
 
  /* ---- Total cost to own v1 (plain English, ranges, never fake precision) ----
     Estimated monthly total = real monthly cost (only when exact) + insurance
-    estimate + fuel/charging + maintenance/tires. Unknown payment => running
+    estimate + fuel/charging + scheduled maintenance (tires/breakdown $0 under warranty, phased in after). Unknown payment => running
     costs only, clearly labeled. Assumptions editable, saved in browser. */
  /* Gas: AAA state averages 2026-12-14. Electricity: EIA Electric Power Monthly Sep 2026 YTD residential. */
  var TCO_STATE={CA:{ins:205,gas:5.21,elec:0.32,tax:9.25,reg:450,title:15,evReg:121},TX:{ins:204,gas:2.94,elec:0.16,tax:6.25,reg:75,title:33,evReg:200},FL:{ins:234,gas:3.30,elec:0.15,tax:6.50,reg:55,title:75,evReg:0},NY:{ins:230,gas:3.72,elec:0.29,tax:8.00,reg:75,title:50,evReg:0},PA:{ins:161,gas:3.75,elec:0.21,tax:6.50,reg:48,title:72,evReg:0},US:{ins:190,gas:3.42,elec:0.18,tax:6.50,reg:120,title:50,evReg:0}};
@@ -2517,14 +2517,33 @@ function kbLookup(text){
    else if(y<=5)r=seg[0]-(seg[0]-seg[1])*(y-3)/2;
    else r=seg[1]*Math.pow(0.92,y-5);
    return Math.max(0.15,Math.min(0.92,r+adj*Math.min(1,y/3)));}
- function tcoLeaseVsBuy(s,pay,msrp,a,runMid,term,cls){cls=cls||tcoClass(s);
+ /* Warranty phase (Timmy 2026-12-17): a new car should not carry tire or
+    breakdown expense while under warranty. Scheduled upkeep (oil/filters/
+    rotations) still counts; tires + breakdown repairs are $0 until the
+    basic warranty ends (time or miles, whichever first), then phase in.
+    Typical basic-warranty lengths by brand; exact coverage is the
+    manufacturer's call. */
+ function tcoWarranty(s,a){
+   var t=((s.brand||"")+" "+(s.vehicle||"")+" "+(s.vehMake||"")).toLowerCase(),mo=36,mi=36000;
+   if(/hyundai|kia|genesis|mitsubishi|jaguar|rivian/.test(t)){mo=60;mi=60000;}
+   else if(/acura|audi|bmw|cadillac|infiniti|land rover|lexus|lincoln|mercedes|porsche|tesla|lucid|volvo|mini|alfa/.test(t)){mo=48;mi=50000;}
+   var eff=Math.min(mo,mi/Math.max(1,a.miles/12));
+   return {months:mo,miles:mi,effMonths:eff,label:(mo/12)+"-year/"+(mi/1000)+"k-mile"};
+ }
+ function tcoLeaseVsBuy(s,pay,msrp,a,runMid,term,cls,phase){cls=cls||tcoClass(s);
    if(!pay||!msrp||s.type!=="lease")return null;
    var H=term||36,price=msrp,taxRate=a.tax/100;
-   var leaseNet=(pay+runMid)*H; /* runMid includes tax/fees+running */
+   /* runMid = running WITHOUT tires/breakdown. Buying: that cost phases in
+      after warranty. Leasing repeatedly: each new lease resets warranty. */
+   var postRate=phase?phase.postRate:0,wEff=phase?phase.warranty.effMonths:0;
+   function buyRun(m){return runMid*m+postRate*Math.max(0,m-wEff);}
+   function leaseRun(m){var cycles=Math.floor(m/H),rem=m-cycles*H;
+     return runMid*m+postRate*(cycles*Math.max(0,H-wEff)+Math.max(0,rem-wEff));}
+   var leaseNet=pay*H+leaseRun(H);
    function buyNet(months,cash){
      var resale=price*tcoRetained(s,cls,months);
      var resaleLo=resale*0.92,resaleHi=resale*1.08;
-     var runTotal=runMid*months; /* approx common running; tax diff noted */
+     var runTotal=buyRun(months); /* tires/breakdown only after warranty */
      if(cash){var net=price+price*taxRate+runTotal-resale;return{net:net,resale:resale,equity:resale};}
      var down=price*a.down/100,loan=price-down,r=a.apr/100/12,n=60;
      var pmt=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
@@ -2535,7 +2554,7 @@ function kbLookup(text){
    }
    var fin=buyNet(H,false),cash=buyNet(H,true);
    var be=null;
-   for(var m=12;m<=84;m+=3){var l=(pay+runMid)*m,b=buyNet(m,false).net;if(b<l){be=m;break;}}
+   for(var m=12;m<=84;m+=3){var l=pay*m+leaseRun(m),b=buyNet(m,false).net;if(b<l){be=m;break;}}
    return{horizon:H,leaseNet:leaseNet,fin:fin,cash:cash,breakEven:be,
      resaleRange:[price*tcoRetained(s,cls,H)*0.92,price*tcoRetained(s,cls,H)*1.08],
      retained:tcoRetained(s,cls,H)};
@@ -2543,7 +2562,7 @@ function kbLookup(text){
  var _tcoCache={};
  function tcoEstimate(s,payment){
    if(!s||s.type==="service")return null;
-   var _ck=[s.dealer,s.vehicle,s.title,s.type,payment,s.msrp].join("|");
+   var _ck=[s.dealer,s.brand,s.vehicle,s.title,s.type,payment,s.msrp,s.type==="lease"?(leaseTerm(s)||36):60].join("|");
    try{_ck+=localStorage.getItem("dnb-tco-v1")||"";var _zi=document.getElementById("zipInput");if(_zi)_ck+=_zi.value;}catch(e){}
    if(_tcoCache[_ck])return _tcoCache[_ck];
    var _r=tcoEstimateInner(s,payment);if(Object.keys(_tcoCache).length>400)_tcoCache={};_tcoCache[_ck]=_r;return _r;
@@ -2560,11 +2579,19 @@ function kbLookup(text){
    if(c.fuel==="electric"){fuelMid=mi*eff.kwh*a.elec;fuelLabel="Charging (about "+eff.kwh.toFixed(2)+" kWh a mile"+(eff.model?" for this model":" for this kind of car")+", electricity $"+a.elec.toFixed(2)+"/kWh, "+a.region+")";}
    else{fuelMid=mi/eff.mpg*a.gas;fuelLabel="Gas (about "+eff.mpg+" mpg"+(eff.model?" for this model":" for this kind of car")+", $"+a.gas.toFixed(2)+"/gal, "+a.region+")";}
    var fuel=[tcoRound5(fuelMid*0.8),tcoRound5(fuelMid*1.25)];
-   var cents=s.type==="lease"?(c.fuel==="electric"?5.5:7):(c.fuel==="electric"?8:11);
-   var maintMid=mi*cents/100;
-   var maint=[tcoRound5(maintMid*0.7),tcoRound5(maintMid*1.4)];
    var pay=(payment!==null&&payment!==undefined&&isFinite(payment)&&payment>=50)?payment:null; /* APR % is not a payment */
    var term=(s.type==="lease"?(leaseTerm(s)||36):60);
+   /* Scheduled upkeep counts from day one; tires/breakdown $0 under warranty. */
+   var schedCents=(c.fuel==="electric"?1.0:c.fuel==="hybrid"?2.2:2.5)+(c.body==="truck"?0.5:c.body==="suv"?0.25:0);
+   var postCents=(c.fuel==="electric"?4.0:c.fuel==="hybrid"?5.5:6.0)+(c.body==="truck"?1.5:c.body==="suv"?0.75:0)+(c.luxury?2.0:0);
+   var warranty=tcoWarranty(s,a);
+   var postMonths=Math.max(0,term-warranty.effMonths);
+   var schedMid=mi*schedCents/100,postRate=mi*postCents/100;
+   var postAvgMid=postRate*postMonths/term;
+   var maintMid=schedMid+postAvgMid;
+   var maint=[tcoRound5(maintMid*0.7),tcoRound5(maintMid*1.4)];
+   var maintSched=[tcoRound5(schedMid*0.7),tcoRound5(schedMid*1.4)];
+   var maintPostAvg=[tcoRound5(postAvgMid*0.7),tcoRound5(postAvgMid*1.4)];
    var taxMo=null,taxNote="";
    if(pay&&s.type==="lease"){
      if(a.state==="TX"){ if(msrp){taxMo=msrp*a.tax/100/term;taxNote="Texas taxes the full car price up front on a lease, spread over "+term+" months here.";}
@@ -2578,8 +2605,11 @@ function kbLookup(text){
    var feesMo=(a.reg+(c.fuel==="electric"?a.evReg:0))/12+((a.title||0)/term);
    var taxFees=[tcoRound5((taxMo||0)+feesMo*0.85),tcoRound5((taxMo||0)+feesMo*1.2)];
    var run=[ins[0]+fuel[0]+maint[0]+taxFees[0],ins[1]+fuel[1]+maint[1]+taxFees[1]];
-   return {a:a,cls:c,ins:ins,fuel:fuel,fuelLabel:fuelLabel,maint:maint,run:run,pay:pay,taxMo:taxMo,taxNote:taxNote,feesMo:feesMo,taxFees:taxFees,term:term,
-     total:pay?[tcoRound5(pay+run[0]),tcoRound5(pay+run[1])]:null,msrp:msrp,eff:eff,lvb:tcoLeaseVsBuy(s,pay,msrp,a,(run[0]+run[1])/2,term,c)};
+   var runBaseMid=((ins[0]+ins[1])+(fuel[0]+fuel[1])+(taxFees[0]+taxFees[1]))/2+schedMid;
+   return {a:a,cls:c,ins:ins,fuel:fuel,fuelLabel:fuelLabel,maint:maint,maintSched:maintSched,maintPostAvg:maintPostAvg,
+     maintPostRate:postRate,warranty:warranty,postMonths:postMonths,run:run,pay:pay,taxMo:taxMo,taxNote:taxNote,feesMo:feesMo,taxFees:taxFees,term:term,
+     total:pay?[tcoRound5(pay+run[0]),tcoRound5(pay+run[1])]:null,msrp:msrp,eff:eff,
+     lvb:tcoLeaseVsBuy(s,pay,msrp,a,runBaseMid,term,c,{postRate:postRate,warranty:warranty})};
  }
  function tcoMoney(n){return "$"+Math.round(n).toLocaleString("en-US");}
  function tcoHtml(s,payment){
@@ -2594,9 +2624,11 @@ function kbLookup(text){
      +payLine
      +"<li>Insurance estimate ("+(a.state==="US"?"national":a.state)+" starting point, full coverage): "+tcoMoney(e.ins[0])+"–"+tcoMoney(e.ins[1])+"/mo. Your age, record and ZIP can move this a lot.</li>"
      +"<li>"+e.fuelLabel+": "+tcoMoney(e.fuel[0])+"–"+tcoMoney(e.fuel[1])+"/mo</li>"
-     +"<li>Maintenance and tires estimate: "+tcoMoney(e.maint[0])+"–"+tcoMoney(e.maint[1])+"/mo</li>"
+     +"<li>Scheduled maintenance estimate (oil, filters, rotations): "+tcoMoney(e.maintSched[0])+"–"+tcoMoney(e.maintSched[1])+"/mo. <b>Tires and breakdown repairs: $0 while under warranty</b> — a new car should not carry that expense until warranty coverage ends (typical "+e.warranty.label+" basic warranty for this brand; at your miles that is about the first "+Math.round(e.warranty.effMonths)+" months). "
+     +(e.postMonths>0?"After that we phase in about "+tcoMoney(e.maintPostRate)+"/mo for tires and repairs, which averages "+tcoMoney(e.maintPostAvg[0])+"–"+tcoMoney(e.maintPostAvg[1])+"/mo over "+e.term+" months. ":"This "+e.term+"-month term stays inside warranty, so no tire or breakdown cost is added. ")
+     +"Damage and wear the warranty does not cover are not included.</li>"
      +"<li>Sales tax + DMV/registration/title estimate: "+tcoMoney(e.taxFees[0])+"–"+tcoMoney(e.taxFees[1])+"/mo ("+(a.state==="US"?"national":a.state)+" tax about "+a.tax+"%, registration about "+tcoMoney(a.reg)+"/yr"+(e.cls.fuel==="electric"&&a.evReg?", plus "+tcoMoney(a.evReg)+"/yr electric-car fee":"")+", title spread over "+e.term+" months). "+esc(e.taxNote)+"</li></ul>"
-     +(e.lvb?"<li><b>Lease vs buy over "+e.lvb.horizon+" months</b> (car price "+tcoMoney(e.msrp)+" in the ad): leasing costs about "+tcoMoney(e.lvb.leaseNet)+" all-in and you own nothing. Financing ("+a.down+"% down, "+a.apr+"% APR) costs about "+tcoMoney(e.lvb.fin.net)+" after counting the car you still own — estimated resale "+tcoMoney(e.lvb.resaleRange[0])+"–"+tcoMoney(e.lvb.resaleRange[1])+" (about "+Math.round(e.lvb.retained*100)+"% of price kept; depreciation is the biggest cost of buying). Paying cash: about "+tcoMoney(e.lvb.cash.net)+" after resale. "+(e.lvb.breakEven?"Buying pulls ahead of leasing at about month "+e.lvb.breakEven+" on these numbers.":"Buying does not pull ahead of leasing within 7 years on these numbers.")+" Resale is an estimate by kind of car, not a promise.</li>":"")
+     +(e.lvb?"<li><b>Lease vs buy over "+e.lvb.horizon+" months</b> (car price "+tcoMoney(e.msrp)+" in the ad): leasing costs about "+tcoMoney(e.lvb.leaseNet)+" all-in and you own nothing. Financing ("+a.down+"% down, "+a.apr+"% APR) costs about "+tcoMoney(e.lvb.fin.net)+" after counting the car you still own — estimated resale "+tcoMoney(e.lvb.resaleRange[0])+"–"+tcoMoney(e.lvb.resaleRange[1])+" (about "+Math.round(e.lvb.retained*100)+"% of price kept; depreciation is the biggest cost of buying). Paying cash: about "+tcoMoney(e.lvb.cash.net)+" after resale. "+(e.lvb.breakEven?"Buying pulls ahead of leasing at about month "+e.lvb.breakEven+" on these numbers.":"Buying does not pull ahead of leasing within 7 years on these numbers.")+" Tires/breakdown are $0 under warranty on both sides; buying phases them in after about month "+Math.round(e.warranty.effMonths)+", while a repeat lease starts a fresh warranty. Resale is an estimate by kind of car, not a promise.</li>":"")
      +'<p class="tco-note">Estimate only, not a quote. Fuel prices: '+TCO_PRICE_DATE+', adjusted for your ZIP area; change them in your numbers. Based on '+a.miles.toLocaleString("en-US")+" miles a year"
      +(a.zip?", ZIP "+esc(a.zip):", no ZIP set yet")
      +". Parking and tolls are not included. Local tax rates vary by exact address — change the tax rate in your numbers if yours differs. "
@@ -3472,7 +3504,7 @@ function kbLookup(text){
    if(ctx.greeting){say("Hi — tell me a car, a budget, or a service and I will rank published dealer specials by real monthly cost, money down included. Try <b>\u201cTacoma lease under $400\u201d</b>, <b>\u201czero percent APR deals\u201d</b>, or <b>\u201coil change for my LX470\u201d</b>.",
        [["ev","EV lease under $300/mo advertised"],["oil","Oil change under $60"],["show","Browse specials ↓"]]);return;}
    if(ctx.intent==="info"&&/total cost|own|insurance/.test(String(ctx._lastText||"").toLowerCase())){
-     say("The <b>total cost to own</b> is the payment plus insurance, gas or charging, and maintenance and tires. A $300/mo lease is often $600+/mo all-in. Every deal card here shows that as an honest <b>range</b> — tap <b>see the math</b> on any card, and change your ZIP, miles a year and gas price in Browse or at <a href=\"/total-cost-to-own/\">total cost to own</a>. If an ad does not state enough to work out the payment, we show running costs only and say so. What car or budget are you looking for?",
+     say("The <b>total cost to own</b> is the payment plus insurance, gas or charging, and scheduled maintenance — tires and breakdown repairs are $0 while a new car is under warranty and only phase in after coverage ends. A $300/mo lease is often $600+/mo all-in. Every deal card here shows that as an honest <b>range</b> — tap <b>see the math</b> on any card, and change your ZIP, miles a year and gas price in Browse or at <a href=\"/total-cost-to-own/\">total cost to own</a>. If an ad does not state enough to work out the payment, we show running costs only and say so. What car or budget are you looking for?",
        [["ev","EV lease under $300/mo advertised"],["zero","$0-down leases"],["show","Browse specials ↓"]]);return;}
    if(ctx.intent==="info"){
      say("Simple version: the <b>real monthly cost</b> is the price in the ad plus the money down spread over the lease. So a $199/mo lease with $4,999 due when you sign really costs about $338/mo. I rank deals that way, show the catch on every card, and I can push dealers below their published specials. What car or budget are you looking for?",
@@ -3588,7 +3620,7 @@ function kbLookup(text){
 
 <section class="tco-bar browse-only" aria-label="Total cost to own assumptions">
 <details id="tcoPanel"><summary>Total cost to own + incentive check — your numbers</summary>
-<p class="tco-note">Every lease and finance card shows an estimated total: payment + insurance + gas or charging + maintenance and tires + sales tax and DMV/registration/title fees, as a range. Change these and the cards update. Estimates only, not quotes — <a href="/total-cost-to-own/">how we work it out</a>.</p>
+<p class="tco-note">Every lease and finance card shows an estimated total: payment + insurance + gas or charging + scheduled maintenance (tires and breakdown repairs $0 under warranty, phased in after) + sales tax and DMV/registration/title fees, as a range. Change these and the cards update. Estimates only, not quotes — <a href="/total-cost-to-own/">how we work it out</a>.</p>
 <div class="tco-fields">
 <label>ZIP code<input id="tcoZip" type="text" inputmode="numeric" maxlength="5" placeholder="95035" autocomplete="postal-code"></label>
 <label>Miles a year<input id="tcoMiles" type="number" min="3000" max="40000" step="1000" value="12000"></label>
