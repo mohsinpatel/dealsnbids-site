@@ -991,7 +991,9 @@ body[data-view="concierge"] .seg,body[data-view="bidding"] .seg{display:none}
   .won-banner h3{margin:0 0 5px;font-size:19px;font-weight:900;color:#0E6B31}
   .won-banner p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 
-  .toast{
+  .card.shared-highlight,tr.shared-highlight{outline:3px solid #16a34a;outline-offset:2px;box-shadow:0 0 0 5px rgba(22,163,74,.18)}
+.shared-badge{background:#16a34a;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;letter-spacing:.02em}
+.toast{
     position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,80px);background:var(--navy);color:#fff;font-weight:800;font-size:14.5px;
     border-radius:999px;padding:12px 20px;box-shadow:var(--shadow-lg);z-index:60;transition:transform .35s ease;max-width:92vw;text-align:center;
@@ -2856,7 +2858,7 @@ function kbLookup(text){
    '<div class="deal-actions">'+
    '<button type="button" class="btn btn-ghost btn-sm" data-save="'+esc(d.dealer+"|"+(d.vehicle||d.title))+'">Save</button>'+
    '<button type="button" class="btn btn-ghost btn-sm'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0?" is-in-compare":"")+'" data-compare="'+esc(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)+'" aria-pressed="'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0)+'">'+((window.__compareIds||[]).indexOf(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)>=0?"✓ In compare":"Compare")+'</button>'+
-   '<button type="button" class="btn btn-ghost btn-sm share-btn" data-share="1" data-share-title="'+esc((d.vehicle||d.title)+" — "+costLabel(d))+'" data-share-text="'+esc("The catch, plainly: "+catchTxt+" "+d.dealer+" · "+cityState(d)+(d.exp?" · ends "+fmtExp(d.exp):"")+". Ranked by real monthly cost on SpecialsOnly.")+'" data-share-q="'+esc(d.vehicle||d.title)+'" data-share-type="'+esc(d.type)+'">Share</button>'+
+   '<button type="button" class="btn btn-ghost btn-sm share-btn" data-share="1" data-share-title="'+esc((d.vehicle||d.title)+" — "+costLabel(d))+'" data-share-text="'+esc("The catch, plainly: "+catchTxt+" "+d.dealer+" · "+cityState(d)+(d.exp?" · ends "+fmtExp(d.exp):"")+". Ranked by real monthly cost on SpecialsOnly.")+'" data-share-q="'+esc(d.vehicle||d.title)+'" data-share-type="'+esc(d.type)+'" data-share-deal="'+esc(d.dealer+"|"+(d.vehicle||d.title)+"|"+d.price)+'">Share</button>'+
    '<a class="btn btn-ghost btn-sm" href="'+esc(d.url)+'" target="_blank" rel="noopener">Dealer offer ↗</a></div></article>';
  }
  window.__dealCard=dealCard;
@@ -2982,7 +2984,7 @@ function kbLookup(text){
      q:(ctx.ev||ctx.segment||ctx.svc)?"":(ctx.car||""),
      ev:!!ctx.ev,segment:ctx.segment||null,svc:ctx.svc||null,
      budget:ctx.budget||null,trueCap:(ctx.trueCap===undefined?null:ctx.trueCap),zeroDown:!!ctx.zeroDown,zeroApr:!!ctx.zeroApr,
-     brandOnly:!!ctx.brandOnly,brand:ctx.brandOnly?(ctx.brand||null):null,exclusions:ctx.exclusions||[],brandSlot:ctx.brandSlot||null};
+     brandOnly:!!ctx.brandOnly,brand:ctx.brandOnly?(ctx.brand||null):null,exclusions:ctx.exclusions||[],brandSlot:ctx.brandSlot||null,aprMax:(ctx.aprMax===undefined?null:ctx.aprMax),cashBack:!!ctx.cashBack,hybrid:!!ctx.hybrid,phev:!!ctx.phev,manual:!!ctx.manual,diesel:!!ctx.diesel,thirdRow:!!ctx.thirdRow,expiring:!!ctx.expiring};
  }
  function applyToPage(){
    var spec=chatIntent();
@@ -3102,7 +3104,7 @@ function kbLookup(text){
    if(ctx.type)c.push(ctx.type);
    if(ctx.trueCap!==null&&ctx.trueCap!==undefined)c.push("real cost under "+money(ctx.trueCap)+"/mo");
    else if(ctx.budget)c.push("under "+money(ctx.budget)+(ctx.type==="service"?"":"/mo price in the ad, ranked by real monthly cost, money down included"));
-   if(ctx.zeroApr)c.push("0% APR"); if(ctx.zeroDown)c.push("$0 down");else if(ctx.downMax)c.push("max "+money(ctx.downMax)+" down");
+   if(ctx.zeroApr)c.push("0% APR");else if(ctx.aprMax!==null&&ctx.aprMax!==undefined)c.push("APR up to "+ctx.aprMax+"%"); if(ctx.cashBack)c.push("cash back"); if(ctx.hybrid)c.push("hybrid"); if(ctx.manual)c.push("manual"); if(ctx.diesel)c.push("diesel"); if(ctx.thirdRow)c.push("third row"); if(ctx.expiring)c.push("expiring soon"); if(ctx.zeroDown)c.push("$0 down");else if(ctx.downMax)c.push("max "+money(ctx.downMax)+" down");
    if(ctx.term)c.push(ctx.term+"-mo term");
    if(ctx.milesYr)c.push(ctx.milesYr.toLocaleString()+" mi/yr");
    if(ctx.brandOnly&&ctx.brand)c.push(ctx.brand+" dealers only");
@@ -3153,7 +3155,11 @@ function kbLookup(text){
       .replace(/\bper\s*cent\b/g,"percent")
       .replace(/\b(no|zero)[-\s]?interest\b/g,"0% apr")
       .replace(/\binterest[-\s]?free\b/g,"0% apr")
-      .replace(/\b(zero|no)\s+down(\s+payment)?\b/g,"$0 down")
+      .replace(/\b(zero|no)\s+(money\s+)?down(\s+payment)?\b/g,"$0 down")
+      .replace(/\b0\s+down(\s+payment)?\b/g,"$0 down")
+      .replace(/\brav\s*4\b/g,"rav4").replace(/\bioniq\s*5\b/g,"ioniq 5")
+      .replace(/\bbayarea\b/g,"bay area").replace(/\bplug[- ]in hybrid\b/g,"phev")
+      .replace(/\b3[- ]row\b/g,"third row").replace(/\bthree[- ]row\b/g,"third row")
       .replace(/\bnothing down\b/g,"$0 down")
       .replace(/\bfinancing\b/g,"finance")
       .replace(/\bmonthly payment\b/g,"per month");
@@ -3165,7 +3171,7 @@ function kbLookup(text){
  }
  var SLOT_KEYS=["type","intent","brand","model","modelKey","trim","year","segment","ev","budget",
   "zeroDown","zeroApr","downMax","term","milesYr","zip","svc","car","brandSlot","brandOnly",
-  "cheapest","exclusions","compare","awd","trueCap"];
+  "cheapest","exclusions","compare","awd","trueCap","aprMax","cashBack","hybrid","phev","manual","diesel","thirdRow","expiring","usedInfo"];
  function snapshotSlots(){var o={};SLOT_KEYS.forEach(function(k){o[k]=Array.isArray(ctx[k])?ctx[k].slice():ctx[k];});return o;}
  function restoreSlots(o){SLOT_KEYS.forEach(function(k){ctx[k]=Array.isArray(o[k])?o[k].slice():o[k];});ctx._asked=true;}
  function classifyIntent(t){
@@ -3186,11 +3192,13 @@ function kbLookup(text){
    initSlots();
    var raw=text,t=normalizeIntent(text);ctx._lastText=raw;ctx._normalized=t;
    var _sig=classifyIntent(t);ctx._signals=_sig;
-   if(/\b(go back|previous search|earlier search|back to that)\b/.test(t)&&ctx._stack&&ctx._stack.length){
-     restoreSlots(ctx._stack.pop());ctx.intent=ctx.type||"lease";return;}
+   if(/\b(go back|previous search|earlier search|back to that)\b/.test(t)){
+     if(ctx._stack&&ctx._stack.length){restoreSlots(ctx._stack.pop());ctx.intent=ctx.type||"lease";}
+     ctx._asked=true;return;}
    /* context stack: a substantive new hunt pushes the prior hunt so
       corrections/follow-ups keep it and "go back" can restore it */
-   var _newHunt=_sig.type&&ctx.type&&_sig.type!==ctx.type&&!_sig.correction;
+   var _segWord=/\bsuv\b/.test(t)?"suv":/\btruck\b/.test(t)?"truck":/\bsedan\b/.test(t)?"sedan":null;
+   var _newHunt=(ctx.type&&((_sig.type&&_sig.type!==ctx.type)||(_sig.correction&&_segWord&&_segWord!==ctx.segment)||(_sig.correction&&/\bev\b|electric/.test(t)&&!ctx.ev)));
    if(_newHunt){ctx._stack=ctx._stack||[];ctx._stack.push(snapshotSlots());
      if(ctx._stack.length>5)ctx._stack.shift();}
    var prev={budget:ctx.budget,model:ctx.model,modelKey:ctx.modelKey,brand:ctx.brand,car:ctx.car,zip:ctx.zip,type:ctx.type,segment:ctx.segment,ev:ctx.ev};
@@ -3280,6 +3288,56 @@ function kbLookup(text){
    }
    if(ctx.model&&ctx.budget&&!ctx.type)ctx.type="lease"; /* "Tacoma under $400" = lease hunt */
    if(ctx.cheapest)ctx._asked=true;
+
+   /* ===== Intent & Context Engine v3 (2026-12-16 audit) =====
+      Analytics zero-results + messy-query audit fixes. Explicit slots
+      only; unknown/used/greeting get honest info, never fake deals. */
+   ctx.usedInfo=/\bused\b|\bpre[- ]owned\b|\bcpo\b/.test(t)&&!/\bused to\b/.test(t);
+   ctx.greeting=/^(hi|hello|hey|help|what can you do|who are you)\b/.test(t.trim());
+   if(ctx.greeting||ctx.usedInfo)ctx.intent="info";
+   if(followup&&!/\bsame but\b/.test(t)&&prev.model&&!ctx.model&&!kbAll(stripped).length&&ctx.intent!=="compare"){
+     ctx.model=prev.model;ctx.modelKey=prev.modelKey;ctx.brand=prev.brand;ctx.car=prev.car;}
+   /* budget stated as amount per month, with or without $ / under */
+   var _bm=t.match(/(?:^|\b)(\d{3,4})\s*(?:\/mo|per month|a month|monthly)\b/);
+   if(_bm&&!ctx.budget&&ctx.type!=="service")ctx.budget=parseInt(_bm[1],10);
+   if(ctx.budget&&ctx.budget>=10000&&/\bused\b/.test(t))ctx.budget=null; /* used price != monthly budget */
+   /* APR cap: "1.9% apr", "apr under 2%", "finance under two percent" */
+   var _apr=t.match(/(\d+(?:\.\d+)?)\s*%\s*apr/)||t.match(/apr\s*(?:under|below|max|up to|at most)?\s*(\d+(?:\.\d+)?)\s*%/)||t.match(/(?:under|below|max|up to)\s*(\d+(?:\.\d+)?)\s*%\s*(?:apr|interest|finance)/);
+   if(_apr){ctx.type="finance";ctx.aprMax=parseFloat(_apr[1]);ctx.zeroApr=ctx.aprMax===0;if(ctx.budget!==null&&ctx.budget!==undefined&&ctx.budget<=10)ctx.budget=null;}
+   else if(_sig.type&&_sig.type!=="finance"&&!followup)ctx.aprMax=null;
+   if(ctx.zeroApr){ctx.aprMax=0;ctx.type="finance";}
+   /* cash-back / rebate is finance cash, not cash purchase, not service */
+   if(/\bcash ?back\b|\brebate\b|\bbonus cash\b|\bcustomer cash\b/.test(t)){
+     ctx.cashBack=true;ctx.type="finance";ctx.intent="finance";ctx.svc=null;
+     if(ctx.car==="back"||ctx.car==="rebate"||ctx.car==="bonus")ctx.car="";}
+   else if(_sig.type&&_sig.type!=="finance"&&!followup)ctx.cashBack=false;
+   /* powertrain / transmission / fuel slots, stripped from car search */
+   ctx.phev=/\bphev\b/.test(t)||(followup&&ctx.phev);
+   ctx.hybrid=/\bhybrid\b/.test(t)||ctx.phev||(followup&&ctx.hybrid);
+   if(ctx.phev)ctx.ev=false;
+   if(ctx.hybrid&&/\bsuv\b/.test(t)&&!ctx.model)ctx.segment="suv";
+   ctx.manual=/\bmanual\b|\bstick shift\b/.test(t)||(followup&&ctx.manual);
+   ctx.diesel=/\bdiesel\b/.test(t)||(followup&&ctx.diesel);
+   if(["manual","diesel","hybrid","phev","seater","minivan","again","actually"].indexOf(ctx.car)>=0)ctx.car="";
+   /* third row / minivan: segment suv + explicit thirdRow filter */
+   if(/\bthird row\b|\b7 seats?\b|\b7 seater\b|\bseven seater\b|\bminivan\b|\b8 seats?\b/.test(t)){
+     ctx.thirdRow=true;if(!ctx.model)ctx.segment="suv";if(!ctx.type)ctx.type="lease";ctx.car=ctx.model?ctx.car:"";}
+   else if(!followup)ctx.thirdRow=false;
+   /* expiring soon / by a date: dated offers expiring within 21 days */
+   ctx.expiring=/\bexpiring\b|\bends soon\b|\blast chance\b/.test(t)||(followup&&ctx.expiring);
+   if(ctx.expiring&&!ctx.model)ctx.car="";
+   /* miles/term words must not leak into car search */
+   if(/^\d+k?\s*miles/.test(ctx.car||"")||ctx.car==="miles year"||ctx.car==="miles")ctx.car="";
+   if(ctx.milesYr&&ctx.car&&/miles/.test(ctx.car))ctx.car=ctx.model?ctx.car:"";
+   /* follow-up type switch keeps hunt: "lease again", "actually finance" after compare */
+   if(/\blease again\b|\bback to lease\b/.test(t)){ctx.type="lease";ctx.intent="lease";ctx.zeroApr=false;ctx.aprMax=null;ctx.car=ctx.model?ctx.car:"";}
+   if(correction&&_sig.type){ctx.type=_sig.type;ctx.intent=_sig.type;
+     if(ctx.compare&&ctx.compare.length>=2&&!kbAll(stripped).length){ctx.intent="compare";ctx.car="";}
+     if(ctx.car==="actually"||ctx.car==="again")ctx.car=ctx.model?ctx.car:"";}
+   /* bare model/brand/cheapest/under-$X: lease is the stated default hunt
+      only when a budget/model exists; bare cheapest stays ambiguous */
+   if(!ctx.type&&(ctx.model||ctx.brandSlot)&&ctx.budget)ctx.type="lease";
+   if(!ctx.type&&ctx.model&&!ctx.greeting&&!ctx.usedInfo)ctx.type="lease";
    /* confidence: slots filled vs ambiguity that changes results */
    var filled=[ctx.type,ctx.model||ctx.segment||ctx.ev,ctx.budget,ctx.zip].filter(Boolean).length;
    ctx.confidence=Math.min(1,0.3+0.14*filled+(_sig.explicit?0.2:0)+(ctx.zeroApr||ctx.zeroDown?0.1:0)+(ctx.fuzzy?-0.15:0));
@@ -3307,6 +3365,14 @@ function kbLookup(text){
      if(ctx.term&&s.termVal&&s.termVal!==ctx.term)return false;
      if(ctx.downMax&&s.type==="lease"&&dueEff(s)!==null&&dueEff(s)>ctx.downMax)return false;
      if(ctx.awd&&!/awd|4wd|all-wheel|xdrive|quattro|4matic/i.test(vt))return false;
+     if(ctx.aprMax!==null&&ctx.aprMax!==undefined&&!(s.type==="finance"&&s.aprVal!==null&&s.aprVal!==undefined&&s.aprVal<=ctx.aprMax))return false;
+     if(ctx.cashBack&&!(s.type==="finance"&&s.cashVal))return false;
+     if(ctx.phev&&!/phev|plug-in/i.test(vt))return false;
+     else if(ctx.hybrid&&!/hybrid|phev|plug-in/i.test(vt))return false;
+     if(ctx.manual&&!/manual|stick/i.test(vt))return false;
+     if(ctx.diesel&&!/diesel|duramax|power stroke|cummins/i.test(vt))return false;
+     if(ctx.thirdRow&&!/highlander|grand highlander|pilot|telluride|palisade|pathfinder|ascent|cx-90|atlas|traverse|tahoe|suburban|yukon|escalade|wagoneer|durango|explorer|armada|qx60|qx80|mdx|x7|gls|q7|q8|sienna|odyssey|carnival|pacifica|grand caravan|model x|ev9|ioniq 9|vistiq|lyriq|gravity|r1s/.test(vt))return false;
+     if(ctx.expiring){if(!s.exp)return false;var _ed=new Date(s.exp+"T12:00:00"),_now=new Date();if(isNaN(_ed)||(_ed-_now)>21*864e5||_ed<_now)return false;}
      return true;});
  }
  function answer(){
@@ -3325,6 +3391,10 @@ function kbLookup(text){
        [["widen","Widen search"],["show","See results below ↓"]]);
      return;}
    ctx._cheaperTyped=false;
+   if(ctx.usedInfo){say("Honest answer: SpecialsOnly tracks <b>new-car dealer specials</b> — lease, finance and service offers from franchised dealers. We do not list used-car inventory, so I will not pretend these are used deals. Want the closest new-car lease or finance special instead?",
+       [["ev","EV lease under $300/mo advertised"],["zero","$0-down leases"],["show","Browse specials ↓"]]);return;}
+   if(ctx.greeting){say("Hi — tell me a car, a budget, or a service and I will rank published dealer specials by real monthly cost, money down included. Try <b>\u201cTacoma lease under $400\u201d</b>, <b>\u201czero percent APR deals\u201d</b>, or <b>\u201coil change for my LX470\u201d</b>.",
+       [["ev","EV lease under $300/mo advertised"],["oil","Oil change under $60"],["show","Browse specials ↓"]]);return;}
    if(ctx.intent==="info"&&/total cost|own|insurance/.test(String(ctx._lastText||"").toLowerCase())){
      say("The <b>total cost to own</b> is the payment plus insurance, gas or charging, and maintenance and tires. A $300/mo lease is often $600+/mo all-in. Every deal card here shows that as an honest <b>range</b> — tap <b>see the math</b> on any card, and change your ZIP, miles a year and gas price in Browse or at <a href=\"/total-cost-to-own/\">total cost to own</a>. If an ad does not state enough to work out the payment, we show running costs only and say so. What car or budget are you looking for?",
        [["ev","EV lease under $300/mo advertised"],["zero","$0-down leases"],["show","Browse specials ↓"]]);return;}
@@ -4935,6 +5005,7 @@ function priceBounds(){
   return {min:min,max:max};
 }
 function specialMatches(s,toks,skipSearch,skipModule,skipChat,skipBrand){
+  if(window.__sharedDeal&&cmpKey(s)===window.__sharedDeal&&!isExpiredB(s)) return true; /* share deep-link: exact tile always shows */
   if(isExpiredB(s)) return false;
   if(radiusActive()&&!s.online){
     var rd=dealerByKey[s.key];
@@ -4947,6 +5018,14 @@ function specialMatches(s,toks,skipSearch,skipModule,skipChat,skipBrand){
     if(cf.segment&&SEG_BROWSE[cf.segment]&&!segHitBrowse(s,SEG_BROWSE[cf.segment])) return false;
     if(cf.zeroDown&&s.type==="lease"&&dueEffB(s)!==0) return false;
     if(cf.zeroApr&&s.aprVal!==0) return false;
+    if(cf.aprMax!==null&&cf.aprMax!==undefined&&!(s.type==="finance"&&s.aprVal!==null&&s.aprVal!==undefined&&s.aprVal<=cf.aprMax)) return false;
+    if(cf.cashBack&&!(s.type==="finance"&&s.cashVal)) return false;
+    if(cf.phev&&!/phev|plug-in/i.test(s.vehicle+" "+s.title)) return false;
+    else if(cf.hybrid&&!/hybrid|phev|plug-in/i.test(s.vehicle+" "+s.title)) return false;
+    if(cf.manual&&!/manual|stick/i.test(s.vehicle+" "+s.title)) return false;
+    if(cf.diesel&&!/diesel|duramax|power stroke|cummins/i.test(s.vehicle+" "+s.title)) return false;
+    if(cf.thirdRow&&!/highlander|grand highlander|pilot|telluride|palisade|pathfinder|ascent|cx-90|atlas|traverse|tahoe|suburban|yukon|escalade|wagoneer|durango|explorer|armada|qx60|qx80|mdx|x7|gls|q7|q8|sienna|odyssey|carnival|pacifica|grand caravan|model x|ev9|ioniq 9|vistiq|lyriq|gravity|r1s/i.test(s.vehicle+" "+s.title)) return false;
+    if(cf.expiring){if(!s.exp)return false;var _ed2=new Date(s.exp+"T12:00:00"),_now2=new Date();if(isNaN(_ed2)||(_ed2-_now2)>21*864e5||_ed2<_now2)return false;}
     if(cf.brandOnly&&cf.brand&&s.brand.toLowerCase().indexOf(cf.brand.toLowerCase())<0) return false;
     if(cf.brandSlot&&s.brand.toLowerCase().indexOf(cf.brandSlot)<0) return false;
     if(cf.exclusions&&cf.exclusions.length&&cf.exclusions.some(function(x){return x==="electric"?EV_RE.test(s.brand+" "+s.vehicle):(s.brand.toLowerCase().indexOf(x)>=0||(s.vehicle+" "+s.title).toLowerCase().indexOf(x)>=0);})) return false;
@@ -5203,8 +5282,9 @@ function specialCard(s){
   var vehicle=_mismatch?'<p class="vehicle">'+esc(displayTitleB(s))+"</p>"
      :(s.vehicle&&_core11(s.vehicle)!==_core11(heading)&&_core11(heading).indexOf(_core11(s.vehicle))<0)?'<p class="vehicle">'+esc(normCaseB(sanitizeTitleB(s,s.vehicle)))+"</p>":""; /* OCD11 dedupe subtitle */
   var saved=!!savedIds[saveKey(s)];
-  return '<article class="card">'
-    +'<div class="card-top"><span class="badge '+s.type+'">'+s.type+"</span>"+ratingHtml(s)+(s.exp?"":expLabel(s))
+  var _dk=cmpKey(s),_dks=[_dk].concat((s._similar||[]).map(cmpKey)).join("\u0001");
+  return '<article class="card'+(window.__sharedDeal&&_dks.split("\u0001").indexOf(window.__sharedDeal)>=0?" shared-highlight":"")+'" data-deal-key="'+esc(_dk)+'" data-deal-keys="'+esc(_dks)+'">'
+    +'<div class="card-top"><span class="badge '+s.type+'">'+s.type+"</span>"+(window.__sharedDeal&&_dks.split("\u0001").indexOf(window.__sharedDeal)>=0?'<span class="shared-badge">Shared deal</span>':"")+ratingHtml(s)+(s.exp?"":expLabel(s))
     +'<button type="button" class="heart'+(saved?" on":"")+'" data-save="'+esc(saveKey(s))+'" aria-label="Save this deal">'+(saved?"♥":"♡")+"</button></div>"
     +priceBlock
     +"<h3>"+esc(normCaseB(heading))+"</h3>"+vehicle+msrpHtml(s)
@@ -5215,7 +5295,7 @@ function specialCard(s){
     +catchHtml(s)+similarHtml(s)+(window.__tco?window.__tco.html(s,tm!==null?tm:(s.type==="finance"&&s.priceKind==="dollar"?s.priceVal:null)):"")+(window.__inc?window.__inc.html(s,tm!==null?tm:(s.type==="finance"&&s.priceKind==="dollar"?s.priceVal:null)):"")
     +terms
     +'<div class="card-foot"><button type="button" class="btn'+(compareIds.indexOf(cmpKey(s))>=0?" is-in-compare":"")+'" data-compare="'+esc(cmpKey(s))+'" aria-pressed="'+(compareIds.indexOf(cmpKey(s))>=0)+'">'+(compareIds.indexOf(cmpKey(s))>=0?"✓ In compare":"＋ Compare")+'</button>'
-    +'<button type="button" class="btn share-btn" data-share="1" data-share-title="'+esc((s.vehicle||s.title)+" — "+(tm!==null?fmtMo(tm)+"/mo real cost":s.type==="lease"&&s.priceVal!==null?fmtMo(s.priceVal)+"/mo advertised"+(dueEffB(s)?" + "+fmtMo(dueEffB(s))+" due (term not stated)":dueEffB(s)===0?" · $0 down":" (due not stated)"):s.price||""))+'" data-share-text="'+esc("The catch, in plain words: "+((catchHtml(s).replace(/<[^>]+>/g,"").replace("The catch, in plain words:","").trim())||"Confirm eligibility, fees, and expiration with the dealer.")+" "+s.dealer+" · "+cityStateB(s)+(s.exp?" · ends "+s.exp:"")+". Ranked by real monthly cost on SpecialsOnly.")+'" data-share-q="'+esc(s.vehicle||s.title)+'" data-share-type="'+esc(s.type)+'">Share</button>'
+    +'<button type="button" class="btn share-btn" data-share="1" data-share-title="'+esc((s.vehicle||s.title)+" — "+(tm!==null?fmtMo(tm)+"/mo real cost":s.type==="lease"&&s.priceVal!==null?fmtMo(s.priceVal)+"/mo advertised"+(dueEffB(s)?" + "+fmtMo(dueEffB(s))+" due (term not stated)":dueEffB(s)===0?" · $0 down":" (due not stated)"):s.price||""))+'" data-share-text="'+esc("The catch, in plain words: "+((catchHtml(s).replace(/<[^>]+>/g,"").replace("The catch, in plain words:","").trim())||"Confirm eligibility, fees, and expiration with the dealer.")+" "+s.dealer+" · "+cityStateB(s)+(s.exp?" · ends "+s.exp:"")+". Ranked by real monthly cost on SpecialsOnly.")+'" data-share-q="'+esc(s.vehicle||s.title)+'" data-share-type="'+esc(s.type)+'" data-share-deal="'+esc(cmpKey(s))+'">Share</button>'
     +'<a class="source primary" data-outbound="1" data-dealer-name="'+esc(s.dealer)+'" data-brand="'+esc(s.brand)+'" data-city="'+esc(s.city)+'" data-offer-type="'+s.type+'" data-price="'+esc(s.price||"")+'" data-title="'+esc(s.title)+'" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'
     +(s.online?(s.site?esc(s.site):"Main website")+" ↗":"See dealer offer ↗")+"</a></div>"
     +checkedLine(s)+"</article>";
@@ -5240,7 +5320,8 @@ function specialRow(s){
   var _head=s.vehModel&&s.vehicle&&norm(displayTitleB(s)).indexOf(norm(s.vehModel))<0?s.vehicle:displayTitleB(s);
   var _sub=s.vehModel&&norm(displayTitleB(s)).indexOf(norm(s.vehModel))<0?displayTitleB(s):s.vehicle;
   var _core11r=function(x){return norm(x).replace(/\b(lease|new|offer|20[12]\d)\b/g," ").replace(/\bthat 1\b/g,"that one").replace(/\s+/g," ").trim();};var _dup=_sub&&(_core11r(_head).indexOf(_core11r(_sub))>=0||_core11r(_sub).indexOf(_core11r(_head))>=0); /* OCD11 dedupe subtitle */
-  return "<tr>"
+  var _dk2=cmpKey(s),_dks2=[_dk2].concat((s._similar||[]).map(cmpKey)).join("\u0001");
+  return "<tr"+(window.__sharedDeal&&_dks2.split("\u0001").indexOf(window.__sharedDeal)>=0?' class="shared-highlight"':"")+' data-deal-key="'+esc(_dk2)+'" data-deal-keys="'+esc(_dks2)+'">'
     +'<td class="t-price '+s.type+'">'+_priceCell+'<div class="t-sub">'+s.type.charAt(0).toUpperCase()+s.type.slice(1)+"</div>"+ratingHtml(s)+"</td>"
     +'<td><span class="t-title">'+esc(normCaseB(_head))+"</span>"
     +(_sub&&!_dup?'<div class="t-sub">'+esc(normCaseB(sanitizeTitleB(s,_sub)))+"</div>":"")
@@ -5404,6 +5485,14 @@ function render(){
     +(units.length<totalSpecials?" grouped offers ("+fmtNum(totalSpecials)+" specials)":"");
   $("moreBtn").textContent="Show more specials";
   renderChips();
+  if(window.__sharedDeal){
+    var _sdEl=null;
+    document.querySelectorAll("[data-deal-keys]").forEach(function(el){if(!_sdEl&&el.getAttribute("data-deal-keys").split("\u0001").indexOf(window.__sharedDeal)>=0)_sdEl=el;});
+    if(!_sdEl){var _sdi=units.findIndex(function(u){return cmpKey(u)===window.__sharedDeal||(u._similar||[]).some(function(x){return cmpKey(x)===window.__sharedDeal;});});
+      if(_sdi>=shown){state.shown=_sdi+1;render();return;}}
+    else if(!window.__sharedScrolled){window.__sharedScrolled=true;window.__initialTopPending=false;
+      setTimeout(function(){try{_sdEl.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){_sdEl.scrollIntoView();}},350);}
+  }
   renderBest();
   if(typeof refreshBrandOptions==="function")refreshBrandOptions(); /* OCD13 brand counts respect active module/filters combo */
   updateModules();
@@ -5679,6 +5768,7 @@ function syncHash(){
   if(state.type!=="all") p.set("type",state.type);
   if(state.cat) p.set("cat",state.cat);
   if(state.module) p.set("module",state.module);
+  if(window.__sharedDeal) p.set("deal",window.__sharedDeal); /* share deep-link survives render */
   if(els.q.value.trim()) p.set("q",els.q.value.trim());
   if(appliedCity) p.set("city",appliedCity);
   ["brand","preset","pkind","exp","term","miles","due","coverage"].forEach(function(k){
@@ -5715,6 +5805,7 @@ function loadHash(){
       if(!p.get("type")) setType(mm.type);
     }
     if(p.get("q")) els.q.value=p.get("q");
+    if(p.get("deal")){window.__sharedDeal=p.get("deal");window.__sharedScrolled=false;window.__initialTopPending=false;}
     /* Legacy region/county hash params are ignored — geography is
        handled by the location radius slider now. */
     refreshCities();
@@ -5889,7 +5980,7 @@ window.addEventListener("hashchange",function(){ /* OCD10 hashchange applies fil
   if(view&&!hasFilter){if(window.__setView)window.__setView(view);return;}
   els.q.value="";els.dealer.value="";els.pmin.value="";els.pmax.value="";pendingSelect={};
   ["brand","preset","pkind","exp","term","miles","due","coverage"].forEach(function(k){els[k].value="";});
-  appliedCity="";els.city.value="";state.cat="";state.module="";state.chat=null;try{window.__chatIntent=null;}catch(e){}
+  appliedCity="";els.city.value="";state.cat="";state.module="";state.chat=null;window.__sharedDeal=null;try{window.__chatIntent=null;}catch(e){}
   state.layout="cards";syncLayoutToggle11();setType("all");els.sort.value="true-asc";syncCats();
   loadHash();refreshFilterOptions();
   if(window.__setView)window.__setView(view||"browse");
@@ -6249,13 +6340,19 @@ window.addEventListener("pageshow",function(){renderTray();});
    requestAnimationFrame(function(){t.classList.add("show")});
    clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600);
  }
- function shareUrl(q,type){
+ function shareUrl(q,type,deal){
    var u=new URL("https://specialsonly.com/");
    u.searchParams.set("utm_source","share");
-   u.searchParams.set("utm_medium","deal");
-   var hash=new URLSearchParams();
+   u.searchParams.set("utm_medium",deal?"deal":"site");
+   /* deep-link the exact state being shared, never bare homepage:
+      keep category/module/search from the current hash, drop budget/
+      segment caps that could hide the shared tile for the recipient */
+   var hash=new URLSearchParams(location.hash.replace(/^#/,""));
+   ["budget","seg","ev","zeroDown","trueCap","pmin","pmax","dealer","city"].forEach(function(k){hash.delete(k);});
+   if(deal||q||type||hash.get("module")||hash.get("cat"))hash.set("view","browse");
    if(type)hash.set("type",type);
    if(q)hash.set("q",q);
+   if(deal)hash.set("deal",deal);else hash.delete("deal");
    var h=hash.toString();
    return u.toString()+(h?"#"+h:"");
  }
@@ -6283,14 +6380,15 @@ window.addEventListener("pageshow",function(){renderTray();});
      }catch(e){fail();}
    }
  }
- window.__shareDeal=function(title,text,q,type){doShare(title,text,shareUrl(q,type));};
+ window.__shareDeal=function(title,text,q,type,deal){doShare(title,text,shareUrl(q,type,deal));};
  document.addEventListener("click",function(e){
    var b=e.target.closest("[data-share]");
    if(b){
      window.__shareDeal(b.getAttribute("data-share-title")||"SpecialsOnly deal",
        b.getAttribute("data-share-text")||"",
        b.getAttribute("data-share-q")||"",
-       b.getAttribute("data-share-type")||"");
+       b.getAttribute("data-share-type")||"",
+       b.getAttribute("data-share-deal")||"");
      return;
    }
    if(e.target.closest("#siteShareBtn")){
