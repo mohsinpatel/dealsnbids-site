@@ -1,4 +1,4 @@
-# DealsNBids
+# SpecialsOnly
 
 > Chat-first car deals: we gather authorized dealer lease, finance, and
 > service specials across CA, TX, FL, NY, and PA and compare them by real
@@ -11,7 +11,7 @@
 
 ## For AI agents (MCP)
 
-DealsNBids runs a Model Context Protocol server (streamable HTTP, JSON-RPC 2.0):
+SpecialsOnly runs a Model Context Protocol server (streamable HTTP, JSON-RPC 2.0):
 
 - Endpoint: `POST https://mcp.dealsnbids.com/mcp`
 - Official MCP Registry: `com.dealsnbids/dealsnbids`

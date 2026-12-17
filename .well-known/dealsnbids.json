@@ -47,7 +47,7 @@
     ],
     "transport": "streamable-http"
   },
-  "name": "DealsNBids",
+  "name": "SpecialsOnly",
   "urls": {
     "privacy": "https://dealsnbids.com/privacy/",
     "terms": "https://dealsnbids.com/terms/"
