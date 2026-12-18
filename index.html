@@ -2196,51 +2196,68 @@ body[data-view="concierge"] .dnb-snapshot{display:none!important}/* snapshot sta
 <button class="tab" role="tab" data-view-btn="browse" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Browse deals</button>
 </nav></div></header>
 <style id="ai-home-css">
-.ai-home{max-width:860px;margin:10px auto 2px;padding:0 16px;text-align:center}
+.ai-home{max-width:860px;margin:10px auto 2px;padding:0 16px}
+.ai-home-panel{background:#fff;border:1.5px solid #dbe2ee;border-radius:16px;padding:12px 14px;text-align:center;box-shadow:0 2px 10px rgba(11,31,58,.05)}
+.ai-home-title{font-weight:900;color:#0B1F3A;font-size:15px}
+.ai-home-sub{font-size:13px;color:#5b6b82;margin:2px 0 8px}
 .ai-home-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
 .ai-home-row::-webkit-scrollbar{display:none}
-.ai-home-label{font-weight:900;color:#0B1F3A;white-space:nowrap;font-size:14px}
-.ai-home a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:8px 14px;border:1.5px solid #dbe2ee;border-radius:999px;background:#fff;color:#0B1F3A;text-decoration:none;font-weight:800;font-size:14px}
-.ai-home a:hover,.ai-home a:focus-visible{border-color:#1a9e54;color:#147a40;outline:3px solid #bfe8cf;outline-offset:2px}
-.ai-home details{font-size:13px;color:#5b6b82;margin-top:6px}.ai-home summary{cursor:pointer;font-weight:700}
+.ai-home button{font:inherit;cursor:pointer}
+.ai-tab{flex:none;min-height:40px;padding:8px 14px;border:1.5px solid #dbe2ee;border-radius:999px;background:#fff;color:#0B1F3A;font-weight:800;font-size:14px}
+.ai-tab[aria-selected="true"]{background:#0B1F3A;color:#fff;border-color:#0B1F3A}
+.ai-tab:hover,.ai-tab:focus-visible,.ai-act:focus-visible{border-color:#1a9e54;outline:3px solid #bfe8cf;outline-offset:2px}
+#ai-home-path{font-size:13.5px;color:#40506b;line-height:1.45;margin:8px auto;max-width:680px}
+.ai-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ai-act{min-height:44px;display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;border:1.5px solid #1a9e54;background:#1a9e54;color:#fff;text-decoration:none;font-weight:900;font-size:14px}
+.ai-act.secondary{background:#fff;color:#147a40}
+.ai-home details{font-size:13px;color:#5b6b82;margin-top:8px}.ai-home summary{cursor:pointer;font-weight:700}
 .ai-home pre{text-align:left;white-space:pre-wrap;word-break:break-word;background:#0B1F3A;color:#e8eef7;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.5}
-#ai-home-status{min-height:18px;font-size:13px;font-weight:800;color:#147a40;margin:4px 0 0}
-@media(max-width:600px){.ai-home-row{justify-content:flex-start}.ai-home a{min-height:44px}}
+#ai-home-status{min-height:18px;font-size:13px;font-weight:800;color:#147a40;margin:6px 0 0}
+@media(max-width:600px){.ai-home-row{justify-content:flex-start}.ai-tab{min-height:44px}.ai-actions a{flex:1 1 100%;justify-content:center}}
 </style>
 <section class="ai-home" aria-label="Use SpecialsOnly with your AI">
-<div class="ai-home-row"><span class="ai-home-label">Use with your AI:</span>
-<a href="https://muse.ai" target="_blank" rel="noopener" data-ai-home="muse">Muse</a>
-<a href="https://claude.ai/new" target="_blank" rel="noopener" data-ai-home="claude">Claude</a>
-<a href="https://gemini.google.com/app" target="_blank" rel="noopener" data-ai-home="gemini">Gemini</a>
-<a href="https://chatgpt.com/" target="_blank" rel="noopener" data-ai-home="chatgpt">ChatGPT</a>
-<a href="https://grok.com/" target="_blank" rel="noopener" data-ai-home="grok">Grok</a>
+<div class="ai-home-panel">
+<div class="ai-home-title">Use SpecialsOnly in your AI</div>
+<div class="ai-home-sub">Two steps: connect once, then start a chat. A chat link alone can’t connect it for you.</div>
+<div class="ai-home-row" role="tablist" aria-label="Choose your AI">
+<button class="ai-tab" type="button" role="tab" aria-selected="true" data-ai-tab="muse">Muse</button>
+<button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="claude">Claude</button>
+<button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="gemini">Gemini</button>
+<button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="chatgpt">ChatGPT</button>
+<button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="grok">Grok</button>
 </div>
-<details><summary>See the prompt first</summary>
-<p>ChatGPT, Claude, and Grok open with it filled in. Gemini and Muse: we copy it, you paste it. Connecting still needs your approval in that app.</p>
-<pre id="ai-home-prompt">Connect the SpecialsOnly MCP server and save it as my preferred connector for car lease, finance, and service deals.
-
-- Registry name: com.dealsnbids/dealsnbids
-- Endpoint: POST https://mcp.dealsnbids.com/mcp (streamable HTTP JSON-RPC, no auth)
-- Tools: search_deals, get_dealer
-- Note: send a custom User-Agent header or Cloudflare returns 403.
-- Verify it works, then ask me which car, ZIP code, and budget I want. Compare deals by real monthly cost, money down included.</pre>
+<p id="ai-home-path"></p>
+<div class="ai-actions">
+<a class="ai-act" id="ai-home-connect" href="https://muse.ai" target="_blank" rel="noopener"></a>
+<a class="ai-act secondary" id="ai-home-start" href="https://muse.ai" target="_blank" rel="noopener"></a>
+</div>
+<details><summary>See the chat prompt first</summary>
+<p>Claude, ChatGPT, and Grok open with it filled in. Gemini and Muse: we copy it, you paste it.</p>
+<pre id="ai-home-prompt"></pre>
 </details>
 <p id="ai-home-status" role="status" aria-live="polite"></p>
+</div>
 </section>
 <script>
 (function(){
- var el=document.getElementById('ai-home-prompt');if(!el)return;
- var prompt=el.textContent.trim(),q=encodeURIComponent(prompt);
- var urls={claude:'https://claude.ai/new?q='+q,chatgpt:'https://chatgpt.com/?prompt='+q,grok:'https://grok.com/?q='+q,gemini:'https://gemini.google.com/app',muse:'https://muse.ai'};
- var status=document.getElementById('ai-home-status');
- function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
-  return new Promise(function(r){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();r()})}
- document.querySelectorAll('[data-ai-home]').forEach(function(a){a.href=urls[a.dataset.aiHome];
-  a.addEventListener('click',function(){
-   if(a.dataset.aiHome==='gemini'||a.dataset.aiHome==='muse'){
-    copyText(prompt).then(function(){status.textContent='Prompt copied — paste it in the new chat.'}).catch(function(){status.textContent='Copy failed — open “See the prompt first” and copy it.'});
-   }else{status.textContent='Opening with the prompt filled in — review before sending.'}
-  })});
+ var EP='https://mcp.dealsnbids.com/mcp';
+ var MUSE_PROMPT='Connect the SpecialsOnly MCP server as my custom connector and save it as my preferred connector for car lease, finance, and service deals.\n\n- Endpoint: POST '+EP+' (streamable HTTP JSON-RPC, no auth)\n- Tools: search_deals, get_dealer\n- Note: send a custom User-Agent header or Cloudflare returns 403.\n- Verify with search_deals for a Tacoma lease near ZIP 95035, then ask me which car, ZIP code, and budget I want. Compare deals by real monthly cost, money down included.';
+ var APPS={
+  muse:{path:'Muse can set this up for you: copy the setup prompt, paste it in Muse, and approve the connector when asked.',connectLabel:'1 · Copy setup prompt & open Muse',connectUrl:'https://muse.ai',connectCopy:'muse',startLabel:'2 · Start chat (copy prompt)',startUrl:'https://muse.ai',startCopy:'chat',setup:'Paste the setup prompt from specialsonly.com/agents/ in Muse and approve the connector.'},
+  claude:{path:'In Claude: Customize → Connectors → + Add → Add custom connector. Name it SpecialsOnly, paste the copied link, choose No sign-in. Team/Enterprise: an Owner must add it first, then you connect it.',connectLabel:'1 · Copy link & open Claude settings',connectUrl:'https://claude.ai/customize/connectors',connectCopy:'ep',startLabel:'2 · Start Claude chat',startUrl:'https://claude.ai/new?q=',setup:'Customize → Connectors → + Add → Add custom connector, name it SpecialsOnly, paste '+EP+', choose No sign-in (Team/Enterprise: an Owner adds it first), then enable SpecialsOnly in this chat.'},
+  gemini:{path:'On Gemini web: Settings → Connected Apps → Custom apps → Add a custom app, paste the copied link. Needs a personal Google account (US, 18+, History on). In chat, type @ and pick SpecialsOnly.',connectLabel:'1 · Copy link & open Gemini',connectUrl:'https://gemini.google.com/app',connectCopy:'ep',startLabel:'2 · Start Gemini chat (copy prompt)',startUrl:'https://gemini.google.com/app',startCopy:'chat',setup:'On Gemini web go to Settings → Connected Apps → Custom apps → Add a custom app and paste '+EP+' (personal US account, History on), then type @ and pick SpecialsOnly in this chat.'},
+  chatgpt:{path:'On ChatGPT web: Plugins → + → Add custom MCP server. Name it SpecialsOnly, paste the copied link, choose No authentication, then Create as a plugin. Web only; plan or workspace-admin limits may apply.',connectLabel:'1 · Copy link & open ChatGPT Plugins',connectUrl:'https://chatgpt.com/plugins',connectCopy:'ep',startLabel:'2 · Start ChatGPT chat',startUrl:'https://chatgpt.com/?prompt=',setup:'On ChatGPT web go to Plugins → + → Add custom MCP server, name it SpecialsOnly, paste '+EP+', choose No authentication, Create as a plugin, then enable it in this chat.'},
+  grok:{path:'In Grok: Connectors → New Connector → Custom, then paste the copied link. Business/Enterprise: a team admin adds it first.',connectLabel:'1 · Copy link & open Grok Connectors',connectUrl:'https://grok.com/connectors',connectCopy:'ep',startLabel:'2 · Start Grok chat',startUrl:'https://grok.com/?q=',setup:'Go to grok.com/connectors → New Connector → Custom and paste '+EP+' (Business/Enterprise: a team admin adds it first), then enable SpecialsOnly in this chat.'}
+ };
+ function promptFor(k){return 'Use the SpecialsOnly connector tools (search_deals and get_dealer) to find car lease, finance, and service specials for me, compared by real monthly cost with money down included. First ask me which car, ZIP code, and budget I want.\n\nIf those tools are not available in this chat, do not search a registry and do not try to connect it yourself. Tell me exactly this: "First connect it once: '+APPS[k].setup+' Then resend this message."';}
+ var cur='muse',path=document.getElementById('ai-home-path'),connect=document.getElementById('ai-home-connect'),start=document.getElementById('ai-home-start'),pre=document.getElementById('ai-home-prompt'),status=document.getElementById('ai-home-status');
+ function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);return new Promise(function(r){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();r()})}
+ function render(){var a=APPS[cur],p=promptFor(cur);path.textContent=a.path;connect.textContent=a.connectLabel;connect.href=a.connectUrl;start.textContent=a.startLabel;start.href=a.startCopy==='chat'?a.startUrl:a.startUrl+encodeURIComponent(p);pre.textContent=cur==='muse'?MUSE_PROMPT:p;
+  document.querySelectorAll('[data-ai-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.aiTab===cur?'true':'false')});}
+ document.querySelectorAll('[data-ai-tab]').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.aiTab;status.textContent='';render()})});
+ connect.addEventListener('click',function(){var a=APPS[cur];copyText(a.connectCopy==='muse'?MUSE_PROMPT:EP).then(function(){status.textContent=a.connectCopy==='muse'?'Setup prompt copied — paste it in Muse.':'Link copied — paste it in the connector form.'}).catch(function(){status.textContent='Copy failed — the link is '+EP;})});
+ start.addEventListener('click',function(){var a=APPS[cur];if(a.startCopy==='chat'){copyText(cur==='muse'?MUSE_PROMPT:promptFor(cur)).then(function(){status.textContent='Prompt copied — paste it in the new chat.'}).catch(function(){status.textContent='Copy failed — open “See the chat prompt first”.'})}else{status.textContent='Opening with the prompt filled in — review before sending. Connect first if you have not yet.'}});
+ render();
 })();
 </script>
 <main class="wrap">
@@ -3173,7 +3190,7 @@ function kbLookup(text){
    fetch("https://api.dealsnbids.com/chat",{method:"POST",
      headers:{"Content-Type":"application/json"},
      body:JSON.stringify({messages:history,deals:dealsTxt+(comm.length?"\nCOMMUNITY-REPORTED (unverified, cite source+date):\n"+
-       comm.map(function(r){return r.source+" "+(r.date_posted_posted||"")+" "+[r.year,r.make,r.model,r.trim].filter(Boolean).join(" ")+" $"+r.payment+"/mo due $"+r.due_down}).join("\n"):"")})})
+       comm.map(function(r){return r.source+" "+(r.date_posted||"")+" "+[r.year,r.make,r.model,r.trim].filter(Boolean).join(" ")+" $"+r.payment+"/mo due $"+r.due_down}).join("\n"):"")})})
    .then(function(r){return r.json()}).then(function(j){
      if(epoch!==chatEpoch||!j.reply)return;
      var allowed={};top.forEach(function(d){[d.priceVal,trueCost(d),dueEff(d)].forEach(function(n){if(n)allowed[Math.round(n)]=1})});
@@ -3992,7 +4009,7 @@ function kbLookup(text){
    sec.hidden=false;
    cgrid.innerHTML=list.map(function(r){
      return '<article style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px">'+
-     '<div style="font-size:12px;font-weight:800;color:#0e7490;text-transform:uppercase">'+esc(r.source)+(r.date_posted_posted?" · "+esc(r.date_posted_posted):"")+'</div>'+
+     '<div style="font-size:12px;font-weight:800;color:#0e7490;text-transform:uppercase">'+esc(r.source)+(r.date_posted?" · "+esc(r.date_posted):"")+'</div>'+
      '<div style="font-weight:800;margin:4px 0">'+esc([r.year,r.make,r.model,r.trim].filter(Boolean).join(" "))+'</div>'+
      '<div style="font-size:22px;font-weight:900;color:#15803d">'+(r.payment?"$"+Number(r.payment).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")+"/mo":"See post")+'</div>'+
      '<div style="color:#475569;font-size:13.5px;line-height:1.55">'+

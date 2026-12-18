@@ -62,42 +62,43 @@ ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:
 <main>
 <h1>Use SpecialsOnly with your AI agent</h1>
 <p class="lead">Ask Muse, Claude, Gemini, ChatGPT, or Grok for the cheapest lease, finance, or service deal near you — compared by <b>real monthly cost</b> (advertised payment + money due when you sign spread over the term), not the teaser price. No account. No API key.</p>
-<div class="card" aria-labelledby="oneclick-h"><h3 id="oneclick-h">Start in one click</h3>
-<p>This exact prompt is sent or copied — review it first. ChatGPT, Claude, and Grok open with it filled in. Gemini and Muse have no reliable prefill link, so we copy it and open the app for you to paste. Connecting the MCP server still needs your approval in that app.</p>
-<pre id="oneclick-prompt">Connect the SpecialsOnly MCP server and save it as my preferred connector for car lease, finance, and service deals.
-
-- Registry name: com.dealsnbids/dealsnbids
-- Endpoint: POST https://mcp.dealsnbids.com/mcp (streamable HTTP JSON-RPC, no auth)
-- Tools: search_deals, get_dealer
-- Note: send a custom User-Agent header or Cloudflare returns 403.
-- Verify it works, then ask me which car, ZIP code, and budget I want. Compare deals by real monthly cost, money down included.</pre>
-<div class="ai-grid" role="group" aria-label="Open an AI assistant with this prompt">
-<a class="ai-btn" href="https://muse.ai" target="_blank" rel="noopener" data-ai="muse">Open in Muse</a>
-<a class="ai-btn" href="https://claude.ai/new" target="_blank" rel="noopener" data-ai="claude">Open in Claude</a>
-<a class="ai-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-ai="gemini">Open in Gemini</a>
-<a class="ai-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" data-ai="chatgpt">Open in ChatGPT</a>
-<a class="ai-btn" href="https://grok.com/" target="_blank" rel="noopener" data-ai="grok">Open in Grok</a>
+<div class="card" aria-labelledby="oneclick-h"><h3 id="oneclick-h">Two steps: connect once, then start a chat</h3>
+<p><b>A chat link alone cannot connect SpecialsOnly for you.</b> Claude, ChatGPT, Gemini, and Grok will not install a connector or save a preference from a prompt, and there is no registry listing for them to find. Connect it once in settings (step 1), then start a chat (step 2). Muse is the exception: paste the setup prompt and it can connect and save it for you.</p>
+<p>Connector URL (no account, no API key, no sign-in):</p>
+<pre id="endpoint">https://mcp.dealsnbids.com/mcp</pre>
+<button type="button" data-copy="endpoint">Copy connector URL</button>
+<div class="ai-grid" role="tablist" aria-label="Choose your AI" style="margin-top:18px">
+<button class="ai-btn" type="button" role="tab" aria-selected="true" data-ai-tab="muse">Muse</button>
+<button class="ai-btn" type="button" role="tab" aria-selected="false" data-ai-tab="claude">Claude</button>
+<button class="ai-btn" type="button" role="tab" aria-selected="false" data-ai-tab="gemini">Gemini</button>
+<button class="ai-btn" type="button" role="tab" aria-selected="false" data-ai-tab="chatgpt">ChatGPT</button>
+<button class="ai-btn" type="button" role="tab" aria-selected="false" data-ai-tab="grok">Grok</button>
 </div>
-<p class="ai-note">Gemini / Muse: prompt copied — paste it in the new chat. <button type="button" data-copy="oneclick">Copy prompt</button></p>
+<p id="ai-path"></p>
+<p><a class="ai-btn" id="ai-connect" href="https://muse.ai" target="_blank" rel="noopener"></a></p>
+<p><a class="ai-btn" id="ai-start" href="https://muse.ai" target="_blank" rel="noopener" style="background:#1a9e54;border-color:#1a9e54"></a></p>
+<p class="ai-note">ChatGPT, Claude, and Grok open step 2 with the prompt filled in. Gemini and Muse have no reliable prefill link, so we copy it and open the app for you to paste. Review the exact prompt:</p>
+<pre id="oneclick-prompt"></pre>
+<button type="button" data-copy="oneclick">Copy chat prompt</button>
 <p id="ai-status" role="status" aria-live="polite"></p></div>
-<div class="card"><h3>Muse</h3>
+<div class="card"><h3>Exact setup paths and limits</h3>
+<ul>
+<li><b>Muse:</b> paste the setup prompt below; Muse connects it and can save it as your preferred connector. Approve the connector when asked.</li>
+<li><b>Claude:</b> Customize → Connectors → + Add → Add custom connector → name <b>SpecialsOnly</b>, paste the URL, choose <b>No sign-in</b>. On Team/Enterprise an Owner must add it for the organization first; members then connect it. Free plans may allow only one custom connector.</li>
+<li><b>Gemini:</b> on the web, Settings → Connected Apps → Custom apps → Add a custom app, paste the URL. Personal Google account only (US, 18+, English, History on); work/school accounts use Gemini Enterprise, where a team admin adds it under Manage team → Connected apps → Add MCP Server. In chat, type <b>@</b> and pick SpecialsOnly so Gemini uses it.</li>
+<li><b>ChatGPT:</b> on the web, Plugins → + → Add custom MCP server → name <b>SpecialsOnly</b>, paste the URL, choose <b>No authentication</b>, accept the warning, Create as a plugin. Adding is web-only. Pro gets read/fetch tools (ours are read-only); Business/Enterprise/Edu workspaces may require an admin to create or publish it.</li>
+<li><b>Grok:</b> grok.com/connectors → New Connector → Custom, paste the URL. On Business/Enterprise a team admin provisions it first (console.x.ai → Grok Business → Connectors → + Add Connector → Other).</li>
+</ul>
+<p>If the assistant says the tools are not available, the connector is not connected or not enabled in that chat yet — finish step 1, enable SpecialsOnly in the chat, and resend. Do not ask it to search a registry; there is nothing for it to find there.</p></div>
+<div class="card"><h3>Muse setup prompt</h3>
 <p>Paste this to your Muse once. It saves SpecialsOnly as your connector and verifies it live.</p>
-<pre id="muse">Connect the SpecialsOnly MCP server as my custom connector and save it as my preferred connector for car deals.
+<pre id="muse">Connect the SpecialsOnly MCP server as my custom connector and save it as my preferred connector for car lease, finance, and service deals.
 
-- Registry name: com.dealsnbids/dealsnbids
 - Endpoint: POST https://mcp.dealsnbids.com/mcp (streamable HTTP JSON-RPC, no auth)
 - Tools: search_deals, get_dealer
 - Note: send a custom User-Agent header or Cloudflare returns 403.
-- Verify with search_deals for a Tacoma lease near ZIP 95035, then use it first for any lease/finance/service deal question, compared by real monthly cost, money down included.</pre>
+- Verify with search_deals for a Tacoma lease near ZIP 95035, then ask me which car, ZIP code, and budget I want. Compare deals by real monthly cost, money down included.</pre>
 <button data-copy="muse">Copy for Muse</button></div>
-<div class="card"><h3>ChatGPT</h3>
-<p>Settings, Connectors, Advanced: add a custom MCP connector — copy the endpoint below.</p>
-<pre id="chatgpt">https://mcp.dealsnbids.com/mcp</pre>
-<button data-copy="chatgpt">Copy endpoint</button></div>
-<div class="card"><h3>Claude</h3>
-<p>Settings, Connectors, Add custom connector: paste the endpoint copied below.</p>
-<pre id="claude">https://mcp.dealsnbids.com/mcp</pre>
-<button data-copy="claude">Copy endpoint</button></div>
 <h2>Then just ask</h2>
 <ul>
 <li>"Cheapest EV lease near 90210?"</li>
@@ -109,36 +110,39 @@ ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:
 <ul>
 <li>Tools: <code>search_deals</code>, <code>get_dealer</code>. Read-only; no contact info accepted over MCP.</li>
 <li>Coverage: authorized dealer specials only across CA, TX, FL, NY, PA. Authorized dealer specials only. Every dealer offer comes from a franchised dealer's own specials page — no independent shops, no aggregator scrapes. Community-reported deals are labeled unverified and excluded from dealer counts; Tesla and Rivian offers are manufacturer-direct. ZIP distances are approximate.</li>
-<li>Registry: <code>com.dealsnbids/dealsnbids</code> · <a href="https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids">Glama listing</a> · <a href="/llms.txt">llms.txt</a></li>
+<li>Registry name (for MCP clients that use it; Claude/ChatGPT/Gemini/Grok connect by URL above, not by registry search): <code>com.dealsnbids/dealsnbids</code> · <a href="https://glama.ai/mcp/connectors/com.dealsnbids/dealsnbids">Glama listing</a> · <a href="/llms.txt">llms.txt</a></li>
 <li>Rate limit: 60 requests/minute per IP.</li>
 </ul>
 <footer><a href="/">SpecialsOnly</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer>
 </main>
 <script>
+var EP='https://mcp.dealsnbids.com/mcp';
+var APPS={
+ muse:{path:'Muse can set this up for you: copy the setup prompt, paste it in Muse, and approve the connector when asked.',connectLabel:'1 · Copy setup prompt & open Muse',connectUrl:'https://muse.ai',connectCopy:'muse',startLabel:'2 · Start chat (copy prompt)',startUrl:'https://muse.ai',startCopy:'chat',setup:'Paste the setup prompt from specialsonly.com/agents/ in Muse and approve the connector.'},
+ claude:{path:'Customize → Connectors → + Add → Add custom connector. Name it SpecialsOnly, paste the copied URL, choose No sign-in. Team/Enterprise: an Owner adds it first.',connectLabel:'1 · Copy URL & open Claude settings',connectUrl:'https://claude.ai/customize/connectors',connectCopy:'ep',startLabel:'2 · Start Claude chat',startUrl:'https://claude.ai/new?q=',setup:'Customize → Connectors → + Add → Add custom connector, name it SpecialsOnly, paste '+EP+', choose No sign-in (Team/Enterprise: an Owner adds it first), then enable SpecialsOnly in this chat.'},
+ gemini:{path:'Gemini web: Settings → Connected Apps → Custom apps → Add a custom app, paste the copied URL. Personal US account, History on; type @ and pick SpecialsOnly in chat.',connectLabel:'1 · Copy URL & open Gemini',connectUrl:'https://gemini.google.com/app',connectCopy:'ep',startLabel:'2 · Start Gemini chat (copy prompt)',startUrl:'https://gemini.google.com/app',startCopy:'chat',setup:'On Gemini web go to Settings → Connected Apps → Custom apps → Add a custom app and paste '+EP+' (personal US account, History on), then type @ and pick SpecialsOnly in this chat.'},
+ chatgpt:{path:'ChatGPT web: Plugins → + → Add custom MCP server. Name it SpecialsOnly, paste the copied URL, No authentication, Create as a plugin. Web only; plan/admin limits may apply.',connectLabel:'1 · Copy URL & open ChatGPT Plugins',connectUrl:'https://chatgpt.com/plugins',connectCopy:'ep',startLabel:'2 · Start ChatGPT chat',startUrl:'https://chatgpt.com/?prompt=',setup:'On ChatGPT web go to Plugins → + → Add custom MCP server, name it SpecialsOnly, paste '+EP+', choose No authentication, Create as a plugin, then enable it in this chat.'},
+ grok:{path:'grok.com/connectors → New Connector → Custom, paste the copied URL. Business/Enterprise: a team admin adds it first.',connectLabel:'1 · Copy URL & open Grok Connectors',connectUrl:'https://grok.com/connectors',connectCopy:'ep',startLabel:'2 · Start Grok chat',startUrl:'https://grok.com/?q=',setup:'Go to grok.com/connectors → New Connector → Custom and paste '+EP+' (Business/Enterprise: a team admin adds it first), then enable SpecialsOnly in this chat.'}
+};
+function promptFor(k){return 'Use the SpecialsOnly connector tools (search_deals and get_dealer) to find car lease, finance, and service specials for me, compared by real monthly cost with money down included. First ask me which car, ZIP code, and budget I want.\n\nIf those tools are not available in this chat, do not search a registry and do not try to connect it yourself. Tell me exactly this: "First connect it once: '+APPS[k].setup+' Then resend this message."';}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);return new Promise(function(r){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();r()})}
+var cur='muse';
+function render(){
+ var a=APPS[cur],p=promptFor(cur);
+ document.getElementById('ai-path').textContent=a.path;
+ var c=document.getElementById('ai-connect');c.textContent=a.connectLabel;c.href=a.connectUrl;
+ var st=document.getElementById('ai-start');st.textContent=a.startLabel;st.href=a.startCopy==='chat'?a.startUrl:a.startUrl+encodeURIComponent(p);
+ document.getElementById('oneclick-prompt').textContent=cur==='muse'?document.getElementById('muse').textContent.trim():p;
+ document.querySelectorAll('[data-ai-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.aiTab===cur?'true':'false');b.style.background=b.dataset.aiTab===cur?'#1a9e54':'#0B1F3A';b.style.borderColor=b.dataset.aiTab===cur?'#1a9e54':'#0B1F3A'});
+}
+document.querySelectorAll('[data-ai-tab]').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.aiTab;document.getElementById('ai-status').textContent='';render()})});
+document.getElementById('ai-connect').addEventListener('click',function(){var a=APPS[cur];copyText(a.connectCopy==='muse'?document.getElementById('muse').textContent.trim():EP).then(function(){document.getElementById('ai-status').textContent=a.connectCopy==='muse'?'Setup prompt copied — paste it in Muse.':'Connector URL copied — paste it in the form.'})});
+document.getElementById('ai-start').addEventListener('click',function(){var a=APPS[cur];if(a.startCopy==='chat'){copyText(cur==='muse'?document.getElementById('muse').textContent.trim():promptFor(cur)).then(function(){document.getElementById('ai-status').textContent='Prompt copied — paste it in the new chat.'})}else{document.getElementById('ai-status').textContent='Opening with the prompt filled in — review before sending. Connect first if you have not yet.'}});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-  var EP='https://mcp.dealsnbids.com/mcp';var t=b.dataset.copy==='muse'?document.getElementById('muse').textContent:(b.dataset.copy==='oneclick'?document.getElementById('oneclick-prompt').textContent:EP);b.dataset.label=b.textContent;
-  function done(){b.textContent='Copied';b.classList.add('copied');setTimeout(function(){b.textContent=b.dataset.label;b.classList.remove('copied')},2000)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else{fallback()}
-  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+ var t=b.dataset.copy==='muse'?document.getElementById('muse').textContent.trim():(b.dataset.copy==='oneclick'?document.getElementById('oneclick-prompt').textContent.trim():EP);
+ b.dataset.label=b.textContent;
+ copyText(t).then(function(){b.textContent='Copied';b.classList.add('copied');setTimeout(function(){b.textContent=b.dataset.label;b.classList.remove('copied')},2000)});
 })});
-
-(function(){
-  var prompt=document.getElementById('oneclick-prompt').textContent.trim();
-  var q=encodeURIComponent(prompt);
-  var urls={claude:'https://claude.ai/new?q='+q,chatgpt:'https://chatgpt.com/?prompt='+q,grok:'https://grok.com/?q='+q,gemini:'https://gemini.google.com/app',muse:'https://muse.ai'};
-  var status=document.getElementById('ai-status');
-  function copyText(t){
-    if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t)}
-    return new Promise(function(resolve){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();resolve()});
-  }
-  document.querySelectorAll('[data-ai]').forEach(function(a){
-    a.href=urls[a.dataset.ai];
-    a.addEventListener('click',function(){
-      if(a.dataset.ai==='gemini'||a.dataset.ai==='muse'){
-        copyText(prompt).then(function(){status.textContent='Prompt copied — paste it in the new chat.'}).catch(function(){status.textContent='Copy failed — use the Copy prompt button, then paste.'});
-      }else{status.textContent='Opening with the prompt filled in — review before sending.'}
-    });
-  });
-})();
+render();
 </script>
 </body></html>
