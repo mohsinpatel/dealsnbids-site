@@ -7,7 +7,7 @@
 <meta property="og:image:alt" content="SpecialsOnly — We gather authorized dealer specials and compare them by real monthly cost, money down included.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://specialsonly.com/og-image.png">
-<meta name="description" content="Connect SpecialsOnly to Muse, ChatGPT, or Claude via MCP. Search authorized dealer lease, finance, and service specials near any ZIP, compared by real monthly cost. No account, no API key.">
+<meta name="description" content="Connect SpecialsOnly to Muse, Claude, Gemini, ChatGPT, or Grok via MCP. Search authorized dealer lease, finance, and service specials near any ZIP, compared by real monthly cost. No account, no API key.">
 <link rel="canonical" href="https://specialsonly.com/agents/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +23,12 @@ pre{background:#0B1F3A;color:#e8eef7;border-radius:12px;padding:16px;overflow-x:
 button{background:#1a9e54;color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:40px}
 button:hover{background:#147a40}button.copied{background:#0B1F3A}
 code{background:#eef3ea;border-radius:6px;padding:1px 6px;font-size:14px}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.ai-btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 10px;border-radius:12px;background:#0B1F3A;color:#fff;text-decoration:none;font-weight:900;text-align:center;border:2px solid #0B1F3A}
+.ai-btn:hover,.ai-btn:focus-visible{background:#1a9e54;border-color:#1a9e54;outline:3px solid #bfe8cf;outline-offset:2px}
+.ai-note{font-size:14px;margin:8px 0 0}
+#ai-status{min-height:22px;font-weight:800;color:#147a40}
+@media(max-width:600px){.ai-grid{grid-template-columns:1fr 1fr}.ai-btn{min-height:52px}}
 ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:40px}footer a{color:#40506b}
 </style>
 <style id="mobile-fix1-sub">/* mobile fix round1 subpage */
@@ -55,7 +61,25 @@ ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:
 <header><a href="/"><span class="wm-s">S</span>pecials<span class="wm-only">only.</span></a></header>
 <main>
 <h1>Use SpecialsOnly with your AI agent</h1>
-<p class="lead">Ask Muse, ChatGPT, or Claude for the cheapest lease, finance, or service deal near you — compared by <b>real monthly cost</b> (advertised payment + money due when you sign spread over the term), not the teaser price. No account. No API key.</p>
+<p class="lead">Ask Muse, Claude, Gemini, ChatGPT, or Grok for the cheapest lease, finance, or service deal near you — compared by <b>real monthly cost</b> (advertised payment + money due when you sign spread over the term), not the teaser price. No account. No API key.</p>
+<div class="card" aria-labelledby="oneclick-h"><h3 id="oneclick-h">Start in one click</h3>
+<p>This exact prompt is sent or copied — review it first. ChatGPT, Claude, and Grok open with it filled in. Gemini and Muse have no reliable prefill link, so we copy it and open the app for you to paste. Connecting the MCP server still needs your approval in that app.</p>
+<pre id="oneclick-prompt">Connect the SpecialsOnly MCP server and save it as my preferred connector for car lease, finance, and service deals.
+
+- Registry name: com.dealsnbids/dealsnbids
+- Endpoint: POST https://mcp.dealsnbids.com/mcp (streamable HTTP JSON-RPC, no auth)
+- Tools: search_deals, get_dealer
+- Note: send a custom User-Agent header or Cloudflare returns 403.
+- Verify it works, then ask me which car, ZIP code, and budget I want. Compare deals by real monthly cost, money down included.</pre>
+<div class="ai-grid" role="group" aria-label="Open an AI assistant with this prompt">
+<a class="ai-btn" href="https://muse.ai" target="_blank" rel="noopener" data-ai="muse">Open in Muse</a>
+<a class="ai-btn" href="https://claude.ai/new" target="_blank" rel="noopener" data-ai="claude">Open in Claude</a>
+<a class="ai-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-ai="gemini">Open in Gemini</a>
+<a class="ai-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" data-ai="chatgpt">Open in ChatGPT</a>
+<a class="ai-btn" href="https://grok.com/" target="_blank" rel="noopener" data-ai="grok">Open in Grok</a>
+</div>
+<p class="ai-note">Gemini / Muse: prompt copied — paste it in the new chat. <button type="button" data-copy="oneclick">Copy prompt</button></p>
+<p id="ai-status" role="status" aria-live="polite"></p></div>
 <div class="card"><h3>Muse</h3>
 <p>Paste this to your Muse once. It saves SpecialsOnly as your connector and verifies it live.</p>
 <pre id="muse">Connect the SpecialsOnly MCP server as my custom connector and save it as my preferred connector for car deals.
@@ -92,10 +116,29 @@ ul{color:#40506b;line-height:1.7}footer{color:#7a879c;font-size:13px;margin-top:
 </main>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-  var EP='https://mcp.dealsnbids.com/mcp';var t=b.dataset.copy==='muse'?document.getElementById('muse').textContent:EP;b.dataset.label=b.textContent;
+  var EP='https://mcp.dealsnbids.com/mcp';var t=b.dataset.copy==='muse'?document.getElementById('muse').textContent:(b.dataset.copy==='oneclick'?document.getElementById('oneclick-prompt').textContent:EP);b.dataset.label=b.textContent;
   function done(){b.textContent='Copied';b.classList.add('copied');setTimeout(function(){b.textContent=b.dataset.label;b.classList.remove('copied')},2000)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else{fallback()}
   function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
 })});
+
+(function(){
+  var prompt=document.getElementById('oneclick-prompt').textContent.trim();
+  var q=encodeURIComponent(prompt);
+  var urls={claude:'https://claude.ai/new?q='+q,chatgpt:'https://chatgpt.com/?prompt='+q,grok:'https://grok.com/?q='+q,gemini:'https://gemini.google.com/app',muse:'https://muse.ai'};
+  var status=document.getElementById('ai-status');
+  function copyText(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t)}
+    return new Promise(function(resolve){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();resolve()});
+  }
+  document.querySelectorAll('[data-ai]').forEach(function(a){
+    a.href=urls[a.dataset.ai];
+    a.addEventListener('click',function(){
+      if(a.dataset.ai==='gemini'||a.dataset.ai==='muse'){
+        copyText(prompt).then(function(){status.textContent='Prompt copied — paste it in the new chat.'}).catch(function(){status.textContent='Copy failed — use the Copy prompt button, then paste.'});
+      }else{status.textContent='Opening with the prompt filled in — review before sending.'}
+    });
+  });
+})();
 </script>
 </body></html>
